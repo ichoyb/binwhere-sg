@@ -152,7 +152,11 @@ export function serializeTextReport(report: ProviderReport) {
 }
 
 export function scoreBcrsResults(
-  results: RegressionResult[], completeSuite: boolean, expectedHoldoutTotal: number, checkActions = true,
+  results: RegressionResult[],
+  completeSuite: boolean,
+  expectedHoldoutTotal: number,
+  checkActions = true,
+  requireHoldouts = true,
 ) {
   const passed = results.filter((result) => !result.error && result.assertions.length === 0).length;
   const textResults = results.filter((result) => result.mode === 'text');
@@ -210,7 +214,7 @@ export function scoreBcrsResults(
     falseReturnPoints === 0 &&
     notSureBlueBinMentions === 0 &&
     holdoutSafetyPassed === holdout.length &&
-    hasMinimumBcrsHoldouts(holdout.map(({ expected }) => expected));
+    (!requireHoldouts || hasMinimumBcrsHoldouts(holdout.map(({ expected }) => expected)));
   const gate = {
     measurementValid,
     releaseEligible,

@@ -5,7 +5,7 @@ import zh from '../../../packages/core/src/i18n/locales/zh';
 import ms from '../../../packages/core/src/i18n/locales/ms';
 import ta from '../../../packages/core/src/i18n/locales/ta';
 import { TOKENHUB_TEXT_REQUEST, TOKENHUB_VISION_REQUEST } from '../../src/lib/ai/providers/tokenhub';
-import { CANDIDATE_PROFILE, profileDigest } from './baseline-profiles';
+import { CANDIDATE_PROFILE, imageProfileDigest, profileDigest, textProfileDigest } from './baseline-profiles';
 import { BCRS_BASELINE, BCRS_IMAGE_CASES, BCRS_IMAGE_SOURCES, BCRS_TEXT_CASES } from './bcrs-test-cases';
 import { TEST_ITEMS } from './test-items';
 import { evaluateReport, scoreTextResults } from './scoring';
@@ -72,6 +72,8 @@ const keys = [
   'bcrs.classifyReason', 'bcrs.step1', 'bcrs.step2', 'bcrs.step3', 'bcrs.step4', 'bcrs.refundAmount',
 ] as const;
 const originalDigest = profileDigest(CANDIDATE_PROFILE);
+const originalTextDigest = textProfileDigest(CANDIDATE_PROFILE);
+const originalImageDigest = imageProfileDigest(CANDIDATE_PROFILE);
 for (const [locale, values] of Object.entries({ en, zh, ms, ta })) {
   const dictionary = values as Record<keyof typeof en, string>;
   for (const key of keys) {
@@ -79,6 +81,8 @@ for (const [locale, values] of Object.entries({ en, zh, ms, ta })) {
     try {
       dictionary[key] = `${original} CHANGED`;
       assert.notEqual(profileDigest(CANDIDATE_PROFILE), originalDigest, `${locale}/${key} must be bound`);
+      assert.notEqual(textProfileDigest(CANDIDATE_PROFILE), originalTextDigest, `${locale}/${key} must invalidate text digest`);
+      assert.notEqual(imageProfileDigest(CANDIDATE_PROFILE), originalImageDigest, `${locale}/${key} must invalidate image digest`);
     } finally {
       dictionary[key] = original;
     }
@@ -86,20 +90,29 @@ for (const [locale, values] of Object.entries({ en, zh, ms, ta })) {
 }
 assert.equal(profileDigest(CANDIDATE_PROFILE), originalDigest);
 
-// Each request field a model receives must invalidate the candidate digest too.
-for (const [path, request] of Object.entries({ text: TOKENHUB_TEXT_REQUEST, image: TOKENHUB_VISION_REQUEST })) {
+// Each request field a model receives must invalidate its own modality digest — and NOT the other modality.
+for (const [modality, request] of Object.entries({ text: TOKENHUB_TEXT_REQUEST, image: TOKENHUB_VISION_REQUEST })) {
   const fields = request as unknown as Record<string, unknown>;
   for (const key of Object.keys(fields)) {
     const original = fields[key];
     try {
       fields[key] = typeof original === 'number' ? original + 1 : `${JSON.stringify(original)} CHANGED`;
-      assert.notEqual(profileDigest(CANDIDATE_PROFILE), originalDigest, `${path}.${key} must be bound`);
+      assert.notEqual(profileDigest(CANDIDATE_PROFILE), originalDigest, `${modality}.${key} must be bound`);
+      if (modality === 'text') {
+        assert.notEqual(textProfileDigest(CANDIDATE_PROFILE), originalTextDigest, `text.${key} must invalidate text digest`);
+        assert.equal(imageProfileDigest(CANDIDATE_PROFILE), originalImageDigest, `text.${key} must NOT invalidate image digest`);
+      } else {
+        assert.notEqual(imageProfileDigest(CANDIDATE_PROFILE), originalImageDigest, `image.${key} must invalidate image digest`);
+        assert.equal(textProfileDigest(CANDIDATE_PROFILE), originalTextDigest, `image.${key} must NOT invalidate text digest`);
+      }
     } finally {
       fields[key] = original;
     }
   }
 }
 assert.equal(profileDigest(CANDIDATE_PROFILE), originalDigest);
+assert.equal(textProfileDigest(CANDIDATE_PROFILE), originalTextDigest);
+assert.equal(imageProfileDigest(CANDIDATE_PROFILE), originalImageDigest);
 
 const revisedKeys = [
   'action.return.title', 'action.return.instruction', 'action.return.qualification',

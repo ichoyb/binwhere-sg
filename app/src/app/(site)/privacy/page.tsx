@@ -11,7 +11,7 @@ import { PRIVACY_POLICY_URL, SUPPORT_EMAIL } from '@binwhere/core';
  * below is the date of the last such change.
  */
 
-const EFFECTIVE_DATE = '20 November 2026';
+const EFFECTIVE_DATE = '9 December 2026';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -37,7 +37,7 @@ const DATA_ROWS: Row[] = [
   {
     data: 'Photos and text descriptions of items you want to recycle',
     why: 'To identify the item and give you recycling guidance.',
-    how: 'Sent over HTTPS to our server, which passes it to TokenHub, a Tencent Cloud service. Tencent’s hy3 model answers text requests; Moonshot AI’s Kimi model (kimi-k3.1-pro-highspeed) answers photo requests, both through TokenHub. Tencent Cloud may process requests outside Singapore as computing resources are allocated across countries and regions. It moderates content and retains inputs and outputs for up to 30 days after a request. BinWhere does not store the photo or text. Our server records the category returned, confidence score, language and time taken. If an AI request fails, our logs also include up to 200 characters of the provider’s response or error message for troubleshooting.',
+    how: 'Sent over HTTPS to our server, which passes it to TokenHub, a Tencent Cloud service. Tencent’s hy4-flash model answers text requests; Moonshot AI’s Kimi model (kimi-k3.1-pro-highspeed) answers photo requests, both through TokenHub. Tencent Cloud may process requests outside Singapore as computing resources are allocated across countries and regions. It moderates content and retains inputs and outputs for up to 30 days after a request. BinWhere does not store the photo or text. Our server records the category returned, confidence score, language and time taken. If an AI request fails, our logs also include up to 200 characters of the provider’s response or error message for troubleshooting.',
   },
   {
     data: 'Your location, only if you allow it',
@@ -72,7 +72,7 @@ interface Processor {
 }
 
 const PROCESSORS: Processor[] = [
-  { name: 'TokenHub (Tencent Cloud)', role: 'AI processing under our agreement with Tencent Cloud International Pte. Ltd. (Singapore). Tencent’s hy3 model handles text and Moonshot AI’s Kimi model handles photos through TokenHub. Processing may take place outside Singapore. Tencent Cloud moderates content and retains inputs and outputs for up to 30 days.' },
+  { name: 'TokenHub (Tencent Cloud)', role: 'AI processing under our agreement with Tencent Cloud International Pte. Ltd. (Singapore). Tencent’s hy4-flash model handles text and Moonshot AI’s Kimi model handles photos through TokenHub. Processing may take place outside Singapore. Tencent Cloud moderates content and retains inputs and outputs for up to 30 days.' },
   { name: 'Sentry (Functional Software, Inc.)', role: 'Crash and error reporting for the mobile app and website server, stored in its EU data centre in Frankfurt for 30 days.' },
   { name: 'Cloudflare', role: 'Network security and content delivery in front of our server; it sees the same request data as our web server.' },
   { name: 'Amazon Web Services (Singapore region)', role: 'Hosting for BinWhere’s own server, separate from the AI processing described above.' },

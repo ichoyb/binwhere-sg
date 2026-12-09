@@ -169,20 +169,40 @@ npm run baseline:production -- --worktree="$WT" --output="$RUN/dry-run.json" --d
 npm run baseline:score -- --raw="$RUN/dry-run.json"
 ```
 
-付费运行需要用户批准，并且要在文案、真值和 holdout 冻结之后。先跑生产，两个候选在之后 24 小时内跑完：
+付费运行需要用户批准，并且要在文案、真值和 holdout 冻结之后。`release-evidence/current.json`（`schemaVersion: 2`）按文字路径与图片路径解耦独立校验：
+- 仅改动文字模型或文字专属提示词时，只需跑文字配对（`--scope=text`、`test:classify`、`test:classify:bcrs -- --mode=text`），保留未改动的图片证据；
+- 仅改动图片模型、图片提示词或图片管线时，只需跑图片配对（`--scope=image`、`test:classify:bcrs -- --mode=image`）；
+- 改动共享的 core 策略、重试逻辑或四语应用文案时，两条契约摘要同时失效，必须双路径全跑。
+
+全量或按模态运行（生产先完成，对应候选在之后 24 小时内跑完）：
 
 ```bash
+# 全量（双路径）
 npm run baseline:production -- --worktree="$WT" --output="$RUN/paid-run.json"
 npm run test:classify -- --profile=candidate
 npm run test:classify:bcrs -- --profile=candidate
+
+# 仅文字路径变更时（复用未变动的图片证据）
+npm run baseline:production -- --scope=text --worktree="$WT" --output="$RUN/paid-text.json"
+npm run test:classify -- --profile=candidate
+npm run test:classify:bcrs -- --profile=candidate --mode=text
+
+# 仅图片路径变更时（复用未变动的文字证据）
+npm run baseline:production -- --scope=image --worktree="$WT" --output="$RUN/paid-image.json"
+npm run test:classify:bcrs -- --profile=candidate --mode=image
 ```
 
 `npm run baseline:score -- --raw=<原始输出>` 可以重新评分归档的原始输出，`timestamp` 仍取原运行的结束时间。
-候选结果写入 gitignored 的 `results/`。`--mode`、`--case`、`--partition` 只是诊断子集，不能作为发布证据。
-审查完整的付费结果后，记录证据：
+候选结果写入 gitignored 的 `results/`。`--case`、`--partition` 只是诊断子集，不能作为发布证据。
+审查完整的付费结果后，记录证据（省略未变更模态的参数即可复用既有证据并重新核对契约；复用图片证据时会保留原图片管线摘要，避免绕过 `sharp`/压缩参数校验）：
 
 ```bash
-npm run release-evidence:record -- --text-result=<候选文字结果> --bcrs-result=<候选 BCRS 结果>
+# 仅刷新文字证据
+npm run release-evidence:record -- --text-result=<候选文字结果> --bcrs-text-result=<候选 BCRS 文字结果>
+# 仅刷新图片证据
+npm run release-evidence:record -- --bcrs-image-result=<候选 BCRS 图片结果>
+# 全量刷新
+npm run release-evidence:record -- --text-result=<候选文字结果> --bcrs-result=<完整 BCRS 结果>
 npm run test:release-evidence
 ```
 

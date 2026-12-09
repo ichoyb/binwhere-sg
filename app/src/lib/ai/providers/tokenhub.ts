@@ -22,10 +22,27 @@ import {
   type ChannelType,
 } from '@binwhere/core';
 
-const API_URL = 'https://tokenhub-intl.tencentcloudmaas.com/v1/chat/completions';
+import {
+  TOKENHUB_TEXT_MODEL,
+  TOKENHUB_TEXT_REQUEST,
+  TOKENHUB_THINKING_DISABLED,
+} from './tokenhub-text-config';
+import {
+  TOKENHUB_IMAGE_USER_INSTRUCTION,
+  TOKENHUB_VISION_MODEL,
+  TOKENHUB_VISION_REQUEST,
+} from './tokenhub-vision-config';
 
-export const TOKENHUB_IMAGE_USER_INSTRUCTION =
-  'Report the container facts in beverage_evidence for the single foreground object. Identify the product from its printed product text and physical form, never from the brand alone. Count physical containers, not loose wrapping; distinguish outer multipack packaging, including one container seen through multipack wrap, from one drink container. Use visible shape and material, and a readable capacity or visibly evident size; otherwise leave capacity unknown, which never excludes the container. Mark damage or contamination true only when observed. A readable 10¢ SG RETURN Deposit Mark printed on the drink container can fill an unknown shape or material; it never overrides known exclusions. Do not read or classify foreign deposit marks. Choose the channel by the container-category rules; the Return Point scans the barcode to decide acceptance.';
+export {
+  TOKENHUB_TEXT_MODEL,
+  TOKENHUB_TEXT_REQUEST,
+  TOKENHUB_THINKING_DISABLED,
+  TOKENHUB_IMAGE_USER_INSTRUCTION,
+  TOKENHUB_VISION_MODEL,
+  TOKENHUB_VISION_REQUEST,
+};
+
+const API_URL = 'https://tokenhub-intl.tencentcloudmaas.com/v1/chat/completions';
 
 export interface TokenHubProviderOptions {
   getSystemPrompt?: typeof getClassifySystemPrompt;
@@ -39,50 +56,6 @@ export interface TokenHubProviderOptions {
   validateResultSemantics?: boolean;
   nextActions?: boolean;
 }
-
-/**
- * Text-only classification. Measured 2026-08-10 against the real system prompt on
- * the hardest BCRS case (aluminium can *with* a Deposit Mark, which must resolve to
- * return_point rather than blue_bin): 1.9s en / 1.9s zh / 2.1s ms / 4.4s ta, all
- * four correct and in the right script, and 4/4 identical on a repeated English run
- * — no sampling drift of the kind that used to flip blue_bin and return_point.
- *
- * Chosen over mimo-v2.5-pro (correct but ~2x slower) and, decisively, over the
- * reasoning models: glm-5-turbo spent 1483-3641 tokens thinking, ran into
- * max_tokens, and truncated the JSON so the S$0.10 deposit vanished — the same
- * failure that gpt-oss produced on the previous provider.
- *
- * That choice rested on "hy3 emits zero reasoning tokens", which was true when
- * measured and stopped being true on 2026-08-29 with no change on this side: hy3
- * began spending 445-608 tokens thinking, which cost a real user an HTTP 500 and
- * pushed the rest to 7-15s. The durable lesson is not about this model. A vendor's
- * default is not a contract, so the request below now *states* the requirement
- * rather than inheriting it, and logUsage treats a nonzero reasoning count as the
- * provider ignoring that instruction.
- *
- * hy4 was evaluated on 2026-08-30 and rejected: `hy4-preview` is the only hy4 build
- * on the account, it ignores the thinking switch, and it spent all 1024 output
- * tokens reasoning — finish_reason=length, empty content, 38s — which is the
- * glm-5-turbo failure again. Preview-tier is also withdrawable without notice.
- */
-export const TOKENHUB_TEXT_MODEL = 'hy3';
-
-/**
- * Image classification reports container facts in one model call.
- *
- * kimi-k2.6, which could turn thinking off, drifted on the thirteen hardest refund
- * photos from 12/13 in September to 7/13 in October with no change on this side.
- * Screened against four other image models on the sixteen hardest cases, two
- * samples each, on 2026-11-02, kimi-k3.1-pro was the only one with neither a wrong
- * channel nor a false return_point. It cannot answer without reasoning, so the vision
- * request bounds that reasoning rather than asking for none.
- *
- * This is its highspeed tier, at twice the price per token. On sixteen evaluation
- * photos, two interleaved rounds each (2026-11-06), both tiers answered 32/32 correctly
- * with identical decisions and token counts, but a highspeed call took p50 7.4s and
- * p90 8.9s against 14.4s and 17.4s, decoding at 91 tokens/s against 39.
- */
-export const TOKENHUB_VISION_MODEL = 'kimi-k3.1-pro-highspeed';
 
 export const STRICT_CLASSIFY_RESPONSE_FORMAT = {
   type: 'json_schema',
@@ -134,46 +107,6 @@ export const ACTION_CLASSIFY_RESPONSE_FORMAT = {
       required: [...STRICT_CLASSIFY_RESPONSE_FORMAT.json_schema.schema.required, 'beverage_evidence'],
     },
   },
-} as const;
-
-/**
- * Text classification is asked to answer without a chain-of-thought.
- *
- * Reasoning tokens bill as output, consume max_tokens, and are the mechanism behind
- * every truncated-JSON defect this classifier has had — while contributing nothing
- * to answer quality here: measured 2026-08-30, 16/16 correct across all four locales
- * with thinking off, at 1.7-3.1s against 5-15s with it on.
- *
- * `thinking` is the spelling TokenHub honours. Probed against hy3 on 2026-08-30:
- * `enable_thinking`, `chat_template_kwargs`, `extra_body` and a `/no_think` prompt
- * suffix were all accepted and silently ignored; only `reasoning_effort: 'none'`
- * behaves the same as this. An unrecognised parameter does not error, so a wrong
- * spelling here would fail silently — which is why logUsage verifies the outcome
- * instead of trusting the send.
- */
-export const TOKENHUB_THINKING_DISABLED = { type: 'disabled' } as const;
-
-export const TOKENHUB_TEXT_REQUEST = {
-  max_tokens: 1024,
-  thinking: TOKENHUB_THINKING_DISABLED,
-} as const;
-
-/**
- * The vision model always reasons, so its request bounds that reasoning instead.
- *
- * TokenHub's Kimi guide (updated 2026-10-26) lists the K3 family as reasoning-only:
- * effort is low, high or max, the output cap is `max_completion_tokens`, the
- * temperature is fixed at 1.0 and `thinking` must not be sent. Sent anyway,
- * `thinking: {type:'disabled'}` is accepted and the reasoning then arrives inside
- * `content` (probed 2026-11-02), so this request carries neither `thinking` nor
- * `temperature`. Over 108 calls at low effort the model spent 35–252 reasoning
- * tokens and at most 658 output tokens in all; high effort spent 402–717 and took
- * up to 27s against the 30s attempt. The cap only stops a runaway chain-of-thought
- * from billing without end.
- */
-export const TOKENHUB_VISION_REQUEST = {
-  reasoning_effort: 'low',
-  max_completion_tokens: 8192,
 } as const;
 
 interface TokenHubUsage {

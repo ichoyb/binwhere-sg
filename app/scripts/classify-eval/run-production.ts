@@ -11,7 +11,7 @@ import { verifyProductionWorktree } from './production-worktree';
 import { PRODUCTION_DEPENDENCIES, PRODUCTION_MODELS, PRODUCTION_MODULE_PATHS, PRODUCTION_NODE_VERSION } from './production-contract';
 import { validateProductionRaw } from './production-validation';
 import { writeProductionBaselines } from './production-scoring';
-import type { ProductionContext, ProductionRawOutput } from './production-types';
+import type { ProductionContext, ProductionRawOutput, ProductionScope } from './production-types';
 
 function arg(name: string) {
   return process.argv.find((value) => value.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -26,9 +26,11 @@ async function main() {
   const worktree = realpathSync(requestedWorktree);
   const preflight = verifyProductionWorktree(worktree);
   const dryRun = process.argv.includes('--dry-run');
+  const requestedScope = (arg('scope') ?? 'all') as ProductionScope;
+  assert.ok(['all', 'text', 'image'].includes(requestedScope), `Invalid --scope=${requestedScope}; expected all, text, or image`);
   const directory = mkdtempSync(join(tmpdir(), 'binwhere-production-'));
   const manifestPath = join(directory, 'manifest.json');
-  exportProductionManifest(manifestPath);
+  exportProductionManifest(manifestPath, undefined, requestedScope);
   const context: ProductionContext = { preflight, executionPolicy: DEFAULT_EXECUTION_POLICY };
   const contextPath = join(directory, 'context.json');
   writeFileSync(contextPath, JSON.stringify({ ...context, expected: {
@@ -42,7 +44,7 @@ async function main() {
   const args = [join(__dirname, 'production-worker.ts'), `--worktree=${worktree}`,
     `--manifest=${manifestPath}`, `--context=${contextPath}`, `--output=${output}`,
     ...(dryRun ? ['--dry-run'] : [])];
-  console.log(`Production ${dryRun ? 'dry run' : 'paid run'}; manifest: ${manifestPath}`);
+  console.log(`Production ${dryRun ? 'dry run' : 'paid run'} (scope=${requestedScope}); manifest: ${manifestPath}`);
   const exitCode = await new Promise<number | null>((resolve, reject) => {
     const child = spawn(join(worktree, 'app/node_modules/.bin/tsx'), args, {
       cwd: join(worktree, 'app'),
@@ -55,7 +57,7 @@ async function main() {
   });
   assert.equal(exitCode, 0, `Production subprocess failed; inspect ${output}`);
   const raw = JSON.parse(readFileSync(output, 'utf8')) as ProductionRawOutput;
-  validateProductionRaw(raw, dryRun);
+  validateProductionRaw(raw, dryRun, requestedScope);
   assert.equal(raw.source.dryRun, dryRun, 'Subprocess run mode differs');
   console.log(`Verified raw output: ${output}`);
   if (dryRun) console.log('Dry run complete; no production baselines written.');

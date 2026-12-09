@@ -16,7 +16,7 @@
 const API_URL = 'https://tokenhub-intl.tencentcloudmaas.com/v1/chat/completions';
 
 /** Same text model the live classifier uses, so the drafts match what users get. */
-const MODEL = 'hy3';
+const MODEL = 'hy4-flash';
 
 const CATEGORIES = [
   {
@@ -232,6 +232,7 @@ async function classifyItem(apiKey, itemName) {
             { role: 'user', content: `Classify this item: ${itemName}\n\nRespond in English.` },
           ],
           max_tokens: 1024,
+          thinking: { type: 'disabled' },
           temperature: 0.3,
           response_format: { type: 'json_object' },
         }),

@@ -33,7 +33,7 @@ import {
 import type { ClassifyProvider } from '../../src/lib/ai/types';
 import {
   PRODUCTION_PROFILE,
-  profileDigest,
+  profileIdentity,
   selectProfile,
 } from './baseline-profiles';
 import {
@@ -237,10 +237,11 @@ function printReport(report: ProviderReport): void {
 
 async function main() {
   const profile = selectProfile(parseArg('profile'));
+  const textProfile = profileIdentity(profile, 'text');
   const truthSetDigest = TEXT_TRUTH_SET_DIGEST;
   if (process.argv.includes('--dry-run')) {
     console.log(JSON.stringify({ dryRun: true, baseline: TEXT_BASELINE.id, truthSetDigest,
-      profile: { id: profile.id, revision: profile.revision, digest: profileDigest(profile) },
+      profile: textProfile,
       total: TEST_ITEMS.length, kindCases: TEST_ITEMS.filter((item) => item.expectedItemKind).length,
       cases: TEST_ITEMS.map((item) => ({ text: item.text, locale: item.locale ?? 'en', expectedItemKind: item.expectedItemKind })),
     }, null, 2));
@@ -250,7 +251,7 @@ async function main() {
 
   console.log(`Classification Accuracy Gate`);
   console.log(`Baseline: ${TEXT_BASELINE.id} (${truthSetDigest})`);
-  console.log(`Profile: ${profile.id} (${profileDigest(profile)})`);
+  console.log(`Profile: ${textProfile.id} (${textProfile.digest})`);
   console.log(`Test set: ${TEST_ITEMS.length} items`);
   console.log(`Date: ${new Date().toISOString()}\n`);
 
@@ -276,11 +277,7 @@ async function main() {
     timestamp: new Date().toISOString(),
     baseline: TEXT_BASELINE,
     truthSetDigest,
-    profile: {
-      id: profile.id,
-      revision: profile.revision,
-      digest: profileDigest(profile),
-    },
+    profile: textProfile,
     models: { text: profile.providerOptions.textModel ?? TOKENHUB_TEXT_MODEL },
     thresholds: TEXT_GATE_THRESHOLDS,
     testSetSize: TEST_ITEMS.length,

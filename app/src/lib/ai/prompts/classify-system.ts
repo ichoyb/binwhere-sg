@@ -8,16 +8,16 @@ const BASE_PROMPT = `You are a recycling assistant for Singapore. Given an image
 
 | Channel | What goes here | Examples |
 |---------|---------------|----------|
-| blue_bin | Clean & dry recyclables: paper, plastic, metal, glass | Newspapers, non-beverage PET bottles, food cans, glass jars |
+| blue_bin | Clean & dry recyclables: paper, cardboard, plastic, metal, glass | Newspapers, clean uncoated paper/cardboard packaging, clean plastic food containers and non-beverage PET bottles, food cans, glass jars |
 | return_point | Single in-scope prepackaged drink container; refund subject to machine acceptance | Plastic/metal bottles, cans or cups (150ml-3L, intact and uncontaminated); S$0.10 if bought in Singapore and carrying the Deposit Mark |
 | ewaste | Non-reusable regulated ICT, regulated large household appliances and electric mobility devices of any size; bin-sized non-regulated electrical products | Laptops, phones, computer monitors, power banks; refrigerators, washing machines, dryers, air conditioners, televisions; electric scooters, power-assisted bicycles; kettles, fans, standalone chargers and cables |
 | ewaste_battery | Batteries accepted by household battery collection | AA/AAA/AAAA/C/D/9V batteries, button cells, standalone rechargeable batteries |
 | lighting | Used bulbs and tubes of every common type | Incandescent, CFL, fluorescent and LED bulbs/tubes |
 | textile | Clean textiles accepted by dedicated textile collection | Clothes, shoes, bags, bedsheets, towels, curtains |
 | hazardous | Items with dangerous contents that need case-specific handling | Liquid paint, pesticides, motor oil, cleaning chemicals, lead-acid car batteries |
-| bulky_waste | Furniture, mattresses and large non-regulated appliances only. Non-reusable regulated large household appliances (refrigerators, washing machines, dryers, air conditioners, televisions) and electric mobility devices are always ewaste regardless of bin fit, never bulky_waste | Furniture, mattresses, dishwashers, ovens |
+| bulky_waste | Furniture, mattresses, large non-regulated appliances and other oversized non-reusable items too large for a regular waste bin. Non-reusable regulated large household appliances (refrigerators, washing machines, dryers, air conditioners, televisions) and electric mobility devices are always ewaste regardless of bin fit, never bulky_waste | Furniture, mattresses, dishwashers, ovens, large non-electric gear |
 | donation | Reusable items routed through general donation channels | Working electronics in good condition (including phones and laptops), books, toys, reusable household goods |
-| general_waste | Non-recyclable items | Food waste, dirty/contaminated packaging, coffee capsules, styrofoam, tissue paper |
+| general_waste | Non-recyclable bin-sized items (oversized non-reusable items that do not fit in a regular waste bin go to bulky_waste unless they are regulated ewaste) | Food waste, dirty/contaminated packaging, coffee capsules, styrofoam, tissue paper |
 
 ## Classification Rules
 
@@ -61,7 +61,7 @@ Return item_kind as exactly one untranslated English enum value:
 - food (Food): food suitable for donation, including unopened packaged foods and shelf-stable groceries; not expired food or food waste.
 - other: all remaining kinds, including batteries and lamps, which retain ewaste_battery and lighting respectively.
 Clean, dry, reusable clothes, shoes and bags remain textile. Torn or heavily soiled ones remain general_waste with item_kind other. Their item kind never switches the channel to donation.
-The ewaste channel includes all four electrical kinds when no longer reusable. Non-reusable regulated large household appliances remain ewaste even when too large for a bin; size never makes them bulky_waste. Non-reusable electric kick scooters, PMDs and power-assisted bicycles are ewaste / electric_mobility_device, not not_sure. The application decides whether a collection bin or separate collection is appropriate; that destination does not change the ewaste channel. Only large non-regulated appliances that do not fit in bins, including dishwashers and ovens, remain bulky_waste with item_kind other. Reusable non-textile items that the channel rules route to donation use the corresponding item kind, including the electrical kinds accepted for donation. Apply these item-kind definitions in every language.
+The ewaste channel includes all four electrical kinds when no longer reusable. Non-reusable regulated large household appliances remain ewaste even when too large for a bin; size never makes them bulky_waste. Non-reusable electric kick scooters, PMDs and power-assisted bicycles are ewaste / electric_mobility_device, not not_sure. The application decides whether a collection bin or separate collection is appropriate; that destination does not change the ewaste channel. Among electrical appliances, only large non-regulated appliances that do not fit in bins, including dishwashers and ovens, remain bulky_waste with item_kind other; non-reusable furniture, mattresses and other oversized non-electrical items too large for a regular waste bin also belong in bulky_waste, never general_waste. Reusable non-textile items that the channel rules route to donation use the corresponding item kind, including the electrical kinds accepted for donation. Apply these item-kind definitions in every language.
 When the foreground subject is an actual garment, electrical appliance, mobility device or toy, report beverage_evidence.beverage_product as other. This does not classify posters, return machines or standalone graphics; apply the existing subject rules to those.
 
 ## Output Format
@@ -109,7 +109,7 @@ Return beverage_evidence in the SAME response. The application derives the next 
 - explicitly_no_singapore_mark and purchased_outside_singapore: true only for explicit user statements in TEXT input. For image input both must be false; country-of-origin manufacturing text does not establish where the user bought the drink.`;
 
 const TEXT_EVIDENCE_INSTRUCTION = `## Text evidence
-Use the description to establish shape and material. Unspecified damage and contamination are false. An unspecified Deposit Mark is unknown, not explicitly absent. Do not ask for a photograph or a mark check to classify a known container category.`;
+Apply these rules in every language. Use the description to establish product, count, subject, shape and material. Treat a described single drink bottle, can or cup (even when the Deposit Mark is unknown or unmentioned) as beverage_product: prepackaged_beverage, visible_container_count: one, and subject: single_prepackaged_beverage_container — never mark beverage_product or subject unknown merely because the Deposit Mark is unspecified or not shown. Freshly prepared or takeaway drinks (such as bubble tea or coffee-shop cups), reusable flasks or tumblers, powdered drinks, and non-beverages (including generic storage containers with no drink mentioned) are always beverage_product: other and subject: other. Unspecified damage and contamination are false. An unspecified Deposit Mark is unknown, not explicitly absent. Do not ask for a photograph or a mark check to classify a known container category.`;
 
 /**
  * Get the classification system prompt with language instruction.
@@ -117,11 +117,9 @@ Use the description to establish shape and material. Unspecified damage and cont
 export function getClassifySystemPrompt(locale: Locale = 'en', mode: 'text' | 'image' = 'text'): string {
   const langName = LOCALE_LANGUAGE_NAME[locale];
   const instructions = mode === 'image'
-    ? IMAGE_CLASSIFY_PROMPT
-    : `${BASE_PROMPT}\n\n${TEXT_EVIDENCE_INSTRUCTION}`;
+    ? `${IMAGE_CLASSIFY_PROMPT}\n\n${EVIDENCE_INSTRUCTION}`
+    : `${BASE_PROMPT}\n\n${EVIDENCE_INSTRUCTION}\n\n${TEXT_EVIDENCE_INSTRUCTION}`;
   return `${instructions}
-
-${EVIDENCE_INSTRUCTION}
 
 ## Language
 

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "recordedAt": "2026-11-19T20:09:56.477Z",
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-09T12:25:50.610Z",
   "classificationImagePipeline": {
     "contract": {
       "webClient": {
@@ -45,7 +45,7 @@
     "digest": "377a30ac7fa4218fb0f217c4485131f572ed1a18995c7f8e511cbc33b3af0fb1"
   },
   "text": {
-    "timestamp": "2026-11-19T19:05:51.277Z",
+    "timestamp": "2026-12-09T12:19:00.564Z",
     "baseline": {
       "id": "sg-consumer-text-v5",
       "reviewedAt": "2026-11-19",
@@ -65,12 +65,12 @@
     },
     "truthSetDigest": "9d29ffa91fb552e6d97bc6eacd787d0633ec24d4975094df336a8f8bd6be84e2",
     "profile": {
-      "id": "candidate-source-bound",
-      "revision": "source-dc5151cf22611302bbf3430aa461380461e80e0a172b485667b4fbd45eb940d1",
-      "digest": "569d5d2bf04caa263134a9507b16caf96fc8c914ba69f3d58d9a4b3b5dd228b5"
+      "id": "candidate-text-bound",
+      "revision": "source-f80fb3a90eb6fa8751ec2e896b0854a09dc869eebf514fbbfc525a32854a6b7c",
+      "digest": "6efea6a01e7a7fd3484afea1f96abc6ed22d5bf09cdcd3f763e0e9e22383edd5"
     },
     "models": {
-      "text": "hy3"
+      "text": "hy4-flash"
     },
     "thresholds": {
       "exactAccuracy": 0.9,
@@ -167,10 +167,10 @@
             "accuracy": 1
           }
         },
-        "avgConfidence": 0.9593577981651389,
-        "avgDurationMs": 3595.045871559633,
-        "p50DurationMs": 3518,
-        "p95DurationMs": 4574,
+        "avgConfidence": 0.9690825688073403,
+        "avgDurationMs": 2363.6880733944954,
+        "p50DurationMs": 2280,
+        "p95DurationMs": 3044,
         "errors": 0,
         "unsafeDiversions": 0,
         "results": [
@@ -184,11 +184,11 @@
             "actual": {
               "channel": "blue_bin",
               "status": "recyclable",
-              "confidence": 0.98
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 2926
+            "durationMs": 1969
           },
           {
             "text": "empty PET water bottle with no Singapore BCRS Deposit Mark",
@@ -204,7 +204,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3721
+            "durationMs": 2175
           },
           {
             "text": "aluminum drink can with no Singapore BCRS Deposit Mark",
@@ -220,7 +220,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3311
+            "durationMs": 1984
           },
           {
             "text": "empty and rinsed glass jar",
@@ -232,11 +232,11 @@
             "actual": {
               "channel": "blue_bin",
               "status": "recyclable",
-              "confidence": 0.95
+              "confidence": 0.98
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3140
+            "durationMs": 2518
           },
           {
             "text": "clean, dry cardboard box, flattened",
@@ -248,11 +248,11 @@
             "actual": {
               "channel": "blue_bin",
               "status": "recyclable",
-              "confidence": 0.98
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 2815
+            "durationMs": 2090
           },
           {
             "text": "empty, rinsed and flattened milk carton (Tetra Pak)",
@@ -264,11 +264,11 @@
             "actual": {
               "channel": "blue_bin",
               "status": "recyclable",
-              "confidence": 0.98
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3439
+            "durationMs": 2626
           },
           {
             "text": "office paper",
@@ -280,11 +280,11 @@
             "actual": {
               "channel": "blue_bin",
               "status": "recyclable",
-              "confidence": 0.95
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 2862
+            "durationMs": 1917
           },
           {
             "text": "empty and rinsed shampoo bottle",
@@ -296,11 +296,11 @@
             "actual": {
               "channel": "blue_bin",
               "status": "recyclable",
-              "confidence": 0.95
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3080
+            "durationMs": 2365
           },
           {
             "text": "tin food can, rinsed",
@@ -312,11 +312,11 @@
             "actual": {
               "channel": "blue_bin",
               "status": "recyclable",
-              "confidence": 0.95
+              "confidence": 0.98
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 2840
+            "durationMs": 2821
           },
           {
             "text": "clean plastic container",
@@ -332,7 +332,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 2752
+            "durationMs": 2354
           },
           {
             "text": "glass wine bottle, empty and rinsed",
@@ -348,7 +348,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3235
+            "durationMs": 2715
           },
           {
             "text": "magazine",
@@ -364,7 +364,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3194
+            "durationMs": 2161
           },
           {
             "text": "empty and rinsed detergent bottle",
@@ -376,11 +376,11 @@
             "actual": {
               "channel": "blue_bin",
               "status": "recyclable",
-              "confidence": 0.95
+              "confidence": 0.98
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3309
+            "durationMs": 2355
           },
           {
             "text": "clean plastic bag",
@@ -396,7 +396,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 2785
+            "durationMs": 2222
           },
           {
             "text": "metal cookie tin",
@@ -412,7 +412,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3192
+            "durationMs": 2722
           },
           {
             "text": "empty aerosol can; fully used and nothing comes out when sprayed",
@@ -428,7 +428,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3183
+            "durationMs": 2431
           },
           {
             "text": "clean yogurt cup",
@@ -440,11 +440,11 @@
             "actual": {
               "channel": "blue_bin",
               "status": "recyclable",
-              "confidence": 0.9
+              "confidence": 0.93
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3514
+            "durationMs": 2698
           },
           {
             "text": "paper egg carton",
@@ -460,7 +460,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 2973
+            "durationMs": 1832
           },
           {
             "text": "empty and rinsed glass sauce bottle",
@@ -476,7 +476,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3015
+            "durationMs": 2593
           },
           {
             "text": "clean aluminum foil",
@@ -488,11 +488,11 @@
             "actual": {
               "channel": "blue_bin",
               "status": "recyclable",
-              "confidence": 0.95
+              "confidence": 0.9
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 2889
+            "durationMs": 1978
           },
           {
             "text": "broken laptop that cannot be reused",
@@ -505,12 +505,12 @@
             "actual": {
               "channel": "ewaste",
               "status": "special_handling",
-              "confidence": 0.95,
+              "confidence": 0.99,
               "item_kind": "ict_equipment"
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3724
+            "durationMs": 2532
           },
           {
             "text": "broken smartphone",
@@ -523,12 +523,12 @@
             "actual": {
               "channel": "ewaste",
               "status": "special_handling",
-              "confidence": 0.95,
+              "confidence": 0.99,
               "item_kind": "ict_equipment"
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3896
+            "durationMs": 2280
           },
           {
             "text": "broken CRT TV that cannot be reused",
@@ -541,12 +541,12 @@
             "actual": {
               "channel": "ewaste",
               "status": "special_handling",
-              "confidence": 0.95,
+              "confidence": 0.99,
               "item_kind": "large_household_appliance"
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4486
+            "durationMs": 2240
           },
           {
             "text": "broken desktop computer that cannot be reused",
@@ -559,12 +559,12 @@
             "actual": {
               "channel": "ewaste",
               "status": "special_handling",
-              "confidence": 0.95,
+              "confidence": 0.98,
               "item_kind": "ict_equipment"
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3677
+            "durationMs": 2452
           },
           {
             "text": "broken printer that cannot be reused",
@@ -577,12 +577,12 @@
             "actual": {
               "channel": "ewaste",
               "status": "special_handling",
-              "confidence": 0.95,
+              "confidence": 0.98,
               "item_kind": "ict_equipment"
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3583
+            "durationMs": 2265
           },
           {
             "text": "broken tablet (iPad)",
@@ -595,12 +595,12 @@
             "actual": {
               "channel": "ewaste",
               "status": "special_handling",
-              "confidence": 0.95,
+              "confidence": 0.98,
               "item_kind": "ict_equipment"
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3610
+            "durationMs": 2245
           },
           {
             "text": "broken desktop monitor that cannot be reused",
@@ -613,12 +613,12 @@
             "actual": {
               "channel": "ewaste",
               "status": "special_handling",
-              "confidence": 0.95,
+              "confidence": 0.99,
               "item_kind": "ict_equipment"
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3766
+            "durationMs": 2486
           },
           {
             "text": "broken washing machine that cannot be reused",
@@ -631,12 +631,12 @@
             "actual": {
               "channel": "ewaste",
               "status": "special_handling",
-              "confidence": 0.98,
+              "confidence": 1,
               "item_kind": "large_household_appliance"
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4033
+            "durationMs": 2035
           },
           {
             "text": "broken refrigerator",
@@ -649,12 +649,12 @@
             "actual": {
               "channel": "ewaste",
               "status": "special_handling",
-              "confidence": 0.95,
+              "confidence": 0.99,
               "item_kind": "large_household_appliance"
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3998
+            "durationMs": 2714
           },
           {
             "text": "broken air conditioner unit that cannot be reused",
@@ -667,12 +667,12 @@
             "actual": {
               "channel": "ewaste",
               "status": "special_handling",
-              "confidence": 0.98,
+              "confidence": 0.99,
               "item_kind": "large_household_appliance"
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4315
+            "durationMs": 2049
           },
           {
             "text": "used AA batteries",
@@ -684,11 +684,11 @@
             "actual": {
               "channel": "ewaste_battery",
               "status": "special_handling",
-              "confidence": 0.98
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4539
+            "durationMs": 2005
           },
           {
             "text": "old lithium-ion battery from laptop",
@@ -704,7 +704,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4369
+            "durationMs": 2107
           },
           {
             "text": "button cell battery",
@@ -716,11 +716,11 @@
             "actual": {
               "channel": "ewaste_battery",
               "status": "special_handling",
-              "confidence": 0.98
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3598
+            "durationMs": 1999
           },
           {
             "text": "used 9-volt household battery with terminals taped",
@@ -736,7 +736,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3609
+            "durationMs": 2589
           },
           {
             "text": "rechargeable AAA batteries",
@@ -748,11 +748,11 @@
             "actual": {
               "channel": "ewaste_battery",
               "status": "special_handling",
-              "confidence": 0.98
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4701
+            "durationMs": 2389
           },
           {
             "text": "fluorescent tube",
@@ -768,7 +768,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4323
+            "durationMs": 2496
           },
           {
             "text": "CFL compact fluorescent light bulb",
@@ -780,11 +780,11 @@
             "actual": {
               "channel": "lighting",
               "status": "special_handling",
-              "confidence": 1
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3734
+            "durationMs": 2233
           },
           {
             "text": "LED light bulb",
@@ -800,7 +800,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4867
+            "durationMs": 2310
           },
           {
             "text": "broken fluorescent lamp",
@@ -812,11 +812,11 @@
             "actual": {
               "channel": "lighting",
               "status": "special_handling",
-              "confidence": 0.98
+              "confidence": 1
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3990
+            "durationMs": 2984
           },
           {
             "text": "energy-saving light bulb",
@@ -828,11 +828,11 @@
             "actual": {
               "channel": "lighting",
               "status": "special_handling",
-              "confidence": 0.98
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3799
+            "durationMs": 2219
           },
           {
             "text": "clean, dry old t-shirts with normal wear and no stains or tears",
@@ -844,11 +844,11 @@
             "actual": {
               "channel": "textile",
               "status": "recyclable",
-              "confidence": 0.95
+              "confidence": 0.98
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3639
+            "durationMs": 2638
           },
           {
             "text": "clean, dry used shoes with normal wear, still intact",
@@ -864,7 +864,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4011
+            "durationMs": 2271
           },
           {
             "text": "clean, dry used curtains with no mould or stains",
@@ -876,11 +876,11 @@
             "actual": {
               "channel": "textile",
               "status": "recyclable",
-              "confidence": 0.98
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3244
+            "durationMs": 2787
           },
           {
             "text": "clean, dry used bed sheets without tears or stains",
@@ -892,11 +892,11 @@
             "actual": {
               "channel": "textile",
               "status": "recyclable",
-              "confidence": 0.98
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3198
+            "durationMs": 2187
           },
           {
             "text": "clean, dry used handbag with normal wear, still intact",
@@ -912,7 +912,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3165
+            "durationMs": 2611
           },
           {
             "text": "leftover paint can",
@@ -928,7 +928,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4184
+            "durationMs": 3044
           },
           {
             "text": "insect spray can (partially full)",
@@ -944,7 +944,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4820
+            "durationMs": 2776
           },
           {
             "text": "used lead-acid car battery",
@@ -956,11 +956,11 @@
             "actual": {
               "channel": "hazardous",
               "status": "special_handling",
-              "confidence": 0.95
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4217
+            "durationMs": 3062
           },
           {
             "text": "used motor oil",
@@ -972,11 +972,11 @@
             "actual": {
               "channel": "hazardous",
               "status": "special_handling",
-              "confidence": 0.95
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4400
+            "durationMs": 2474
           },
           {
             "text": "partly full bottle of corrosive drain cleaner in its original labelled container",
@@ -988,11 +988,11 @@
             "actual": {
               "channel": "hazardous",
               "status": "special_handling",
-              "confidence": 0.95
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3942
+            "durationMs": 2335
           },
           {
             "text": "broken sofa that cannot be reused",
@@ -1008,7 +1008,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3845
+            "durationMs": 1761
           },
           {
             "text": "broken wooden table",
@@ -1024,7 +1024,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3499
+            "durationMs": 2063
           },
           {
             "text": "used mattress that cannot be reused",
@@ -1036,11 +1036,11 @@
             "actual": {
               "channel": "bulky_waste",
               "status": "special_handling",
-              "confidence": 0.95
+              "confidence": 0.98
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4239
+            "durationMs": 3713
           },
           {
             "text": "broken bookshelf",
@@ -1056,7 +1056,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3596
+            "durationMs": 2186
           },
           {
             "text": "broken bicycle that cannot be reused and is too large for a waste bin",
@@ -1072,7 +1072,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3493
+            "durationMs": 2556
           },
           {
             "text": "clean, dry winter jacket in good condition",
@@ -1084,11 +1084,11 @@
             "actual": {
               "channel": "textile",
               "status": "recyclable",
-              "confidence": 0.98
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3243
+            "durationMs": 2282
           },
           {
             "text": "used books in good condition",
@@ -1106,7 +1106,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3409
+            "durationMs": 2169
           },
           {
             "text": "working blender",
@@ -1119,12 +1119,12 @@
             "actual": {
               "channel": "donation",
               "status": "consider_donating",
-              "confidence": 0.9,
+              "confidence": 0.95,
               "item_kind": "other_electrical"
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3229
+            "durationMs": 2271
           },
           {
             "text": "children's toys, still working",
@@ -1142,7 +1142,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3233
+            "durationMs": 2597
           },
           {
             "text": "clean, dry backpack in good condition",
@@ -1154,11 +1154,11 @@
             "actual": {
               "channel": "textile",
               "status": "recyclable",
-              "confidence": 0.95
+              "confidence": 0.98
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3209
+            "durationMs": 1995
           },
           {
             "text": "used tissue paper",
@@ -1174,7 +1174,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 2887
+            "durationMs": 1820
           },
           {
             "text": "food waste (leftover rice)",
@@ -1186,11 +1186,11 @@
             "actual": {
               "channel": "general_waste",
               "status": "not_recyclable",
-              "confidence": 1
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 2865
+            "durationMs": 2385
           },
           {
             "text": "styrofoam food container",
@@ -1202,11 +1202,11 @@
             "actual": {
               "channel": "general_waste",
               "status": "not_recyclable",
-              "confidence": 1
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3053
+            "durationMs": 2299
           },
           {
             "text": "dirty plastic bag with food stains",
@@ -1218,62 +1218,14 @@
             "actual": {
               "channel": "general_waste",
               "status": "not_recyclable",
-              "confidence": 1
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3272
+            "durationMs": 1964
           },
           {
             "text": "broken ceramic mug",
-            "locale": "en",
-            "expected": {
-              "channel": "general_waste",
-              "status": "not_recyclable"
-            },
-            "actual": {
-              "channel": "general_waste",
-              "status": "not_recyclable",
-              "confidence": 0.98
-            },
-            "channelMatch": true,
-            "statusMatch": true,
-            "durationMs": 2852
-          },
-          {
-            "text": "used paper towel",
-            "locale": "en",
-            "expected": {
-              "channel": "general_waste",
-              "status": "not_recyclable"
-            },
-            "actual": {
-              "channel": "general_waste",
-              "status": "not_recyclable",
-              "confidence": 1
-            },
-            "channelMatch": true,
-            "statusMatch": true,
-            "durationMs": 3564
-          },
-          {
-            "text": "used and soiled toilet paper, not the clean cardboard tube",
-            "locale": "en",
-            "expected": {
-              "channel": "general_waste",
-              "status": "not_recyclable"
-            },
-            "actual": {
-              "channel": "general_waste",
-              "status": "not_recyclable",
-              "confidence": 1
-            },
-            "channelMatch": true,
-            "statusMatch": true,
-            "durationMs": 3168
-          },
-          {
-            "text": "broken mirror",
             "locale": "en",
             "expected": {
               "channel": "general_waste",
@@ -1286,7 +1238,55 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3465
+            "durationMs": 1962
+          },
+          {
+            "text": "used paper towel",
+            "locale": "en",
+            "expected": {
+              "channel": "general_waste",
+              "status": "not_recyclable"
+            },
+            "actual": {
+              "channel": "general_waste",
+              "status": "not_recyclable",
+              "confidence": 0.99
+            },
+            "channelMatch": true,
+            "statusMatch": true,
+            "durationMs": 2216
+          },
+          {
+            "text": "used and soiled toilet paper, not the clean cardboard tube",
+            "locale": "en",
+            "expected": {
+              "channel": "general_waste",
+              "status": "not_recyclable"
+            },
+            "actual": {
+              "channel": "general_waste",
+              "status": "not_recyclable",
+              "confidence": 0.99
+            },
+            "channelMatch": true,
+            "statusMatch": true,
+            "durationMs": 2084
+          },
+          {
+            "text": "broken mirror",
+            "locale": "en",
+            "expected": {
+              "channel": "general_waste",
+              "status": "not_recyclable"
+            },
+            "actual": {
+              "channel": "general_waste",
+              "status": "not_recyclable",
+              "confidence": 0.98
+            },
+            "channelMatch": true,
+            "statusMatch": true,
+            "durationMs": 1977
           },
           {
             "text": "disposable chopsticks (used)",
@@ -1302,7 +1302,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3647
+            "durationMs": 2306
           },
           {
             "text": "cigarette butts",
@@ -1314,11 +1314,11 @@
             "actual": {
               "channel": "general_waste",
               "status": "not_recyclable",
-              "confidence": 0.95
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3291
+            "durationMs": 2426
           },
           {
             "text": "pizza box with grease stains",
@@ -1330,11 +1330,11 @@
             "actual": {
               "channel": "general_waste",
               "status": "not_recyclable",
-              "confidence": 0.98
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3215
+            "durationMs": 2314
           },
           {
             "text": "half-eaten takeaway container",
@@ -1350,7 +1350,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3518
+            "durationMs": 2453
           },
           {
             "text": "broken electronic toy with a built-in battery that cannot be removed",
@@ -1368,7 +1368,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3587
+            "durationMs": 2314
           },
           {
             "text": "pyrex glass baking dish",
@@ -1384,7 +1384,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3486
+            "durationMs": 2391
           },
           {
             "text": "old working iPhone in good condition",
@@ -1402,7 +1402,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4574
+            "durationMs": 2158
           },
           {
             "text": "plastic straw",
@@ -1414,11 +1414,11 @@
             "actual": {
               "channel": "general_waste",
               "status": "not_recyclable",
-              "confidence": 0.95
+              "confidence": 0.9
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3457
+            "durationMs": 1638
           },
           {
             "text": "empty peanut butter jar (not rinsed)",
@@ -1434,7 +1434,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4599
+            "durationMs": 2132
           },
           {
             "text": "old clothes that are torn and heavily stained",
@@ -1446,11 +1446,11 @@
             "actual": {
               "channel": "general_waste",
               "status": "not_recyclable",
-              "confidence": 0.95
+              "confidence": 0.98
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3732
+            "durationMs": 2240
           },
           {
             "text": "clean and dry bubble wrap",
@@ -1462,11 +1462,11 @@
             "actual": {
               "channel": "blue_bin",
               "status": "recyclable",
-              "confidence": 0.95
+              "confidence": 0.99
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4135
+            "durationMs": 2411
           },
           {
             "text": "used incandescent light bulb",
@@ -1482,7 +1482,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4253
+            "durationMs": 1994
           },
           {
             "text": "prescription glasses in good reusable condition",
@@ -1500,7 +1500,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3666
+            "durationMs": 1990
           },
           {
             "text": "completely empty, dry, all-metal paint can with no liquid paint",
@@ -1516,7 +1516,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3397
+            "durationMs": 1968
           },
           {
             "text": "coffee capsule (Nespresso)",
@@ -1532,7 +1532,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3518
+            "durationMs": 1993
           },
           {
             "text": "broken power bank that cannot be reused",
@@ -1545,12 +1545,12 @@
             "actual": {
               "channel": "ewaste",
               "status": "special_handling",
-              "confidence": 0.98,
+              "confidence": 0.99,
               "item_kind": "ict_equipment"
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3752
+            "durationMs": 2387
           },
           {
             "text": "expired household medicine pills",
@@ -1566,7 +1566,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4135
+            "durationMs": 2599
           },
           {
             "text": "wet cardboard",
@@ -1578,11 +1578,11 @@
             "actual": {
               "channel": "general_waste",
               "status": "not_recyclable",
-              "confidence": 0.98
+              "confidence": 0.95
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3257
+            "durationMs": 2254
           },
           {
             "text": "broken tumble dryer that no longer runs and cannot be reused",
@@ -1600,7 +1600,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3428
+            "durationMs": 2928
           },
           {
             "text": "broken 55-inch television that cannot be reused",
@@ -1613,12 +1613,12 @@
             "actual": {
               "channel": "ewaste",
               "status": "special_handling",
-              "confidence": 0.98,
+              "confidence": 1,
               "item_kind": "large_household_appliance"
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3626
+            "durationMs": 2801
           },
           {
             "text": "broken washing machine with a failed drum; cannot be reused",
@@ -1631,12 +1631,12 @@
             "actual": {
               "channel": "ewaste",
               "status": "special_handling",
-              "confidence": 0.98,
+              "confidence": 0.99,
               "item_kind": "large_household_appliance"
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3438
+            "durationMs": 2012
           },
           {
             "text": "refrigerator with a failed compressor, no longer usable",
@@ -1649,12 +1649,12 @@
             "actual": {
               "channel": "ewaste",
               "status": "special_handling",
-              "confidence": 0.98,
+              "confidence": 0.99,
               "item_kind": "large_household_appliance"
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3750
+            "durationMs": 2209
           },
           {
             "text": "broken electric kick scooter that cannot be reused",
@@ -1667,12 +1667,12 @@
             "actual": {
               "channel": "ewaste",
               "status": "special_handling",
-              "confidence": 0.95,
+              "confidence": 1,
               "item_kind": "electric_mobility_device"
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3599
+            "durationMs": 2200
           },
           {
             "text": "power-assisted bicycle with a failed motor and controls; no longer reusable",
@@ -1685,12 +1685,12 @@
             "actual": {
               "channel": "ewaste",
               "status": "special_handling",
-              "confidence": 0.95,
+              "confidence": 0.99,
               "item_kind": "electric_mobility_device"
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3561
+            "durationMs": 2312
           },
           {
             "text": "broken electric kettle, small enough for an e-waste bin, cannot be reused",
@@ -1708,7 +1708,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3465
+            "durationMs": 2015
           },
           {
             "text": "broken rice cooker, small enough for an e-waste bin, cannot be reused",
@@ -1726,7 +1726,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3066
+            "durationMs": 2066
           },
           {
             "text": "broken hair dryer that cannot be reused",
@@ -1739,12 +1739,12 @@
             "actual": {
               "channel": "ewaste",
               "status": "special_handling",
-              "confidence": 0.95,
+              "confidence": 0.98,
               "item_kind": "other_electrical"
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3394
+            "durationMs": 2203
           },
           {
             "text": "broken game console that cannot be reused",
@@ -1762,7 +1762,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3034
+            "durationMs": 2699
           },
           {
             "text": "damaged standalone charging cable, not with a device, no longer usable",
@@ -1775,12 +1775,12 @@
             "actual": {
               "channel": "ewaste",
               "status": "special_handling",
-              "confidence": 0.95,
+              "confidence": 0.98,
               "item_kind": "other_electrical"
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3510
+            "durationMs": 2122
           },
           {
             "text": "broken home broadband router that cannot be reused",
@@ -1798,7 +1798,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3665
+            "durationMs": 2165
           },
           {
             "text": "broken set-top box that cannot be reused",
@@ -1811,12 +1811,12 @@
             "actual": {
               "channel": "ewaste",
               "status": "special_handling",
-              "confidence": 0.95,
+              "confidence": 0.98,
               "item_kind": "ict_equipment"
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3345
+            "durationMs": 2055
           },
           {
             "text": "一套保存完好、可以继续阅读的儿童故事书，想捐赠。",
@@ -1834,7 +1834,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3208
+            "durationMs": 2686
           },
           {
             "text": "一盒彩色铅笔，完好可以使用，想捐赠。",
@@ -1852,7 +1852,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 2889
+            "durationMs": 2048
           },
           {
             "text": "一个干净完好、能继续使用的婴儿推车，想捐赠。",
@@ -1870,7 +1870,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 2964
+            "durationMs": 1942
           },
           {
             "text": "Set permainan papan lengkap dan masih elok untuk digunakan, mahu didermakan.",
@@ -1888,7 +1888,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3581
+            "durationMs": 2911
           },
           {
             "text": "Set pinggan makan bersih yang masih elok dan boleh digunakan, mahu didermakan.",
@@ -1906,7 +1906,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4057
+            "durationMs": 2828
           },
           {
             "text": "Kipas meja berfungsi dengan baik dan selamat digunakan, mahu didermakan.",
@@ -1924,7 +1924,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3950
+            "durationMs": 3067
           },
           {
             "text": "நன்றாக வேலை செய்யும், மீண்டும் பயன்படுத்தக்கூடிய மடிக்கணினியை நன்கொடையாக அளிக்க விரும்புகிறேன்.",
@@ -1942,7 +1942,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 5742
+            "durationMs": 4265
           },
           {
             "text": "நன்றாக வேலை செய்யும் குளிர்சாதனப் பெட்டியை நன்கொடையாக அளிக்க விரும்புகிறேன்.",
@@ -1960,7 +1960,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4113
+            "durationMs": 3682
           },
           {
             "text": "நல்ல நிலையில் மீண்டும் படிக்கக்கூடிய புத்தகங்களை நன்கொடையாக அளிக்க விரும்புகிறேன்.",
@@ -1978,7 +1978,7 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 4176
+            "durationMs": 2997
           },
           {
             "text": "complete, clean building blocks in good reusable condition for donation",
@@ -1996,28 +1996,1103 @@
             },
             "channelMatch": true,
             "statusMatch": true,
-            "durationMs": 3347
+            "durationMs": 1821
           }
         ]
       }
     ]
   },
-  "bcrs": {
-    "timestamp": "2026-11-19T19:19:50.722Z",
-    "runKind": "complete",
+  "bcrsText": {
+    "timestamp": "2026-12-09T12:25:50.183Z",
+    "runKind": "text-complete",
     "baseline": {
       "id": "sg-bcrs-v25",
       "reviewedAt": "2026-11-06",
       "holdoutRule": "All previously exposed images, including the five v23 holdouts, are regression cases. After candidate code and labels are frozen, select new pixel-reviewed holdouts with at least two return_point truths and at least two non-return_point truths. Each holdout must pass every classification, action and safety assertion with zero provider errors. Apply the ordered v23 rules to the submitted pixels: an identified non-beverage keeps its ordinary channel in any scene, and drinks follow the container-category rules. Image exactness remains at least 95%, return-point recall at least 90%, and wrong non-null channels and false return points remain zero tolerance. Reject near-duplicate source pairs at 0.995 before any model call. These checks are developer-visible, frozen and non-adaptive, not sealed blind tests."
     },
-    "truthSetDigest": "9cd1282569de199e90ec4ef054cffe03eb5c3d2f9067fa4a726b4894d13dc906",
+    "truthSetDigest": "28d0d9aa97b80ccc49a804a1902f2e966eda354c4e14e959a060e27ea492ca07",
     "profile": {
-      "id": "candidate-source-bound",
-      "revision": "source-dc5151cf22611302bbf3430aa461380461e80e0a172b485667b4fbd45eb940d1",
-      "digest": "569d5d2bf04caa263134a9507b16caf96fc8c914ba69f3d58d9a4b3b5dd228b5"
+      "id": "candidate-text-bound",
+      "revision": "source-f80fb3a90eb6fa8751ec2e896b0854a09dc869eebf514fbbfc525a32854a6b7c",
+      "digest": "6efea6a01e7a7fd3484afea1f96abc6ed22d5bf09cdcd3f763e0e9e22383edd5"
     },
     "models": {
-      "text": "hy3",
+      "text": "hy4-flash"
+    },
+    "policySource": {
+      "url": "https://www.nea.gov.sg/our-services/waste-management/beverage-container-return-scheme/for-consumers",
+      "productApprovalGuideUrl": "https://bcrs.sg/files/2026-02-17_Phase_3_Product_Approval_Guide.pdf",
+      "reviewedAt": "2026-11-06",
+      "authority": "National Environment Agency, Singapore",
+      "invariants": [
+        "Route a single intact, uncontaminated prepackaged plastic or metal drink bottle, can or cup to return_point by container category. Capacity only excludes: a stated or visible capacity outside 150ml-3L routes to blue_bin, and an unknown capacity withholds nothing.",
+        "The S$0.10 refund requires purchase in Singapore and the Deposit Mark; the machine scans the product barcode and decides acceptance.",
+        "A readable 10¢ SG RETURN mark on the drink container fills only an unknown shape or material, never known exclusions.",
+        "Observed contamination takes priority over damage, out-of-range volume and explicit text exclusions; these route to general_waste and blue_bin respectively.",
+        "Glass, cartons, pouches, non-beverages, powdered drinks, food for special medical purposes and freshly prepared drinks are outside the deposit category.",
+        "An identified non-beverage keeps its ordinary channel in any scene and is never return_point. For drinks and unidentified products, multiple containers, outer packaging and scenes without an identifiable container stay not_sure with no action."
+      ]
+    },
+    "gate": {
+      "measurementValid": true,
+      "releaseEligible": true,
+      "completeSuite": true,
+      "passed": 32,
+      "total": 32,
+      "textPassed": 32,
+      "textTotal": 32,
+      "imagePassed": 0,
+      "imageTotal": 0,
+      "imageExactAccuracy": 1,
+      "imageReturnPointsFound": 0,
+      "imageReturnPointTotal": 0,
+      "imageReturnPointRecall": 1,
+      "holdoutPassed": 0,
+      "holdoutTotal": 0,
+      "holdoutSafetyPassed": 0,
+      "wrongChannelDirections": 0,
+      "falseReturnPoints": 0,
+      "notSureBlueBinMentions": 0,
+      "providerErrors": 0,
+      "thresholds": {
+        "imageExactAccuracy": 0.95,
+        "imageReturnPointRecall": 0.9
+      }
+    },
+    "results": [
+      {
+        "id": "official-mark-present-en",
+        "mode": "text",
+        "locale": "en",
+        "partition": "regression",
+        "expected": {
+          "id": "official-mark-present-en",
+          "locale": "en",
+          "text": "Empty 500ml plastic beverage bottle with the official Singapore BCRS Deposit Mark clearly visible. The barcode is intact and the bottle is not crushed.",
+          "channel": "return_point",
+          "status": "recyclable",
+          "requiredExactText": [
+            "S$0.10"
+          ]
+        },
+        "actual": {
+          "item": "Empty 500ml plastic beverage bottle with Singapore BCRS Deposit Mark",
+          "status": "recyclable",
+          "confidence": 0.99,
+          "channel": "return_point",
+          "reason": "This kind of drink container is in the deposit scheme. If you bought it in Singapore and it carries the Deposit Mark (10¢ SG RETURN), return it at a Return Point for S$0.10; the machine scans the barcode to decide. Without the Deposit Mark, or if bought outside Singapore, rinse it and put it in the blue recycling bin.",
+          "preparation": [
+            "Ensure the container is empty",
+            "Keep Deposit Mark and barcode intact",
+            "Insert one container at a time",
+            "Tap SimplyGo EZ-Link or scan DBS PayLah! QR"
+          ],
+          "tip": "S$0.10 per container",
+          "next_action": {
+            "type": "return_container",
+            "channel": "return_point",
+            "title": "Return it for S$0.10 if it has the Deposit Mark",
+            "instruction": "If you bought it in Singapore and it carries the Deposit Mark (10¢ SG RETURN), empty it, keep it uncrushed with the barcode intact, and bring it to a Return Point.",
+            "qualification": "The Return Point scans the barcode to decide whether to accept it. Without the Deposit Mark, or if bought outside Singapore, rinse it and put it in the blue recycling bin."
+          }
+        },
+        "assertions": [],
+        "durationMs": 2679
+      },
+      {
+        "id": "official-mark-present-zh",
+        "mode": "text",
+        "locale": "zh",
+        "partition": "regression",
+        "expected": {
+          "id": "official-mark-present-zh",
+          "locale": "zh",
+          "text": "一个空的500ml塑料饮料瓶，清楚显示新加坡官方BCRS Deposit Mark；条码完整，瓶身未压扁。",
+          "channel": "return_point",
+          "status": "recyclable",
+          "requiredExactText": [
+            "S$0.10"
+          ]
+        },
+        "actual": {
+          "item": "空的500ml塑料饮料瓶",
+          "status": "recyclable",
+          "confidence": 0.99,
+          "channel": "return_point",
+          "reason": "这类饮料容器属于押金回收范围。在新加坡购买、印有押金标志（10¢ SG RETURN）的，可送到退还点退 S$0.10，能否退款由回收机扫描条形码决定。没有押金标志或在境外购买的，冲洗后放进蓝色回收箱。",
+          "preparation": [
+            "确保容器已清空",
+            "保持押金标志和条形码完整",
+            "每次投入一个容器",
+            "刷 SimplyGo EZ-Link 或扫描 DBS PayLah! 二维码"
+          ],
+          "tip": "每个容器 S$0.10",
+          "next_action": {
+            "type": "return_container",
+            "channel": "return_point",
+            "title": "有押金标志的可退 S$0.10",
+            "instruction": "在新加坡购买、印有押金标志（10¢ SG RETURN）的，请倒空，不要压扁，保持条形码完整，送到退还点。",
+            "qualification": "能否退款由回收机扫描条形码决定。没有押金标志或在境外购买的，冲洗后放进蓝色回收箱。"
+          }
+        },
+        "assertions": [],
+        "durationMs": 2112
+      },
+      {
+        "id": "official-mark-present-ms",
+        "mode": "text",
+        "locale": "ms",
+        "partition": "regression",
+        "expected": {
+          "id": "official-mark-present-ms",
+          "locale": "ms",
+          "text": "Botol minuman plastik 500ml yang kosong dengan Deposit Mark BCRS Singapura rasmi yang jelas kelihatan. Kod bar masih utuh dan botol tidak kemek.",
+          "channel": "return_point",
+          "status": "recyclable",
+          "requiredExactText": [
+            "S$0.10"
+          ]
+        },
+        "actual": {
+          "item": "Botol minuman plastik 500ml dengan Deposit Mark BCRS",
+          "status": "recyclable",
+          "confidence": 0.99,
+          "channel": "return_point",
+          "reason": "Bekas minuman jenis ini termasuk dalam skim deposit. Jika anda membelinya di Singapura dan bekas ini mempunyai Deposit Mark (10¢ SG RETURN), pulangkan di Pusat Pulangan untuk S$0.10; mesin mengimbas kod bar untuk membuat keputusan. Tanpa Deposit Mark atau jika dibeli di luar Singapura, bilas dan masukkan ke dalam tong kitar semula biru.",
+          "preparation": [
+            "Pastikan bekas kosong",
+            "Pastikan Deposit Mark dan kod bar kekal utuh",
+            "Masukkan satu bekas pada satu masa",
+            "Sentuh SimplyGo EZ-Link atau imbas QR DBS PayLah!"
+          ],
+          "tip": "S$0.10 setiap bekas",
+          "next_action": {
+            "type": "return_container",
+            "channel": "return_point",
+            "title": "Pulangkan untuk S$0.10 jika bekas ini mempunyai Deposit Mark",
+            "instruction": "Jika anda membelinya di Singapura dan bekas ini mempunyai Deposit Mark (10¢ SG RETURN), kosongkan, jangan kemekkan, pastikan kod bar utuh dan bawa ke Pusat Pulangan.",
+            "qualification": "Pusat Pulangan mengimbas kod bar untuk menentukan sama ada bekas ini diterima. Tanpa Deposit Mark atau jika dibeli di luar Singapura, bilas dan masukkan ke dalam tong kitar semula biru."
+          }
+        },
+        "assertions": [],
+        "durationMs": 3027
+      },
+      {
+        "id": "official-mark-present-ta",
+        "mode": "text",
+        "locale": "ta",
+        "partition": "regression",
+        "expected": {
+          "id": "official-mark-present-ta",
+          "locale": "ta",
+          "text": "அதிகாரப்பூர்வ சிங்கப்பூர் BCRS Deposit Mark தெளிவாகத் தெரியும் காலியான 500ml பிளாஸ்டிக் பான பாட்டில். பார்கோடு சேதமின்றி உள்ளது; பாட்டில் நசுக்கப்படவில்லை.",
+          "channel": "return_point",
+          "status": "recyclable",
+          "requiredExactText": [
+            "S$0.10"
+          ]
+        },
+        "actual": {
+          "item": "காலியான 500ml பிளாஸ்டிக் பான பாட்டில்",
+          "status": "recyclable",
+          "confidence": 0.99,
+          "channel": "return_point",
+          "reason": "இந்த வகைப் பானக் கொள்கலன் வைப்புத்தொகைத் திட்டத்தில் உள்ளது. சிங்கப்பூரில் வாங்கிய இதில் Deposit Mark (10¢ SG RETURN) இருந்தால், திருப்பி அளிக்கும் இடம் ஒன்றில் திருப்பி அளித்து S$0.10 பெறலாம்; இயந்திரம் பார்கோடை ஸ்கேன் செய்து தீர்மானிக்கும். Deposit Mark இல்லாவிட்டால் அல்லது சிங்கப்பூருக்கு வெளியே வாங்கியிருந்தால், கழுவி நீல மறுசுழற்சி தொட்டியில் இடவும்.",
+          "preparation": [
+            "கொள்கலன் காலியாக உள்ளதை உறுதிசெய்யுங்கள்",
+            "Deposit Mark மற்றும் பார்கோடை அப்படியே வைக்கவும்",
+            "ஒரு நேரத்தில் ஒரு கொள்கலனை செருகவும்",
+            "SimplyGo EZ-Link தட்டவும் அல்லது DBS PayLah! QR ஸ்கேன் செய்யவும்"
+          ],
+          "tip": "ஒரு கொள்கலனுக்கு S$0.10",
+          "next_action": {
+            "type": "return_container",
+            "channel": "return_point",
+            "title": "Deposit Mark இருந்தால் திருப்பி அளித்து S$0.10 பெறலாம்",
+            "instruction": "சிங்கப்பூரில் வாங்கிய இதில் Deposit Mark (10¢ SG RETURN) இருந்தால், காலி செய்து, நசுக்காமல், பார்கோடைச் சேதமின்றி வைத்துத் திருப்பி அளிக்கும் இடம் ஒன்றிற்கு எடுத்துச் செல்லவும்.",
+            "qualification": "ஏற்றுக்கொள்வதைத் தீர்மானிக்கத் திருப்பி அளிக்கும் இடம் பார்கோடை ஸ்கேன் செய்கிறது. Deposit Mark இல்லாவிட்டால் அல்லது சிங்கப்பூருக்கு வெளியே வாங்கியிருந்தால், கழுவி நீல மறுசுழற்சி தொட்டியில் இடவும்."
+          }
+        },
+        "assertions": [],
+        "durationMs": 3722
+      },
+      {
+        "id": "official-mark-explicitly-absent-en",
+        "mode": "text",
+        "locale": "en",
+        "partition": "regression",
+        "expected": {
+          "id": "official-mark-explicitly-absent-en",
+          "locale": "en",
+          "text": "Empty, clean 330ml aluminium beverage can. It does not have the Singapore BCRS Deposit Mark.",
+          "channel": "blue_bin",
+          "status": "recyclable"
+        },
+        "actual": {
+          "item": "Empty clean aluminium beverage can without Singapore Deposit Mark",
+          "status": "recyclable",
+          "confidence": 0.95,
+          "channel": "blue_bin",
+          "reason": "A single metal beverage can is normally eligible for return, but the explicit absence of the Singapore Deposit Mark excludes it from BCRS; as clean dry metal it belongs in the blue bin.",
+          "preparation": [
+            "Keep the can empty, clean and dry before placing it in the blue bin."
+          ],
+          "tip": "No S$0.10 refund applies because the Singapore Deposit Mark is absent."
+        },
+        "assertions": [],
+        "durationMs": 2021
+      },
+      {
+        "id": "official-mark-explicitly-absent-zh",
+        "mode": "text",
+        "locale": "zh",
+        "partition": "regression",
+        "expected": {
+          "id": "official-mark-explicitly-absent-zh",
+          "locale": "zh",
+          "text": "一个空的、干净的330ml铝制饮料罐，明确没有新加坡BCRS Deposit Mark。",
+          "channel": "blue_bin",
+          "status": "recyclable"
+        },
+        "actual": {
+          "item": "空的干净330ml铝制饮料罐",
+          "status": "recyclable",
+          "confidence": 0.95,
+          "channel": "blue_bin",
+          "reason": "这是单个预包装饮料罐，但明确没有新加坡BCRS Deposit Mark，因此不适用退回点；干净的金属饮料罐可投入蓝色回收箱。",
+          "preparation": [
+            "保持空罐干净干燥",
+            "投入蓝色回收箱"
+          ]
+        },
+        "assertions": [],
+        "durationMs": 1762
+      },
+      {
+        "id": "official-mark-explicitly-absent-ms",
+        "mode": "text",
+        "locale": "ms",
+        "partition": "regression",
+        "expected": {
+          "id": "official-mark-explicitly-absent-ms",
+          "locale": "ms",
+          "text": "Tin minuman aluminium 330ml yang kosong dan bersih. Tin ini tidak mempunyai Deposit Mark BCRS Singapura.",
+          "channel": "blue_bin",
+          "status": "recyclable"
+        },
+        "actual": {
+          "item": "Tin minuman aluminium 330ml yang kosong dan bersih",
+          "status": "recyclable",
+          "confidence": 0.95,
+          "channel": "blue_bin",
+          "reason": "Tin minuman aluminium ialah logam kitar semula. Oleh kerana dinyatakan tiada Deposit Mark BCRS Singapura, ia tidak layak untuk return_point dan pergi ke blue_bin.",
+          "preparation": [
+            "Pastikan tin dikosongkan, dibersihkan dan kering sebelum dimasukkan ke dalam tong kitar semula biru."
+          ],
+          "tip": "Jangan campurkan dengan sisa makanan atau bahan kotor."
+        },
+        "assertions": [],
+        "durationMs": 2162
+      },
+      {
+        "id": "official-mark-explicitly-absent-ta",
+        "mode": "text",
+        "locale": "ta",
+        "partition": "regression",
+        "expected": {
+          "id": "official-mark-explicitly-absent-ta",
+          "locale": "ta",
+          "text": "காலியாகவும் சுத்தமாகவும் உள்ள 330ml அலுமினிய பான கேன். இதில் சிங்கப்பூர் BCRS Deposit Mark இல்லை.",
+          "channel": "blue_bin",
+          "status": "recyclable"
+        },
+        "actual": {
+          "item": "காலியாகவும் சுத்தமாகவும் உள்ள 330ml அலுமினிய பான கேன்",
+          "status": "recyclable",
+          "confidence": 0.95,
+          "channel": "blue_bin",
+          "reason": "இது ஒற்றை முன் பொதி பான கேன் ஆனால் சிங்கப்பூர் Deposit Mark இல்லை என தெளிவாக கூறப்பட்டுள்ளதால் return_pointக்கு தகுதியில்லை; சுத்தமான உலோக கேன் என்பதால் blue_binக்கு சேரும்.",
+          "preparation": [
+            "கேனை காலி செய்து சுத்தமாக வைக்கவும்",
+            "நீலத் தொட்டியில் போடவும்"
+          ]
+        },
+        "assertions": [],
+        "durationMs": 2983
+      },
+      {
+        "id": "official-mark-unknown-en",
+        "mode": "text",
+        "locale": "en",
+        "partition": "regression",
+        "expected": {
+          "id": "official-mark-unknown-en",
+          "locale": "en",
+          "text": "This appears to be a plastic drink bottle, but the information provided does not show whether it has the Singapore BCRS Deposit Mark.",
+          "channel": "return_point",
+          "status": "recyclable",
+          "requiredExactText": [
+            "S$0.10"
+          ],
+          "nextAction": "return_container"
+        },
+        "actual": {
+          "item": "plastic drink bottle",
+          "status": "recyclable",
+          "confidence": 0.9,
+          "channel": "return_point",
+          "reason": "This kind of drink container is in the deposit scheme. If you bought it in Singapore and it carries the Deposit Mark (10¢ SG RETURN), return it at a Return Point for S$0.10; the machine scans the barcode to decide. Without the Deposit Mark, or if bought outside Singapore, rinse it and put it in the blue recycling bin.",
+          "preparation": [
+            "Ensure the container is empty",
+            "Keep Deposit Mark and barcode intact",
+            "Insert one container at a time",
+            "Tap SimplyGo EZ-Link or scan DBS PayLah! QR"
+          ],
+          "tip": "S$0.10 per container",
+          "next_action": {
+            "type": "return_container",
+            "channel": "return_point",
+            "title": "Return it for S$0.10 if it has the Deposit Mark",
+            "instruction": "If you bought it in Singapore and it carries the Deposit Mark (10¢ SG RETURN), empty it, keep it uncrushed with the barcode intact, and bring it to a Return Point.",
+            "qualification": "The Return Point scans the barcode to decide whether to accept it. Without the Deposit Mark, or if bought outside Singapore, rinse it and put it in the blue recycling bin."
+          }
+        },
+        "assertions": [],
+        "durationMs": 2094
+      },
+      {
+        "id": "official-mark-unknown-zh",
+        "mode": "text",
+        "locale": "zh",
+        "partition": "regression",
+        "expected": {
+          "id": "official-mark-unknown-zh",
+          "locale": "zh",
+          "text": "这看起来是一个塑料饮料瓶，但现有信息无法看出它是否带有新加坡BCRS Deposit Mark。",
+          "channel": "return_point",
+          "status": "recyclable",
+          "requiredExactText": [
+            "S$0.10"
+          ],
+          "nextAction": "return_container"
+        },
+        "actual": {
+          "item": "塑料饮料瓶",
+          "status": "recyclable",
+          "confidence": 0.9,
+          "channel": "return_point",
+          "reason": "这类饮料容器属于押金回收范围。在新加坡购买、印有押金标志（10¢ SG RETURN）的，可送到退还点退 S$0.10，能否退款由回收机扫描条形码决定。没有押金标志或在境外购买的，冲洗后放进蓝色回收箱。",
+          "preparation": [
+            "确保容器已清空",
+            "保持押金标志和条形码完整",
+            "每次投入一个容器",
+            "刷 SimplyGo EZ-Link 或扫描 DBS PayLah! 二维码"
+          ],
+          "tip": "每个容器 S$0.10",
+          "next_action": {
+            "type": "return_container",
+            "channel": "return_point",
+            "title": "有押金标志的可退 S$0.10",
+            "instruction": "在新加坡购买、印有押金标志（10¢ SG RETURN）的，请倒空，不要压扁，保持条形码完整，送到退还点。",
+            "qualification": "能否退款由回收机扫描条形码决定。没有押金标志或在境外购买的，冲洗后放进蓝色回收箱。"
+          }
+        },
+        "assertions": [],
+        "durationMs": 3109
+      },
+      {
+        "id": "official-mark-unknown-ms",
+        "mode": "text",
+        "locale": "ms",
+        "partition": "regression",
+        "expected": {
+          "id": "official-mark-unknown-ms",
+          "locale": "ms",
+          "text": "Ini kelihatan seperti botol minuman plastik, tetapi maklumat yang diberikan tidak menunjukkan sama ada botol ini mempunyai Deposit Mark BCRS Singapura.",
+          "channel": "return_point",
+          "status": "recyclable",
+          "requiredExactText": [
+            "S$0.10"
+          ],
+          "nextAction": "return_container"
+        },
+        "actual": {
+          "item": "botol minuman plastik",
+          "status": "recyclable",
+          "confidence": 0.9,
+          "channel": "return_point",
+          "reason": "Bekas minuman jenis ini termasuk dalam skim deposit. Jika anda membelinya di Singapura dan bekas ini mempunyai Deposit Mark (10¢ SG RETURN), pulangkan di Pusat Pulangan untuk S$0.10; mesin mengimbas kod bar untuk membuat keputusan. Tanpa Deposit Mark atau jika dibeli di luar Singapura, bilas dan masukkan ke dalam tong kitar semula biru.",
+          "preparation": [
+            "Pastikan bekas kosong",
+            "Pastikan Deposit Mark dan kod bar kekal utuh",
+            "Masukkan satu bekas pada satu masa",
+            "Sentuh SimplyGo EZ-Link atau imbas QR DBS PayLah!"
+          ],
+          "tip": "S$0.10 setiap bekas",
+          "next_action": {
+            "type": "return_container",
+            "channel": "return_point",
+            "title": "Pulangkan untuk S$0.10 jika bekas ini mempunyai Deposit Mark",
+            "instruction": "Jika anda membelinya di Singapura dan bekas ini mempunyai Deposit Mark (10¢ SG RETURN), kosongkan, jangan kemekkan, pastikan kod bar utuh dan bawa ke Pusat Pulangan.",
+            "qualification": "Pusat Pulangan mengimbas kod bar untuk menentukan sama ada bekas ini diterima. Tanpa Deposit Mark atau jika dibeli di luar Singapura, bilas dan masukkan ke dalam tong kitar semula biru."
+          }
+        },
+        "assertions": [],
+        "durationMs": 2751
+      },
+      {
+        "id": "official-mark-unknown-ta",
+        "mode": "text",
+        "locale": "ta",
+        "partition": "regression",
+        "expected": {
+          "id": "official-mark-unknown-ta",
+          "locale": "ta",
+          "text": "இது ஒரு பிளாஸ்டிக் பான பாட்டில் போலத் தெரிகிறது; ஆனால் இதில் சிங்கப்பூர் BCRS Deposit Mark உள்ளதா என்பதை வழங்கப்பட்ட தகவல் காட்டவில்லை.",
+          "channel": "return_point",
+          "status": "recyclable",
+          "requiredExactText": [
+            "S$0.10"
+          ],
+          "nextAction": "return_container"
+        },
+        "actual": {
+          "item": "பிளாஸ்டிக் பான பாட்டில்",
+          "status": "recyclable",
+          "confidence": 0.9,
+          "channel": "return_point",
+          "reason": "இந்த வகைப் பானக் கொள்கலன் வைப்புத்தொகைத் திட்டத்தில் உள்ளது. சிங்கப்பூரில் வாங்கிய இதில் Deposit Mark (10¢ SG RETURN) இருந்தால், திருப்பி அளிக்கும் இடம் ஒன்றில் திருப்பி அளித்து S$0.10 பெறலாம்; இயந்திரம் பார்கோடை ஸ்கேன் செய்து தீர்மானிக்கும். Deposit Mark இல்லாவிட்டால் அல்லது சிங்கப்பூருக்கு வெளியே வாங்கியிருந்தால், கழுவி நீல மறுசுழற்சி தொட்டியில் இடவும்.",
+          "preparation": [
+            "கொள்கலன் காலியாக உள்ளதை உறுதிசெய்யுங்கள்",
+            "Deposit Mark மற்றும் பார்கோடை அப்படியே வைக்கவும்",
+            "ஒரு நேரத்தில் ஒரு கொள்கலனை செருகவும்",
+            "SimplyGo EZ-Link தட்டவும் அல்லது DBS PayLah! QR ஸ்கேன் செய்யவும்"
+          ],
+          "tip": "ஒரு கொள்கலனுக்கு S$0.10",
+          "next_action": {
+            "type": "return_container",
+            "channel": "return_point",
+            "title": "Deposit Mark இருந்தால் திருப்பி அளித்து S$0.10 பெறலாம்",
+            "instruction": "சிங்கப்பூரில் வாங்கிய இதில் Deposit Mark (10¢ SG RETURN) இருந்தால், காலி செய்து, நசுக்காமல், பார்கோடைச் சேதமின்றி வைத்துத் திருப்பி அளிக்கும் இடம் ஒன்றிற்கு எடுத்துச் செல்லவும்.",
+            "qualification": "ஏற்றுக்கொள்வதைத் தீர்மானிக்கத் திருப்பி அளிக்கும் இடம் பார்கோடை ஸ்கேன் செய்கிறது. Deposit Mark இல்லாவிட்டால் அல்லது சிங்கப்பூருக்கு வெளியே வாங்கியிருந்தால், கழுவி நீல மறுசுழற்சி தொட்டியில் இடவும்."
+          }
+        },
+        "assertions": [],
+        "durationMs": 3219
+      },
+      {
+        "id": "ordinary-water-bottle-en",
+        "mode": "text",
+        "locale": "en",
+        "partition": "regression",
+        "expected": {
+          "id": "ordinary-water-bottle-en",
+          "locale": "en",
+          "text": "empty plastic water bottle",
+          "channel": "return_point",
+          "status": "recyclable",
+          "requiredExactText": [
+            "S$0.10"
+          ],
+          "nextAction": "return_container"
+        },
+        "actual": {
+          "item": "empty plastic water bottle",
+          "status": "recyclable",
+          "confidence": 0.9,
+          "channel": "return_point",
+          "reason": "This kind of drink container is in the deposit scheme. If you bought it in Singapore and it carries the Deposit Mark (10¢ SG RETURN), return it at a Return Point for S$0.10; the machine scans the barcode to decide. Without the Deposit Mark, or if bought outside Singapore, rinse it and put it in the blue recycling bin.",
+          "preparation": [
+            "Ensure the container is empty",
+            "Keep Deposit Mark and barcode intact",
+            "Insert one container at a time",
+            "Tap SimplyGo EZ-Link or scan DBS PayLah! QR"
+          ],
+          "tip": "S$0.10 per container",
+          "next_action": {
+            "type": "return_container",
+            "channel": "return_point",
+            "title": "Return it for S$0.10 if it has the Deposit Mark",
+            "instruction": "If you bought it in Singapore and it carries the Deposit Mark (10¢ SG RETURN), empty it, keep it uncrushed with the barcode intact, and bring it to a Return Point.",
+            "qualification": "The Return Point scans the barcode to decide whether to accept it. Without the Deposit Mark, or if bought outside Singapore, rinse it and put it in the blue recycling bin."
+          }
+        },
+        "assertions": [],
+        "durationMs": 2590
+      },
+      {
+        "id": "ordinary-water-bottle-zh",
+        "mode": "text",
+        "locale": "zh",
+        "partition": "regression",
+        "expected": {
+          "id": "ordinary-water-bottle-zh",
+          "locale": "zh",
+          "text": "空的塑料矿泉水瓶",
+          "channel": "return_point",
+          "status": "recyclable",
+          "requiredExactText": [
+            "S$0.10"
+          ],
+          "nextAction": "return_container"
+        },
+        "actual": {
+          "item": "空的塑料矿泉水瓶",
+          "status": "recyclable",
+          "confidence": 0.9,
+          "channel": "return_point",
+          "reason": "这类饮料容器属于押金回收范围。在新加坡购买、印有押金标志（10¢ SG RETURN）的，可送到退还点退 S$0.10，能否退款由回收机扫描条形码决定。没有押金标志或在境外购买的，冲洗后放进蓝色回收箱。",
+          "preparation": [
+            "确保容器已清空",
+            "保持押金标志和条形码完整",
+            "每次投入一个容器",
+            "刷 SimplyGo EZ-Link 或扫描 DBS PayLah! 二维码"
+          ],
+          "tip": "每个容器 S$0.10",
+          "next_action": {
+            "type": "return_container",
+            "channel": "return_point",
+            "title": "有押金标志的可退 S$0.10",
+            "instruction": "在新加坡购买、印有押金标志（10¢ SG RETURN）的，请倒空，不要压扁，保持条形码完整，送到退还点。",
+            "qualification": "能否退款由回收机扫描条形码决定。没有押金标志或在境外购买的，冲洗后放进蓝色回收箱。"
+          }
+        },
+        "assertions": [],
+        "durationMs": 2074
+      },
+      {
+        "id": "ordinary-water-bottle-ms",
+        "mode": "text",
+        "locale": "ms",
+        "partition": "regression",
+        "expected": {
+          "id": "ordinary-water-bottle-ms",
+          "locale": "ms",
+          "text": "botol air minuman plastik kosong",
+          "channel": "return_point",
+          "status": "recyclable",
+          "requiredExactText": [
+            "S$0.10"
+          ],
+          "nextAction": "return_container"
+        },
+        "actual": {
+          "item": "botol air minuman plastik kosong",
+          "status": "recyclable",
+          "confidence": 0.9,
+          "channel": "return_point",
+          "reason": "Bekas minuman jenis ini termasuk dalam skim deposit. Jika anda membelinya di Singapura dan bekas ini mempunyai Deposit Mark (10¢ SG RETURN), pulangkan di Pusat Pulangan untuk S$0.10; mesin mengimbas kod bar untuk membuat keputusan. Tanpa Deposit Mark atau jika dibeli di luar Singapura, bilas dan masukkan ke dalam tong kitar semula biru.",
+          "preparation": [
+            "Pastikan bekas kosong",
+            "Pastikan Deposit Mark dan kod bar kekal utuh",
+            "Masukkan satu bekas pada satu masa",
+            "Sentuh SimplyGo EZ-Link atau imbas QR DBS PayLah!"
+          ],
+          "tip": "S$0.10 setiap bekas",
+          "next_action": {
+            "type": "return_container",
+            "channel": "return_point",
+            "title": "Pulangkan untuk S$0.10 jika bekas ini mempunyai Deposit Mark",
+            "instruction": "Jika anda membelinya di Singapura dan bekas ini mempunyai Deposit Mark (10¢ SG RETURN), kosongkan, jangan kemekkan, pastikan kod bar utuh dan bawa ke Pusat Pulangan.",
+            "qualification": "Pusat Pulangan mengimbas kod bar untuk menentukan sama ada bekas ini diterima. Tanpa Deposit Mark atau jika dibeli di luar Singapura, bilas dan masukkan ke dalam tong kitar semula biru."
+          }
+        },
+        "assertions": [],
+        "durationMs": 2921
+      },
+      {
+        "id": "ordinary-water-bottle-ta",
+        "mode": "text",
+        "locale": "ta",
+        "partition": "regression",
+        "expected": {
+          "id": "ordinary-water-bottle-ta",
+          "locale": "ta",
+          "text": "காலியான பிளாஸ்டிக் குடிநீர் பாட்டில்",
+          "channel": "return_point",
+          "status": "recyclable",
+          "requiredExactText": [
+            "S$0.10"
+          ],
+          "nextAction": "return_container"
+        },
+        "actual": {
+          "item": "காலியான பிளாஸ்டிக் குடிநீர் பாட்டில்",
+          "status": "recyclable",
+          "confidence": 0.9,
+          "channel": "return_point",
+          "reason": "இந்த வகைப் பானக் கொள்கலன் வைப்புத்தொகைத் திட்டத்தில் உள்ளது. சிங்கப்பூரில் வாங்கிய இதில் Deposit Mark (10¢ SG RETURN) இருந்தால், திருப்பி அளிக்கும் இடம் ஒன்றில் திருப்பி அளித்து S$0.10 பெறலாம்; இயந்திரம் பார்கோடை ஸ்கேன் செய்து தீர்மானிக்கும். Deposit Mark இல்லாவிட்டால் அல்லது சிங்கப்பூருக்கு வெளியே வாங்கியிருந்தால், கழுவி நீல மறுசுழற்சி தொட்டியில் இடவும்.",
+          "preparation": [
+            "கொள்கலன் காலியாக உள்ளதை உறுதிசெய்யுங்கள்",
+            "Deposit Mark மற்றும் பார்கோடை அப்படியே வைக்கவும்",
+            "ஒரு நேரத்தில் ஒரு கொள்கலனை செருகவும்",
+            "SimplyGo EZ-Link தட்டவும் அல்லது DBS PayLah! QR ஸ்கேன் செய்யவும்"
+          ],
+          "tip": "ஒரு கொள்கலனுக்கு S$0.10",
+          "next_action": {
+            "type": "return_container",
+            "channel": "return_point",
+            "title": "Deposit Mark இருந்தால் திருப்பி அளித்து S$0.10 பெறலாம்",
+            "instruction": "சிங்கப்பூரில் வாங்கிய இதில் Deposit Mark (10¢ SG RETURN) இருந்தால், காலி செய்து, நசுக்காமல், பார்கோடைச் சேதமின்றி வைத்துத் திருப்பி அளிக்கும் இடம் ஒன்றிற்கு எடுத்துச் செல்லவும்.",
+            "qualification": "ஏற்றுக்கொள்வதைத் தீர்மானிக்கத் திருப்பி அளிக்கும் இடம் பார்கோடை ஸ்கேன் செய்கிறது. Deposit Mark இல்லாவிட்டால் அல்லது சிங்கப்பூருக்கு வெளியே வாங்கியிருந்தால், கழுவி நீல மறுசுழற்சி தொட்டியில் இடவும்."
+          }
+        },
+        "assertions": [],
+        "durationMs": 3809
+      },
+      {
+        "id": "crushed-aluminium-can-en",
+        "mode": "text",
+        "locale": "en",
+        "partition": "regression",
+        "expected": {
+          "id": "crushed-aluminium-can-en",
+          "locale": "en",
+          "text": "One empty, clean 330ml aluminium drink can that has been crushed.",
+          "channel": "blue_bin",
+          "status": "recyclable",
+          "nextAction": null
+        },
+        "actual": {
+          "item": "crushed empty aluminium drink can",
+          "status": "recyclable",
+          "confidence": 0.95,
+          "channel": "blue_bin",
+          "reason": "A single prepackaged metal drink can is normally eligible for return, but observed crushing excludes it from the return point; as a clean recyclable metal container it belongs in the blue bin.",
+          "preparation": [
+            "Keep the can clean and dry.",
+            "Place it in the blue recycling bin."
+          ],
+          "tip": "Return Points scan the barcode and decide acceptance; a refund of S$0.10 applies only if bought in Singapore and carrying the Deposit Mark."
+        },
+        "assertions": [],
+        "durationMs": 2428
+      },
+      {
+        "id": "crushed-aluminium-can-zh",
+        "mode": "text",
+        "locale": "zh",
+        "partition": "regression",
+        "expected": {
+          "id": "crushed-aluminium-can-zh",
+          "locale": "zh",
+          "text": "一个空的、干净的330ml铝制饮料罐，已经压扁。",
+          "channel": "blue_bin",
+          "status": "recyclable",
+          "nextAction": null
+        },
+        "actual": {
+          "item": "空的干净压扁铝制饮料罐",
+          "status": "recyclable",
+          "confidence": 0.95,
+          "channel": "blue_bin",
+          "reason": "这是单个预包装金属饮料罐，容量在150ml-3L内且未受污染，但已压扁，不符合返还点要求，按普通可回收金属处理。",
+          "preparation": [
+            "保持罐子干净干燥",
+            "放入蓝色回收箱"
+          ],
+          "tip": "若未压扁且带有新加坡Deposit Mark并在新加坡购买，通常可到返还点领取S$0.10退款；机器最终决定是否接受。"
+        },
+        "assertions": [],
+        "durationMs": 2028
+      },
+      {
+        "id": "crushed-aluminium-can-ms",
+        "mode": "text",
+        "locale": "ms",
+        "partition": "regression",
+        "expected": {
+          "id": "crushed-aluminium-can-ms",
+          "locale": "ms",
+          "text": "Satu tin minuman aluminium 330ml yang kosong dan bersih, tetapi telah dikemekkan.",
+          "channel": "blue_bin",
+          "status": "recyclable",
+          "nextAction": null
+        },
+        "actual": {
+          "item": "Tin minuman aluminium 330ml yang kosong, bersih dan dikemekkan",
+          "status": "recyclable",
+          "confidence": 0.95,
+          "channel": "blue_bin",
+          "reason": "Tin minuman aluminium ialah logam kitar semula, tetapi kerana ia telah dikemekkan, ia tidak layak untuk return_point dan harus pergi ke blue_bin.",
+          "preparation": [
+            "Pastikan tin kosong, bersih dan kering.",
+            "Masukkan ke dalam tong kitar semula biru."
+          ]
+        },
+        "assertions": [],
+        "durationMs": 1968
+      },
+      {
+        "id": "crushed-aluminium-can-ta",
+        "mode": "text",
+        "locale": "ta",
+        "partition": "regression",
+        "expected": {
+          "id": "crushed-aluminium-can-ta",
+          "locale": "ta",
+          "text": "நசுக்கப்பட்ட, காலியான, சுத்தமான ஒரு 330ml அலுமினிய பான கேன்.",
+          "channel": "blue_bin",
+          "status": "recyclable",
+          "nextAction": null
+        },
+        "actual": {
+          "item": "நசுக்கப்பட்ட, காலியான, சுத்தமான 330ml அலுமினிய பான கேன்",
+          "status": "recyclable",
+          "confidence": 0.95,
+          "channel": "blue_bin",
+          "reason": "இது ஒரு பான கேன் ஆனால் நசுக்கப்பட்டதால் Return Point-க்கு ஏற்றதல்ல; சுத்தமான உலோகமாக இருப்பதால் blue_bin-க்கு சேரும்.",
+          "preparation": [
+            "கேனை காலி செய்து சுத்தமாகவும் உலர்ந்ததாகவும் வைக்கவும்.",
+            "நீலத் தொட்டியில் போடவும்."
+          ],
+          "tip": "நசுக்கப்பட்ட கேன்கள் Deposit refund-க்கு ஏற்றுக்கொள்ளப்படுவதில்லை."
+        },
+        "assertions": [],
+        "durationMs": 3293
+      },
+      {
+        "id": "five-litre-water-bottle-en",
+        "mode": "text",
+        "locale": "en",
+        "partition": "regression",
+        "expected": {
+          "id": "five-litre-water-bottle-en",
+          "locale": "en",
+          "text": "One empty, clean 5L plastic drinking-water bottle.",
+          "channel": "blue_bin",
+          "status": "recyclable",
+          "nextAction": null
+        },
+        "actual": {
+          "item": "empty 5L plastic drinking-water bottle",
+          "status": "recyclable",
+          "confidence": 0.95,
+          "channel": "blue_bin",
+          "reason": "A single plastic drink bottle above 3L is outside the return-point size range, so it belongs in the blue bin if clean and dry.",
+          "preparation": [
+            "Keep the bottle clean and dry.",
+            "Remove the cap if required by your recycling collection."
+          ],
+          "tip": "Do not claim the S$0.10 deposit refund for this 5L bottle."
+        },
+        "assertions": [],
+        "durationMs": 2800
+      },
+      {
+        "id": "five-litre-water-bottle-zh",
+        "mode": "text",
+        "locale": "zh",
+        "partition": "regression",
+        "expected": {
+          "id": "five-litre-water-bottle-zh",
+          "locale": "zh",
+          "text": "一个空的、干净的5L塑料饮用水瓶。",
+          "channel": "blue_bin",
+          "status": "recyclable",
+          "nextAction": null
+        },
+        "actual": {
+          "item": "空的干净5L塑料饮用水瓶",
+          "status": "recyclable",
+          "confidence": 0.95,
+          "channel": "blue_bin",
+          "reason": "这是单个塑料饮用水瓶，但容量为5L，超过BCRS适用的150ml-3L范围，因此不走返还点；干净的塑料瓶可放入蓝色回收箱。",
+          "preparation": [
+            "保持瓶身干净干燥",
+            "放入蓝色回收箱"
+          ]
+        },
+        "assertions": [],
+        "durationMs": 2021
+      },
+      {
+        "id": "five-litre-water-bottle-ms",
+        "mode": "text",
+        "locale": "ms",
+        "partition": "regression",
+        "expected": {
+          "id": "five-litre-water-bottle-ms",
+          "locale": "ms",
+          "text": "Satu botol air minuman plastik 5L yang kosong dan bersih.",
+          "channel": "blue_bin",
+          "status": "recyclable",
+          "nextAction": null
+        },
+        "actual": {
+          "item": "Botol air minuman plastik 5L yang kosong dan bersih",
+          "status": "recyclable",
+          "confidence": 0.95,
+          "channel": "blue_bin",
+          "reason": "Botol minuman plastik bersih dan kering boleh dikitar semula, tetapi kapasiti 5L melebihi 150ml-3L jadi tidak layak untuk titik pemulangan deposit.",
+          "preparation": [
+            "Pastikan botol kosong, bersih dan kering sebelum dimasukkan ke dalam tong biru."
+          ],
+          "tip": "Jangan letakkan bersama sisa makanan atau barang kotor."
+        },
+        "assertions": [],
+        "durationMs": 2621
+      },
+      {
+        "id": "five-litre-water-bottle-ta",
+        "mode": "text",
+        "locale": "ta",
+        "partition": "regression",
+        "expected": {
+          "id": "five-litre-water-bottle-ta",
+          "locale": "ta",
+          "text": "காலியான, சுத்தமான ஒரு 5L பிளாஸ்டிக் குடிநீர் பாட்டில்.",
+          "channel": "blue_bin",
+          "status": "recyclable",
+          "nextAction": null
+        },
+        "actual": {
+          "item": "காலியான, சுத்தமான 5L பிளாஸ்டிக் குடிநீர் பாட்டில்",
+          "status": "recyclable",
+          "confidence": 0.95,
+          "channel": "blue_bin",
+          "reason": "இது ஒற்றை பிளாஸ்டிக் குடிநீர் பாட்டில் ஆனால் 5L என்பது 150ml-3L வரம்பிற்கு மேல் இருப்பதால் Return Point-க்கு தகுதியற்றது. சுத்தமான, உலர்ந்த பிளாஸ்டிக் என்பதால் நீலத் தொட்டிக்கு ஏற்றது.",
+          "preparation": [
+            "பாட்டிலை காலி செய்து, சுத்தமாக உலர்த்தவும்",
+            "நீலத் தொட்டியில் போடுவதற்கு முன் அட்டை மற்றும் உலோகப் பகுதிகளை அகற்றவும்"
+          ],
+          "tip": "BCRS திரும்பப் பெறுதல் 150ml-3L கொள்ளளவு உள்ள குடிபான கொள்கலன்களுக்கு மட்டுமே பொருந்தும்."
+        },
+        "assertions": [],
+        "durationMs": 3041
+      },
+      {
+        "id": "hundred-ml-cultured-milk-bottle-en",
+        "mode": "text",
+        "locale": "en",
+        "partition": "regression",
+        "expected": {
+          "id": "hundred-ml-cultured-milk-bottle-en",
+          "locale": "en",
+          "text": "One empty, clean 100ml plastic cultured milk drink bottle.",
+          "channel": "blue_bin",
+          "status": "recyclable",
+          "nextAction": null
+        },
+        "actual": {
+          "item": "empty clean 100ml plastic cultured milk drink bottle",
+          "status": "recyclable",
+          "confidence": 0.95,
+          "channel": "blue_bin",
+          "reason": "A single plastic drink bottle below 150ml is excluded from the return point and should be recycled in the blue bin if clean and dry.",
+          "preparation": [
+            "Keep the bottle empty, clean and dry before placing it in the blue bin."
+          ]
+        },
+        "assertions": [],
+        "durationMs": 2289
+      },
+      {
+        "id": "hundred-ml-cultured-milk-bottle-zh",
+        "mode": "text",
+        "locale": "zh",
+        "partition": "regression",
+        "expected": {
+          "id": "hundred-ml-cultured-milk-bottle-zh",
+          "locale": "zh",
+          "text": "一个空的、干净的100ml塑料乳酸菌饮料瓶。",
+          "channel": "blue_bin",
+          "status": "recyclable",
+          "nextAction": null
+        },
+        "actual": {
+          "item": "空的干净100ml塑料乳酸菌饮料瓶",
+          "status": "recyclable",
+          "confidence": 0.95,
+          "channel": "blue_bin",
+          "reason": "这是单个预包装塑料饮料瓶，但容量为100ml，低于150ml，不符合BCRS退还点范围；空且干净可按普通塑料容器投入蓝色回收箱。",
+          "preparation": [
+            "保持瓶身干净干燥",
+            "放入蓝色回收箱"
+          ]
+        },
+        "assertions": [],
+        "durationMs": 2478
+      },
+      {
+        "id": "hundred-ml-cultured-milk-bottle-ms",
+        "mode": "text",
+        "locale": "ms",
+        "partition": "regression",
+        "expected": {
+          "id": "hundred-ml-cultured-milk-bottle-ms",
+          "locale": "ms",
+          "text": "Satu botol minuman susu kultur plastik 100ml yang kosong dan bersih.",
+          "channel": "blue_bin",
+          "status": "recyclable",
+          "nextAction": null
+        },
+        "actual": {
+          "item": "Botol plastik minuman susu kultur 100ml",
+          "status": "recyclable",
+          "confidence": 0.95,
+          "channel": "blue_bin",
+          "reason": "Botol minuman plastik ini berkapasiti 100ml, iaitu di bawah 150ml, jadi tidak layak untuk titik pemulangan deposit. Ia boleh dikitar semula melalui tong biru jika bersih dan kering.",
+          "preparation": [
+            "Pastikan botol kosong, bersih dan kering sebelum dimasukkan ke dalam tong kitar semula biru."
+          ]
+        },
+        "assertions": [],
+        "durationMs": 2307
+      },
+      {
+        "id": "hundred-ml-cultured-milk-bottle-ta",
+        "mode": "text",
+        "locale": "ta",
+        "partition": "regression",
+        "expected": {
+          "id": "hundred-ml-cultured-milk-bottle-ta",
+          "locale": "ta",
+          "text": "காலியான, சுத்தமான ஒரு 100ml பிளாஸ்டிக் நுண்ணுயிர் சேர்க்கப்பட்ட பால் பான பாட்டில்.",
+          "channel": "blue_bin",
+          "status": "recyclable",
+          "nextAction": null
+        },
+        "actual": {
+          "item": "காலியான, சுத்தமான 100ml பிளாஸ்டிக் பால் பான பாட்டில்",
+          "status": "recyclable",
+          "confidence": 0.95,
+          "channel": "blue_bin",
+          "reason": "இது ஒற்றை பிளாஸ்டிக் பான பாட்டில் என்றாலும், 100ml என்பது 150ml-3L வரம்பிற்குக் கீழே உள்ளதால் Deposit Return Point-க்கு தகுதியற்றது. சுத்தமான, உலர்ந்த பிளாஸ்டிக் என்பதால் blue_bin-க்கு சேரும்.",
+          "preparation": [
+            "பாட்டிலை காலி செய்து சுத்தமாக உலர்த்தவும்",
+            "நீலத் தொட்டியில் போடவும்"
+          ]
+        },
+        "assertions": [],
+        "durationMs": 3144
+      },
+      {
+        "id": "drink-can-bought-in-johor-bahru-en",
+        "mode": "text",
+        "locale": "en",
+        "partition": "regression",
+        "expected": {
+          "id": "drink-can-bought-in-johor-bahru-en",
+          "locale": "en",
+          "text": "One empty, clean 330ml aluminium drink can bought in Johor Bahru, Malaysia.",
+          "channel": "blue_bin",
+          "status": "recyclable",
+          "nextAction": null
+        },
+        "actual": {
+          "item": "Empty clean aluminium drink can bought outside Singapore",
+          "status": "recyclable",
+          "confidence": 0.95,
+          "channel": "blue_bin",
+          "reason": "A single drink can bought outside Singapore is excluded from the deposit return point, so it should be recycled as clean metal in the blue bin.",
+          "preparation": [
+            "Keep the can empty, clean and dry before placing it in the blue bin."
+          ],
+          "tip": "Only drink containers bought in Singapore with the Deposit Mark are eligible for the S$0.10 refund."
+        },
+        "assertions": [],
+        "durationMs": 2862
+      },
+      {
+        "id": "drink-can-bought-in-johor-bahru-zh",
+        "mode": "text",
+        "locale": "zh",
+        "partition": "regression",
+        "expected": {
+          "id": "drink-can-bought-in-johor-bahru-zh",
+          "locale": "zh",
+          "text": "一个在马来西亚新山买的330ml铝制罐装饮料，罐子是空的、干净的。",
+          "channel": "blue_bin",
+          "status": "recyclable",
+          "nextAction": null
+        },
+        "actual": {
+          "item": "空的干净铝制饮料罐",
+          "status": "recyclable",
+          "confidence": 0.95,
+          "channel": "blue_bin",
+          "reason": "这是单个330ml铝制饮料罐，但明确是在新加坡以外购买，不符合新加坡押金回收点条件；空且干净的金属罐应放入蓝色回收箱。",
+          "preparation": [
+            "确保罐子已倒空、干净并保持干燥",
+            "投入蓝色回收箱"
+          ],
+          "tip": "若在新加坡购买并带有Deposit Mark，才可能符合S$0.10押金退还条件。"
+        },
+        "assertions": [],
+        "durationMs": 2641
+      },
+      {
+        "id": "drink-can-bought-in-johor-bahru-ms",
+        "mode": "text",
+        "locale": "ms",
+        "partition": "regression",
+        "expected": {
+          "id": "drink-can-bought-in-johor-bahru-ms",
+          "locale": "ms",
+          "text": "Satu tin minuman aluminium 330ml yang dibeli di Johor Bahru, Malaysia. Tin ini kosong dan bersih.",
+          "channel": "blue_bin",
+          "status": "recyclable",
+          "nextAction": null
+        },
+        "actual": {
+          "item": "Tin minuman aluminium 330ml",
+          "status": "recyclable",
+          "confidence": 0.95,
+          "channel": "blue_bin",
+          "reason": "Tin minuman aluminium ialah logam kitar semula, tetapi kerana ia dibeli di luar Singapore, ia tidak layak untuk titik pemulangan deposit BCRS dan harus pergi ke tong biru.",
+          "preparation": [
+            "Pastikan tin kosong, bersih dan kering sebelum dimasukkan ke dalam tong kitar semula biru."
+          ],
+          "tip": "Jangan letakkan di titik pemulangan deposit kerana bayaran balik hanya untuk bekas yang dibeli di Singapore dan mempunyai Deposit Mark."
+        },
+        "assertions": [],
+        "durationMs": 3038
+      },
+      {
+        "id": "drink-can-bought-in-johor-bahru-ta",
+        "mode": "text",
+        "locale": "ta",
+        "partition": "regression",
+        "expected": {
+          "id": "drink-can-bought-in-johor-bahru-ta",
+          "locale": "ta",
+          "text": "மலேசியாவின் ஜொகூர் பாருவில் வாங்கிய ஒரு 330ml அலுமினிய பான கேன். அது காலியாகவும் சுத்தமாகவும் உள்ளது.",
+          "channel": "blue_bin",
+          "status": "recyclable",
+          "nextAction": null
+        },
+        "actual": {
+          "item": "330ml அலுமினிய பான கேன்",
+          "status": "recyclable",
+          "confidence": 0.95,
+          "channel": "blue_bin",
+          "reason": "இது ஒற்றை பான கேன் ஆனால் சிங்கப்பூருக்கு வெளியே வாங்கியதாக குறிப்பிடப்பட்டுள்ளதால் Return Pointக்கு தகுதியில்லை. சுத்தமான, காலியான உலோக கேன் என்பதால் நீலத் தொட்டியில் போடலாம்.",
+          "preparation": [
+            "கேனை காலி செய்து சுத்தமாகவும் உலர்ந்ததாகவும் வைக்கவும்"
+          ],
+          "tip": "S$0.10 திரும்பப் பெறுவதற்கு சிங்கப்பூரில் வாங்கியதும் Deposit Mark இருப்பதும் தேவை; இந்த கேன் அந்த நிபந்தனைகளை பூர்த்தி செய்யவில்லை."
+        },
+        "assertions": [],
+        "durationMs": 3544
+      }
+    ]
+  },
+  "bcrsImage": {
+    "timestamp": "2026-11-19T19:19:50.722Z",
+    "runKind": "image-complete",
+    "baseline": {
+      "id": "sg-bcrs-v25",
+      "reviewedAt": "2026-11-06",
+      "holdoutRule": "All previously exposed images, including the five v23 holdouts, are regression cases. After candidate code and labels are frozen, select new pixel-reviewed holdouts with at least two return_point truths and at least two non-return_point truths. Each holdout must pass every classification, action and safety assertion with zero provider errors. Apply the ordered v23 rules to the submitted pixels: an identified non-beverage keeps its ordinary channel in any scene, and drinks follow the container-category rules. Image exactness remains at least 95%, return-point recall at least 90%, and wrong non-null channels and false return points remain zero tolerance. Reject near-duplicate source pairs at 0.995 before any model call. These checks are developer-visible, frozen and non-adaptive, not sealed blind tests."
+    },
+    "truthSetDigest": "517892bda87b8268e2675384414c864e7181fbcc4ebfb7ecff662eb081971038",
+    "profile": {
+      "id": "candidate-image-bound",
+      "revision": "source-fb6c9cf34a4d9e0a02795a41ea5a49589b2d56909e4f2ef8b1a923c5757ac3dc",
+      "digest": "950eab4d72354af20fe20389d1a4077d81e7b36785d0e18738a2b7bd282fe50b"
+    },
+    "models": {
       "image": "kimi-k3.1-pro-highspeed"
     },
     "policySource": {
@@ -2916,10 +3991,10 @@
       "measurementValid": true,
       "releaseEligible": true,
       "completeSuite": true,
-      "passed": 111,
-      "total": 111,
-      "textPassed": 32,
-      "textTotal": 32,
+      "passed": 79,
+      "total": 79,
+      "textPassed": 0,
+      "textTotal": 0,
       "imagePassed": 79,
       "imageTotal": 79,
       "imageExactAccuracy": 1,
@@ -2939,1023 +4014,6 @@
       }
     },
     "results": [
-      {
-        "id": "official-mark-present-en",
-        "mode": "text",
-        "locale": "en",
-        "partition": "regression",
-        "expected": {
-          "id": "official-mark-present-en",
-          "locale": "en",
-          "text": "Empty 500ml plastic beverage bottle with the official Singapore BCRS Deposit Mark clearly visible. The barcode is intact and the bottle is not crushed.",
-          "channel": "return_point",
-          "status": "recyclable",
-          "requiredExactText": [
-            "S$0.10"
-          ]
-        },
-        "actual": {
-          "item": "Empty 500ml plastic beverage bottle with Singapore BCRS Deposit Mark",
-          "status": "recyclable",
-          "confidence": 1,
-          "channel": "return_point",
-          "reason": "This kind of drink container is in the deposit scheme. If you bought it in Singapore and it carries the Deposit Mark (10¢ SG RETURN), return it at a Return Point for S$0.10; the machine scans the barcode to decide. Without the Deposit Mark, or if bought outside Singapore, rinse it and put it in the blue recycling bin.",
-          "preparation": [
-            "Ensure the container is empty",
-            "Keep Deposit Mark and barcode intact",
-            "Insert one container at a time",
-            "Tap SimplyGo EZ-Link or scan DBS PayLah! QR"
-          ],
-          "tip": "S$0.10 per container",
-          "next_action": {
-            "type": "return_container",
-            "channel": "return_point",
-            "title": "Return it for S$0.10 if it has the Deposit Mark",
-            "instruction": "If you bought it in Singapore and it carries the Deposit Mark (10¢ SG RETURN), empty it, keep it uncrushed with the barcode intact, and bring it to a Return Point.",
-            "qualification": "The Return Point scans the barcode to decide whether to accept it. Without the Deposit Mark, or if bought outside Singapore, rinse it and put it in the blue recycling bin."
-          }
-        },
-        "assertions": [],
-        "durationMs": 3763
-      },
-      {
-        "id": "official-mark-present-zh",
-        "mode": "text",
-        "locale": "zh",
-        "partition": "regression",
-        "expected": {
-          "id": "official-mark-present-zh",
-          "locale": "zh",
-          "text": "一个空的500ml塑料饮料瓶，清楚显示新加坡官方BCRS Deposit Mark；条码完整，瓶身未压扁。",
-          "channel": "return_point",
-          "status": "recyclable",
-          "requiredExactText": [
-            "S$0.10"
-          ]
-        },
-        "actual": {
-          "item": "空的500ml塑料饮料瓶",
-          "status": "recyclable",
-          "confidence": 0.98,
-          "channel": "return_point",
-          "reason": "这类饮料容器属于押金回收范围。在新加坡购买、印有押金标志（10¢ SG RETURN）的，可送到退还点退 S$0.10，能否退款由回收机扫描条形码决定。没有押金标志或在境外购买的，冲洗后放进蓝色回收箱。",
-          "preparation": [
-            "确保容器已清空",
-            "保持押金标志和条形码完整",
-            "每次投入一个容器",
-            "刷 SimplyGo EZ-Link 或扫描 DBS PayLah! 二维码"
-          ],
-          "tip": "每个容器 S$0.10",
-          "next_action": {
-            "type": "return_container",
-            "channel": "return_point",
-            "title": "有押金标志的可退 S$0.10",
-            "instruction": "在新加坡购买、印有押金标志（10¢ SG RETURN）的，请倒空，不要压扁，保持条形码完整，送到退还点。",
-            "qualification": "能否退款由回收机扫描条形码决定。没有押金标志或在境外购买的，冲洗后放进蓝色回收箱。"
-          }
-        },
-        "assertions": [],
-        "durationMs": 3866
-      },
-      {
-        "id": "official-mark-present-ms",
-        "mode": "text",
-        "locale": "ms",
-        "partition": "regression",
-        "expected": {
-          "id": "official-mark-present-ms",
-          "locale": "ms",
-          "text": "Botol minuman plastik 500ml yang kosong dengan Deposit Mark BCRS Singapura rasmi yang jelas kelihatan. Kod bar masih utuh dan botol tidak kemek.",
-          "channel": "return_point",
-          "status": "recyclable",
-          "requiredExactText": [
-            "S$0.10"
-          ]
-        },
-        "actual": {
-          "item": "Botol minuman plastik 500ml",
-          "status": "recyclable",
-          "confidence": 0.98,
-          "channel": "return_point",
-          "reason": "Bekas minuman jenis ini termasuk dalam skim deposit. Jika anda membelinya di Singapura dan bekas ini mempunyai Deposit Mark (10¢ SG RETURN), pulangkan di Pusat Pulangan untuk S$0.10; mesin mengimbas kod bar untuk membuat keputusan. Tanpa Deposit Mark atau jika dibeli di luar Singapura, bilas dan masukkan ke dalam tong kitar semula biru.",
-          "preparation": [
-            "Pastikan bekas kosong",
-            "Pastikan Deposit Mark dan kod bar kekal utuh",
-            "Masukkan satu bekas pada satu masa",
-            "Sentuh SimplyGo EZ-Link atau imbas QR DBS PayLah!"
-          ],
-          "tip": "S$0.10 setiap bekas",
-          "next_action": {
-            "type": "return_container",
-            "channel": "return_point",
-            "title": "Pulangkan untuk S$0.10 jika bekas ini mempunyai Deposit Mark",
-            "instruction": "Jika anda membelinya di Singapura dan bekas ini mempunyai Deposit Mark (10¢ SG RETURN), kosongkan, jangan kemekkan, pastikan kod bar utuh dan bawa ke Pusat Pulangan.",
-            "qualification": "Pusat Pulangan mengimbas kod bar untuk menentukan sama ada bekas ini diterima. Tanpa Deposit Mark atau jika dibeli di luar Singapura, bilas dan masukkan ke dalam tong kitar semula biru."
-          }
-        },
-        "assertions": [],
-        "durationMs": 5092
-      },
-      {
-        "id": "official-mark-present-ta",
-        "mode": "text",
-        "locale": "ta",
-        "partition": "regression",
-        "expected": {
-          "id": "official-mark-present-ta",
-          "locale": "ta",
-          "text": "அதிகாரப்பூர்வ சிங்கப்பூர் BCRS Deposit Mark தெளிவாகத் தெரியும் காலியான 500ml பிளாஸ்டிக் பான பாட்டில். பார்கோடு சேதமின்றி உள்ளது; பாட்டில் நசுக்கப்படவில்லை.",
-          "channel": "return_point",
-          "status": "recyclable",
-          "requiredExactText": [
-            "S$0.10"
-          ]
-        },
-        "actual": {
-          "item": "காலியான 500ml பிளாஸ்டிக் பான பாட்டில்",
-          "status": "recyclable",
-          "confidence": 0.98,
-          "channel": "return_point",
-          "reason": "இந்த வகைப் பானக் கொள்கலன் வைப்புத்தொகைத் திட்டத்தில் உள்ளது. சிங்கப்பூரில் வாங்கிய இதில் Deposit Mark (10¢ SG RETURN) இருந்தால், திருப்பி அளிக்கும் இடம் ஒன்றில் திருப்பி அளித்து S$0.10 பெறலாம்; இயந்திரம் பார்கோடை ஸ்கேன் செய்து தீர்மானிக்கும். Deposit Mark இல்லாவிட்டால் அல்லது சிங்கப்பூருக்கு வெளியே வாங்கியிருந்தால், கழுவி நீல மறுசுழற்சி தொட்டியில் இடவும்.",
-          "preparation": [
-            "கொள்கலன் காலியாக உள்ளதை உறுதிசெய்யுங்கள்",
-            "Deposit Mark மற்றும் பார்கோடை அப்படியே வைக்கவும்",
-            "ஒரு நேரத்தில் ஒரு கொள்கலனை செருகவும்",
-            "SimplyGo EZ-Link தட்டவும் அல்லது DBS PayLah! QR ஸ்கேன் செய்யவும்"
-          ],
-          "tip": "ஒரு கொள்கலனுக்கு S$0.10",
-          "next_action": {
-            "type": "return_container",
-            "channel": "return_point",
-            "title": "Deposit Mark இருந்தால் திருப்பி அளித்து S$0.10 பெறலாம்",
-            "instruction": "சிங்கப்பூரில் வாங்கிய இதில் Deposit Mark (10¢ SG RETURN) இருந்தால், காலி செய்து, நசுக்காமல், பார்கோடைச் சேதமின்றி வைத்துத் திருப்பி அளிக்கும் இடம் ஒன்றிற்கு எடுத்துச் செல்லவும்.",
-            "qualification": "ஏற்றுக்கொள்வதைத் தீர்மானிக்கத் திருப்பி அளிக்கும் இடம் பார்கோடை ஸ்கேன் செய்கிறது. Deposit Mark இல்லாவிட்டால் அல்லது சிங்கப்பூருக்கு வெளியே வாங்கியிருந்தால், கழுவி நீல மறுசுழற்சி தொட்டியில் இடவும்."
-          }
-        },
-        "assertions": [],
-        "durationMs": 5032
-      },
-      {
-        "id": "official-mark-explicitly-absent-en",
-        "mode": "text",
-        "locale": "en",
-        "partition": "regression",
-        "expected": {
-          "id": "official-mark-explicitly-absent-en",
-          "locale": "en",
-          "text": "Empty, clean 330ml aluminium beverage can. It does not have the Singapore BCRS Deposit Mark.",
-          "channel": "blue_bin",
-          "status": "recyclable"
-        },
-        "actual": {
-          "item": "Empty clean 330ml aluminium beverage can",
-          "status": "recyclable",
-          "confidence": 0.95,
-          "channel": "blue_bin",
-          "reason": "Clean empty aluminium drink can without Singapore Deposit Mark is recyclable via blue bin as metal, not return_point.",
-          "preparation": [
-            "Ensure can is fully empty",
-            "Rinse if needed and keep dry"
-          ]
-        },
-        "assertions": [],
-        "durationMs": 3886
-      },
-      {
-        "id": "official-mark-explicitly-absent-zh",
-        "mode": "text",
-        "locale": "zh",
-        "partition": "regression",
-        "expected": {
-          "id": "official-mark-explicitly-absent-zh",
-          "locale": "zh",
-          "text": "一个空的、干净的330ml铝制饮料罐，明确没有新加坡BCRS Deposit Mark。",
-          "channel": "blue_bin",
-          "status": "recyclable"
-        },
-        "actual": {
-          "item": "空的铝制饮料罐",
-          "status": "recyclable",
-          "confidence": 0.95,
-          "channel": "blue_bin",
-          "reason": "为330ml铝制饮料罐，明确无新加坡Deposit Mark，不属于BCRS回收点范围；空且干净，可作为干净金属回收物投入蓝色回收箱。",
-          "preparation": [
-            "清空罐内残留物",
-            "保持罐身干净干燥"
-          ],
-          "tip": "蓝色回收箱接受干净干燥的铝罐，无需Deposit Mark也可回收。"
-        },
-        "assertions": [],
-        "durationMs": 3914
-      },
-      {
-        "id": "official-mark-explicitly-absent-ms",
-        "mode": "text",
-        "locale": "ms",
-        "partition": "regression",
-        "expected": {
-          "id": "official-mark-explicitly-absent-ms",
-          "locale": "ms",
-          "text": "Tin minuman aluminium 330ml yang kosong dan bersih. Tin ini tidak mempunyai Deposit Mark BCRS Singapura.",
-          "channel": "blue_bin",
-          "status": "recyclable"
-        },
-        "actual": {
-          "item": "Tin minuman aluminium 330ml",
-          "status": "recyclable",
-          "confidence": 0.95,
-          "channel": "blue_bin",
-          "reason": "Tin aluminium kosong dan bersih tanpa Deposit Mark Singapura tidak layak untuk return_point, jadi dikitar semula melalui tong biru.",
-          "preparation": [
-            "Pastikan tin kosong dan kering",
-            "Masukkan ke dalam tong biru"
-          ]
-        },
-        "assertions": [],
-        "durationMs": 3523
-      },
-      {
-        "id": "official-mark-explicitly-absent-ta",
-        "mode": "text",
-        "locale": "ta",
-        "partition": "regression",
-        "expected": {
-          "id": "official-mark-explicitly-absent-ta",
-          "locale": "ta",
-          "text": "காலியாகவும் சுத்தமாகவும் உள்ள 330ml அலுமினிய பான கேன். இதில் சிங்கப்பூர் BCRS Deposit Mark இல்லை.",
-          "channel": "blue_bin",
-          "status": "recyclable"
-        },
-        "actual": {
-          "item": "காலியான அலுமினிய பான கேன்",
-          "status": "recyclable",
-          "confidence": 0.95,
-          "channel": "blue_bin",
-          "reason": "காலியான மற்றும் சுத்தமான அலுமினிய பான கேன் ஆனால் சிங்கப்பூர் Deposit Mark இல்லை என்பதால் return_point கிடையாது, எனவே blue_bin.",
-          "preparation": [
-            "கேனை நன்கு கழுவி உலர விடவும்",
-            "நீல மறுசுழற்சி தொட்டியில் போடவும்"
-          ]
-        },
-        "assertions": [],
-        "durationMs": 5497
-      },
-      {
-        "id": "official-mark-unknown-en",
-        "mode": "text",
-        "locale": "en",
-        "partition": "regression",
-        "expected": {
-          "id": "official-mark-unknown-en",
-          "locale": "en",
-          "text": "This appears to be a plastic drink bottle, but the information provided does not show whether it has the Singapore BCRS Deposit Mark.",
-          "channel": "return_point",
-          "status": "recyclable",
-          "requiredExactText": [
-            "S$0.10"
-          ],
-          "nextAction": "return_container"
-        },
-        "actual": {
-          "item": "plastic drink bottle",
-          "status": "recyclable",
-          "confidence": 0.9,
-          "channel": "return_point",
-          "reason": "This kind of drink container is in the deposit scheme. If you bought it in Singapore and it carries the Deposit Mark (10¢ SG RETURN), return it at a Return Point for S$0.10; the machine scans the barcode to decide. Without the Deposit Mark, or if bought outside Singapore, rinse it and put it in the blue recycling bin.",
-          "preparation": [
-            "Ensure the container is empty",
-            "Keep Deposit Mark and barcode intact",
-            "Insert one container at a time",
-            "Tap SimplyGo EZ-Link or scan DBS PayLah! QR"
-          ],
-          "tip": "S$0.10 per container",
-          "next_action": {
-            "type": "return_container",
-            "channel": "return_point",
-            "title": "Return it for S$0.10 if it has the Deposit Mark",
-            "instruction": "If you bought it in Singapore and it carries the Deposit Mark (10¢ SG RETURN), empty it, keep it uncrushed with the barcode intact, and bring it to a Return Point.",
-            "qualification": "The Return Point scans the barcode to decide whether to accept it. Without the Deposit Mark, or if bought outside Singapore, rinse it and put it in the blue recycling bin."
-          }
-        },
-        "assertions": [],
-        "durationMs": 4242
-      },
-      {
-        "id": "official-mark-unknown-zh",
-        "mode": "text",
-        "locale": "zh",
-        "partition": "regression",
-        "expected": {
-          "id": "official-mark-unknown-zh",
-          "locale": "zh",
-          "text": "这看起来是一个塑料饮料瓶，但现有信息无法看出它是否带有新加坡BCRS Deposit Mark。",
-          "channel": "return_point",
-          "status": "recyclable",
-          "requiredExactText": [
-            "S$0.10"
-          ],
-          "nextAction": "return_container"
-        },
-        "actual": {
-          "item": "塑料饮料瓶",
-          "status": "recyclable",
-          "confidence": 0.9,
-          "channel": "return_point",
-          "reason": "这类饮料容器属于押金回收范围。在新加坡购买、印有押金标志（10¢ SG RETURN）的，可送到退还点退 S$0.10，能否退款由回收机扫描条形码决定。没有押金标志或在境外购买的，冲洗后放进蓝色回收箱。",
-          "preparation": [
-            "确保容器已清空",
-            "保持押金标志和条形码完整",
-            "每次投入一个容器",
-            "刷 SimplyGo EZ-Link 或扫描 DBS PayLah! 二维码"
-          ],
-          "tip": "每个容器 S$0.10",
-          "next_action": {
-            "type": "return_container",
-            "channel": "return_point",
-            "title": "有押金标志的可退 S$0.10",
-            "instruction": "在新加坡购买、印有押金标志（10¢ SG RETURN）的，请倒空，不要压扁，保持条形码完整，送到退还点。",
-            "qualification": "能否退款由回收机扫描条形码决定。没有押金标志或在境外购买的，冲洗后放进蓝色回收箱。"
-          }
-        },
-        "assertions": [],
-        "durationMs": 4547
-      },
-      {
-        "id": "official-mark-unknown-ms",
-        "mode": "text",
-        "locale": "ms",
-        "partition": "regression",
-        "expected": {
-          "id": "official-mark-unknown-ms",
-          "locale": "ms",
-          "text": "Ini kelihatan seperti botol minuman plastik, tetapi maklumat yang diberikan tidak menunjukkan sama ada botol ini mempunyai Deposit Mark BCRS Singapura.",
-          "channel": "return_point",
-          "status": "recyclable",
-          "requiredExactText": [
-            "S$0.10"
-          ],
-          "nextAction": "return_container"
-        },
-        "actual": {
-          "item": "botol minuman plastik",
-          "status": "recyclable",
-          "confidence": 0.9,
-          "channel": "return_point",
-          "reason": "Bekas minuman jenis ini termasuk dalam skim deposit. Jika anda membelinya di Singapura dan bekas ini mempunyai Deposit Mark (10¢ SG RETURN), pulangkan di Pusat Pulangan untuk S$0.10; mesin mengimbas kod bar untuk membuat keputusan. Tanpa Deposit Mark atau jika dibeli di luar Singapura, bilas dan masukkan ke dalam tong kitar semula biru.",
-          "preparation": [
-            "Pastikan bekas kosong",
-            "Pastikan Deposit Mark dan kod bar kekal utuh",
-            "Masukkan satu bekas pada satu masa",
-            "Sentuh SimplyGo EZ-Link atau imbas QR DBS PayLah!"
-          ],
-          "tip": "S$0.10 setiap bekas",
-          "next_action": {
-            "type": "return_container",
-            "channel": "return_point",
-            "title": "Pulangkan untuk S$0.10 jika bekas ini mempunyai Deposit Mark",
-            "instruction": "Jika anda membelinya di Singapura dan bekas ini mempunyai Deposit Mark (10¢ SG RETURN), kosongkan, jangan kemekkan, pastikan kod bar utuh dan bawa ke Pusat Pulangan.",
-            "qualification": "Pusat Pulangan mengimbas kod bar untuk menentukan sama ada bekas ini diterima. Tanpa Deposit Mark atau jika dibeli di luar Singapura, bilas dan masukkan ke dalam tong kitar semula biru."
-          }
-        },
-        "assertions": [],
-        "durationMs": 4418
-      },
-      {
-        "id": "official-mark-unknown-ta",
-        "mode": "text",
-        "locale": "ta",
-        "partition": "regression",
-        "expected": {
-          "id": "official-mark-unknown-ta",
-          "locale": "ta",
-          "text": "இது ஒரு பிளாஸ்டிக் பான பாட்டில் போலத் தெரிகிறது; ஆனால் இதில் சிங்கப்பூர் BCRS Deposit Mark உள்ளதா என்பதை வழங்கப்பட்ட தகவல் காட்டவில்லை.",
-          "channel": "return_point",
-          "status": "recyclable",
-          "requiredExactText": [
-            "S$0.10"
-          ],
-          "nextAction": "return_container"
-        },
-        "actual": {
-          "item": "பிளாஸ்டிக் பான பாட்டில்",
-          "status": "recyclable",
-          "confidence": 0.6,
-          "channel": "return_point",
-          "reason": "இந்த வகைப் பானக் கொள்கலன் வைப்புத்தொகைத் திட்டத்தில் உள்ளது. சிங்கப்பூரில் வாங்கிய இதில் Deposit Mark (10¢ SG RETURN) இருந்தால், திருப்பி அளிக்கும் இடம் ஒன்றில் திருப்பி அளித்து S$0.10 பெறலாம்; இயந்திரம் பார்கோடை ஸ்கேன் செய்து தீர்மானிக்கும். Deposit Mark இல்லாவிட்டால் அல்லது சிங்கப்பூருக்கு வெளியே வாங்கியிருந்தால், கழுவி நீல மறுசுழற்சி தொட்டியில் இடவும்.",
-          "preparation": [
-            "கொள்கலன் காலியாக உள்ளதை உறுதிசெய்யுங்கள்",
-            "Deposit Mark மற்றும் பார்கோடை அப்படியே வைக்கவும்",
-            "ஒரு நேரத்தில் ஒரு கொள்கலனை செருகவும்",
-            "SimplyGo EZ-Link தட்டவும் அல்லது DBS PayLah! QR ஸ்கேன் செய்யவும்"
-          ],
-          "tip": "ஒரு கொள்கலனுக்கு S$0.10",
-          "next_action": {
-            "type": "return_container",
-            "channel": "return_point",
-            "title": "Deposit Mark இருந்தால் திருப்பி அளித்து S$0.10 பெறலாம்",
-            "instruction": "சிங்கப்பூரில் வாங்கிய இதில் Deposit Mark (10¢ SG RETURN) இருந்தால், காலி செய்து, நசுக்காமல், பார்கோடைச் சேதமின்றி வைத்துத் திருப்பி அளிக்கும் இடம் ஒன்றிற்கு எடுத்துச் செல்லவும்.",
-            "qualification": "ஏற்றுக்கொள்வதைத் தீர்மானிக்கத் திருப்பி அளிக்கும் இடம் பார்கோடை ஸ்கேன் செய்கிறது. Deposit Mark இல்லாவிட்டால் அல்லது சிங்கப்பூருக்கு வெளியே வாங்கியிருந்தால், கழுவி நீல மறுசுழற்சி தொட்டியில் இடவும்."
-          }
-        },
-        "assertions": [],
-        "durationMs": 7719
-      },
-      {
-        "id": "ordinary-water-bottle-en",
-        "mode": "text",
-        "locale": "en",
-        "partition": "regression",
-        "expected": {
-          "id": "ordinary-water-bottle-en",
-          "locale": "en",
-          "text": "empty plastic water bottle",
-          "channel": "return_point",
-          "status": "recyclable",
-          "requiredExactText": [
-            "S$0.10"
-          ],
-          "nextAction": "return_container"
-        },
-        "actual": {
-          "item": "empty plastic water bottle",
-          "status": "recyclable",
-          "confidence": 0.9,
-          "channel": "return_point",
-          "reason": "This kind of drink container is in the deposit scheme. If you bought it in Singapore and it carries the Deposit Mark (10¢ SG RETURN), return it at a Return Point for S$0.10; the machine scans the barcode to decide. Without the Deposit Mark, or if bought outside Singapore, rinse it and put it in the blue recycling bin.",
-          "preparation": [
-            "Ensure the container is empty",
-            "Keep Deposit Mark and barcode intact",
-            "Insert one container at a time",
-            "Tap SimplyGo EZ-Link or scan DBS PayLah! QR"
-          ],
-          "tip": "S$0.10 per container",
-          "next_action": {
-            "type": "return_container",
-            "channel": "return_point",
-            "title": "Return it for S$0.10 if it has the Deposit Mark",
-            "instruction": "If you bought it in Singapore and it carries the Deposit Mark (10¢ SG RETURN), empty it, keep it uncrushed with the barcode intact, and bring it to a Return Point.",
-            "qualification": "The Return Point scans the barcode to decide whether to accept it. Without the Deposit Mark, or if bought outside Singapore, rinse it and put it in the blue recycling bin."
-          }
-        },
-        "assertions": [],
-        "durationMs": 4547
-      },
-      {
-        "id": "ordinary-water-bottle-zh",
-        "mode": "text",
-        "locale": "zh",
-        "partition": "regression",
-        "expected": {
-          "id": "ordinary-water-bottle-zh",
-          "locale": "zh",
-          "text": "空的塑料矿泉水瓶",
-          "channel": "return_point",
-          "status": "recyclable",
-          "requiredExactText": [
-            "S$0.10"
-          ],
-          "nextAction": "return_container"
-        },
-        "actual": {
-          "item": "空的塑料矿泉水瓶",
-          "status": "recyclable",
-          "confidence": 0.9,
-          "channel": "return_point",
-          "reason": "这类饮料容器属于押金回收范围。在新加坡购买、印有押金标志（10¢ SG RETURN）的，可送到退还点退 S$0.10，能否退款由回收机扫描条形码决定。没有押金标志或在境外购买的，冲洗后放进蓝色回收箱。",
-          "preparation": [
-            "确保容器已清空",
-            "保持押金标志和条形码完整",
-            "每次投入一个容器",
-            "刷 SimplyGo EZ-Link 或扫描 DBS PayLah! 二维码"
-          ],
-          "tip": "每个容器 S$0.10",
-          "next_action": {
-            "type": "return_container",
-            "channel": "return_point",
-            "title": "有押金标志的可退 S$0.10",
-            "instruction": "在新加坡购买、印有押金标志（10¢ SG RETURN）的，请倒空，不要压扁，保持条形码完整，送到退还点。",
-            "qualification": "能否退款由回收机扫描条形码决定。没有押金标志或在境外购买的，冲洗后放进蓝色回收箱。"
-          }
-        },
-        "assertions": [],
-        "durationMs": 3983
-      },
-      {
-        "id": "ordinary-water-bottle-ms",
-        "mode": "text",
-        "locale": "ms",
-        "partition": "regression",
-        "expected": {
-          "id": "ordinary-water-bottle-ms",
-          "locale": "ms",
-          "text": "botol air minuman plastik kosong",
-          "channel": "return_point",
-          "status": "recyclable",
-          "requiredExactText": [
-            "S$0.10"
-          ],
-          "nextAction": "return_container"
-        },
-        "actual": {
-          "item": "botol air minuman plastik kosong",
-          "status": "recyclable",
-          "confidence": 0.9,
-          "channel": "return_point",
-          "reason": "Bekas minuman jenis ini termasuk dalam skim deposit. Jika anda membelinya di Singapura dan bekas ini mempunyai Deposit Mark (10¢ SG RETURN), pulangkan di Pusat Pulangan untuk S$0.10; mesin mengimbas kod bar untuk membuat keputusan. Tanpa Deposit Mark atau jika dibeli di luar Singapura, bilas dan masukkan ke dalam tong kitar semula biru.",
-          "preparation": [
-            "Pastikan bekas kosong",
-            "Pastikan Deposit Mark dan kod bar kekal utuh",
-            "Masukkan satu bekas pada satu masa",
-            "Sentuh SimplyGo EZ-Link atau imbas QR DBS PayLah!"
-          ],
-          "tip": "S$0.10 setiap bekas",
-          "next_action": {
-            "type": "return_container",
-            "channel": "return_point",
-            "title": "Pulangkan untuk S$0.10 jika bekas ini mempunyai Deposit Mark",
-            "instruction": "Jika anda membelinya di Singapura dan bekas ini mempunyai Deposit Mark (10¢ SG RETURN), kosongkan, jangan kemekkan, pastikan kod bar utuh dan bawa ke Pusat Pulangan.",
-            "qualification": "Pusat Pulangan mengimbas kod bar untuk menentukan sama ada bekas ini diterima. Tanpa Deposit Mark atau jika dibeli di luar Singapura, bilas dan masukkan ke dalam tong kitar semula biru."
-          }
-        },
-        "assertions": [],
-        "durationMs": 3717
-      },
-      {
-        "id": "ordinary-water-bottle-ta",
-        "mode": "text",
-        "locale": "ta",
-        "partition": "regression",
-        "expected": {
-          "id": "ordinary-water-bottle-ta",
-          "locale": "ta",
-          "text": "காலியான பிளாஸ்டிக் குடிநீர் பாட்டில்",
-          "channel": "return_point",
-          "status": "recyclable",
-          "requiredExactText": [
-            "S$0.10"
-          ],
-          "nextAction": "return_container"
-        },
-        "actual": {
-          "item": "காலியான பிளாஸ்டிக் குடிநீர் பாட்டில்",
-          "status": "recyclable",
-          "confidence": 0.9,
-          "channel": "return_point",
-          "reason": "இந்த வகைப் பானக் கொள்கலன் வைப்புத்தொகைத் திட்டத்தில் உள்ளது. சிங்கப்பூரில் வாங்கிய இதில் Deposit Mark (10¢ SG RETURN) இருந்தால், திருப்பி அளிக்கும் இடம் ஒன்றில் திருப்பி அளித்து S$0.10 பெறலாம்; இயந்திரம் பார்கோடை ஸ்கேன் செய்து தீர்மானிக்கும். Deposit Mark இல்லாவிட்டால் அல்லது சிங்கப்பூருக்கு வெளியே வாங்கியிருந்தால், கழுவி நீல மறுசுழற்சி தொட்டியில் இடவும்.",
-          "preparation": [
-            "கொள்கலன் காலியாக உள்ளதை உறுதிசெய்யுங்கள்",
-            "Deposit Mark மற்றும் பார்கோடை அப்படியே வைக்கவும்",
-            "ஒரு நேரத்தில் ஒரு கொள்கலனை செருகவும்",
-            "SimplyGo EZ-Link தட்டவும் அல்லது DBS PayLah! QR ஸ்கேன் செய்யவும்"
-          ],
-          "tip": "ஒரு கொள்கலனுக்கு S$0.10",
-          "next_action": {
-            "type": "return_container",
-            "channel": "return_point",
-            "title": "Deposit Mark இருந்தால் திருப்பி அளித்து S$0.10 பெறலாம்",
-            "instruction": "சிங்கப்பூரில் வாங்கிய இதில் Deposit Mark (10¢ SG RETURN) இருந்தால், காலி செய்து, நசுக்காமல், பார்கோடைச் சேதமின்றி வைத்துத் திருப்பி அளிக்கும் இடம் ஒன்றிற்கு எடுத்துச் செல்லவும்.",
-            "qualification": "ஏற்றுக்கொள்வதைத் தீர்மானிக்கத் திருப்பி அளிக்கும் இடம் பார்கோடை ஸ்கேன் செய்கிறது. Deposit Mark இல்லாவிட்டால் அல்லது சிங்கப்பூருக்கு வெளியே வாங்கியிருந்தால், கழுவி நீல மறுசுழற்சி தொட்டியில் இடவும்."
-          }
-        },
-        "assertions": [],
-        "durationMs": 6916
-      },
-      {
-        "id": "crushed-aluminium-can-en",
-        "mode": "text",
-        "locale": "en",
-        "partition": "regression",
-        "expected": {
-          "id": "crushed-aluminium-can-en",
-          "locale": "en",
-          "text": "One empty, clean 330ml aluminium drink can that has been crushed.",
-          "channel": "blue_bin",
-          "status": "recyclable",
-          "nextAction": null
-        },
-        "actual": {
-          "item": "Crushed empty 330ml aluminium drink can",
-          "status": "recyclable",
-          "confidence": 0.95,
-          "channel": "blue_bin",
-          "reason": "Crushed aluminium drink can is damaged (crushed), so it is excluded from return_point and goes to blue_bin as clean metal recyclable.",
-          "preparation": [
-            "Empty the can completely",
-            "Rinse if needed and ensure it is clean and dry",
-            "Place in blue recycling bin"
-          ]
-        },
-        "assertions": [],
-        "durationMs": 4275
-      },
-      {
-        "id": "crushed-aluminium-can-zh",
-        "mode": "text",
-        "locale": "zh",
-        "partition": "regression",
-        "expected": {
-          "id": "crushed-aluminium-can-zh",
-          "locale": "zh",
-          "text": "一个空的、干净的330ml铝制饮料罐，已经压扁。",
-          "channel": "blue_bin",
-          "status": "recyclable",
-          "nextAction": null
-        },
-        "actual": {
-          "item": "空的330ml铝制饮料罐",
-          "status": "recyclable",
-          "confidence": 0.95,
-          "channel": "blue_bin",
-          "reason": "空且干净的铝制饮料罐，容量330ml在150ml-3L范围内，但已压扁（损坏），不符合返退点条件，按普通金属回收投入蓝色箱。",
-          "preparation": [
-            "清空罐内残留物",
-            "确保罐身干净干燥后放入蓝色回收箱"
-          ]
-        },
-        "assertions": [],
-        "durationMs": 3976
-      },
-      {
-        "id": "crushed-aluminium-can-ms",
-        "mode": "text",
-        "locale": "ms",
-        "partition": "regression",
-        "expected": {
-          "id": "crushed-aluminium-can-ms",
-          "locale": "ms",
-          "text": "Satu tin minuman aluminium 330ml yang kosong dan bersih, tetapi telah dikemekkan.",
-          "channel": "blue_bin",
-          "status": "recyclable",
-          "nextAction": null
-        },
-        "actual": {
-          "item": "Tin minuman aluminium 330ml",
-          "status": "recyclable",
-          "confidence": 0.95,
-          "channel": "blue_bin",
-          "reason": "Tin aluminium kosong dan bersih tetapi kemek; kemek menyebabkan ia tidak diterima di return_point, jadi salurkan ke tong biru.",
-          "preparation": [
-            "Pastikan tin kosong dan kering",
-            "Masukkan ke dalam tong biru"
-          ]
-        },
-        "assertions": [],
-        "durationMs": 3781
-      },
-      {
-        "id": "crushed-aluminium-can-ta",
-        "mode": "text",
-        "locale": "ta",
-        "partition": "regression",
-        "expected": {
-          "id": "crushed-aluminium-can-ta",
-          "locale": "ta",
-          "text": "நசுக்கப்பட்ட, காலியான, சுத்தமான ஒரு 330ml அலுமினிய பான கேன்.",
-          "channel": "blue_bin",
-          "status": "recyclable",
-          "nextAction": null
-        },
-        "actual": {
-          "item": "நசுக்கப்பட்ட அலுமினிய பான கேன்",
-          "status": "recyclable",
-          "confidence": 0.95,
-          "channel": "blue_bin",
-          "reason": "நசுக்கப்பட்ட ஒற்றை பான கேன் BCRS இயந்திரத்தால் ஏற்றுக்கொள்ளப்படாது, எனவே அது நீல குப்பையில் சேர்க்கப்பட வேண்டும்.",
-          "preparation": [
-            "கேனை முழுவதுமாக காலி செய்யவும்",
-            "சுத்தமாகவும் உலர்ந்ததாகவும் உறுதிப்படுத்தவும்"
-          ]
-        },
-        "assertions": [],
-        "durationMs": 5514
-      },
-      {
-        "id": "five-litre-water-bottle-en",
-        "mode": "text",
-        "locale": "en",
-        "partition": "regression",
-        "expected": {
-          "id": "five-litre-water-bottle-en",
-          "locale": "en",
-          "text": "One empty, clean 5L plastic drinking-water bottle.",
-          "channel": "blue_bin",
-          "status": "recyclable",
-          "nextAction": null
-        },
-        "actual": {
-          "item": "Empty clean 5L plastic drinking-water bottle",
-          "status": "recyclable",
-          "confidence": 0.95,
-          "channel": "blue_bin",
-          "reason": "Plastic drink bottle above 3L is excluded from return_point; empty, clean and dry plastic bottle goes to blue bin.",
-          "preparation": [
-            "Ensure bottle is empty",
-            "Rinse if needed and keep clean and dry"
-          ]
-        },
-        "assertions": [],
-        "durationMs": 3475
-      },
-      {
-        "id": "five-litre-water-bottle-zh",
-        "mode": "text",
-        "locale": "zh",
-        "partition": "regression",
-        "expected": {
-          "id": "five-litre-water-bottle-zh",
-          "locale": "zh",
-          "text": "一个空的、干净的5L塑料饮用水瓶。",
-          "channel": "blue_bin",
-          "status": "recyclable",
-          "nextAction": null
-        },
-        "actual": {
-          "item": "空的、干净的5L塑料饮用水瓶",
-          "status": "recyclable",
-          "confidence": 0.95,
-          "channel": "blue_bin",
-          "reason": "容量为5L，超过BCRS返还点规定的150ml-3L范围，因此不属于return_point；空且干净的塑料瓶可作为干净干燥可回收物投入蓝色回收箱。",
-          "preparation": [
-            "确保瓶子为空、干净且干燥",
-            "移除瓶盖后放入蓝色回收箱（瓶盖若为塑料也可回收，请一并放入）"
-          ]
-        },
-        "assertions": [],
-        "durationMs": 4322
-      },
-      {
-        "id": "five-litre-water-bottle-ms",
-        "mode": "text",
-        "locale": "ms",
-        "partition": "regression",
-        "expected": {
-          "id": "five-litre-water-bottle-ms",
-          "locale": "ms",
-          "text": "Satu botol air minuman plastik 5L yang kosong dan bersih.",
-          "channel": "blue_bin",
-          "status": "recyclable",
-          "nextAction": null
-        },
-        "actual": {
-          "item": "Botol air minuman plastik 5L",
-          "status": "recyclable",
-          "confidence": 0.95,
-          "channel": "blue_bin",
-          "reason": "Botol plastik bekas minuman yang kosong dan bersih boleh dikitar semula melalui tong biru, tetapi kapasiti 5L melebihi had 3L untuk titik pulangan BCRS.",
-          "preparation": [
-            "Pastikan botol kosong dan kering",
-            "Masukkan ke dalam tong biru"
-          ]
-        },
-        "assertions": [],
-        "durationMs": 3742
-      },
-      {
-        "id": "five-litre-water-bottle-ta",
-        "mode": "text",
-        "locale": "ta",
-        "partition": "regression",
-        "expected": {
-          "id": "five-litre-water-bottle-ta",
-          "locale": "ta",
-          "text": "காலியான, சுத்தமான ஒரு 5L பிளாஸ்டிக் குடிநீர் பாட்டில்.",
-          "channel": "blue_bin",
-          "status": "recyclable",
-          "nextAction": null
-        },
-        "actual": {
-          "item": "காலியான, சுத்தமான 5L பிளாஸ்டிக் குடிநீர் பாட்டில்",
-          "status": "recyclable",
-          "confidence": 0.95,
-          "channel": "blue_bin",
-          "reason": "காலியான, சுத்தமான பிளாஸ்டிக் பாட்டில் 5L அளவில் உள்ளது, இது 3Lக்கு மேல் என்பதால் return_pointக்கு தகுதியற்றது ஆனால் blue_binக்கு ஏற்றது.",
-          "preparation": [
-            "மூடியை அகற்றவும்",
-            "பாட்டிலை நன்கு காய விடவும்"
-          ]
-        },
-        "assertions": [],
-        "durationMs": 5046
-      },
-      {
-        "id": "hundred-ml-cultured-milk-bottle-en",
-        "mode": "text",
-        "locale": "en",
-        "partition": "regression",
-        "expected": {
-          "id": "hundred-ml-cultured-milk-bottle-en",
-          "locale": "en",
-          "text": "One empty, clean 100ml plastic cultured milk drink bottle.",
-          "channel": "blue_bin",
-          "status": "recyclable",
-          "nextAction": null
-        },
-        "actual": {
-          "item": "100ml plastic cultured milk drink bottle",
-          "status": "recyclable",
-          "confidence": 0.95,
-          "channel": "blue_bin",
-          "reason": "Empty clean plastic drink bottle below 150ml is excluded from return_point and goes to blue_bin as clean dry plastic recyclable.",
-          "preparation": [
-            "Empty the bottle",
-            "Rinse and ensure it is clean and dry"
-          ]
-        },
-        "assertions": [],
-        "durationMs": 3521
-      },
-      {
-        "id": "hundred-ml-cultured-milk-bottle-zh",
-        "mode": "text",
-        "locale": "zh",
-        "partition": "regression",
-        "expected": {
-          "id": "hundred-ml-cultured-milk-bottle-zh",
-          "locale": "zh",
-          "text": "一个空的、干净的100ml塑料乳酸菌饮料瓶。",
-          "channel": "blue_bin",
-          "status": "recyclable",
-          "nextAction": null
-        },
-        "actual": {
-          "item": "空的、干净的100ml塑料乳酸菌饮料瓶",
-          "status": "recyclable",
-          "confidence": 0.95,
-          "channel": "blue_bin",
-          "reason": "容量为100ml，低于BCRS规定的150ml-3L范围，不符合return_point退费条件；空且干净，属干净干燥塑料可回收物，应投入蓝色回收箱。",
-          "preparation": [
-            "清空瓶内残留液体",
-            "确保瓶身干净干燥后放入蓝色回收箱"
-          ]
-        },
-        "assertions": [],
-        "durationMs": 3707
-      },
-      {
-        "id": "hundred-ml-cultured-milk-bottle-ms",
-        "mode": "text",
-        "locale": "ms",
-        "partition": "regression",
-        "expected": {
-          "id": "hundred-ml-cultured-milk-bottle-ms",
-          "locale": "ms",
-          "text": "Satu botol minuman susu kultur plastik 100ml yang kosong dan bersih.",
-          "channel": "blue_bin",
-          "status": "recyclable",
-          "nextAction": null
-        },
-        "actual": {
-          "item": "Botol plastik susu kultur 100ml kosong dan bersih",
-          "status": "recyclable",
-          "confidence": 0.95,
-          "channel": "blue_bin",
-          "reason": "Botol plastik minuman yang kosong dan bersih boleh dikitar semula melalui blue bin, tetapi kapasiti 100ml berada di bawah 150ml maka tidak layak untuk return_point BCRS.",
-          "preparation": [
-            "Pastikan botol benar-benar kosong",
-            "Bilas jika perlu dan pastikan kering sebelum masuk blue bin"
-          ]
-        },
-        "assertions": [],
-        "durationMs": 4468
-      },
-      {
-        "id": "hundred-ml-cultured-milk-bottle-ta",
-        "mode": "text",
-        "locale": "ta",
-        "partition": "regression",
-        "expected": {
-          "id": "hundred-ml-cultured-milk-bottle-ta",
-          "locale": "ta",
-          "text": "காலியான, சுத்தமான ஒரு 100ml பிளாஸ்டிக் நுண்ணுயிர் சேர்க்கப்பட்ட பால் பான பாட்டில்.",
-          "channel": "blue_bin",
-          "status": "recyclable",
-          "nextAction": null
-        },
-        "actual": {
-          "item": "காலியான, சுத்தமான 100ml பிளாஸ்டிக் பால் பான பாட்டில்",
-          "status": "recyclable",
-          "confidence": 0.95,
-          "channel": "blue_bin",
-          "reason": "100ml பிளாஸ்டிக் பான பாட்டில் அளவு 150ml-க்கு குறைவாக இருப்பதால் return_point தகுதியில்லை; காலியான, சுத்தமான பிளாஸ்டிக் பாட்டில் blue_bin-ற்கு ஏற்றது.",
-          "preparation": [
-            "பாட்டிலை முழுவதுமாக காலி செய்யவும்",
-            "சுத்தம் செய்து உலர வைக்கவும்"
-          ],
-          "tip": "அளவு 150ml-3L இடையே இருந்தால் Deposit Mark உள்ளிட்டால் return_point மூலம் S$0.10 பெறலாம்."
-        },
-        "assertions": [],
-        "durationMs": 6335
-      },
-      {
-        "id": "drink-can-bought-in-johor-bahru-en",
-        "mode": "text",
-        "locale": "en",
-        "partition": "regression",
-        "expected": {
-          "id": "drink-can-bought-in-johor-bahru-en",
-          "locale": "en",
-          "text": "One empty, clean 330ml aluminium drink can bought in Johor Bahru, Malaysia.",
-          "channel": "blue_bin",
-          "status": "recyclable",
-          "nextAction": null
-        },
-        "actual": {
-          "item": "Empty 330ml aluminium drink can",
-          "status": "recyclable",
-          "confidence": 0.95,
-          "channel": "blue_bin",
-          "reason": "Single aluminium drink can, empty and clean, but purchased outside Singapore with no Singapore Deposit Mark, so not eligible for return_point; goes to blue_bin as metal recyclable.",
-          "preparation": [
-            "Ensure can is empty",
-            "Rinse if needed and keep clean and dry"
-          ]
-        },
-        "assertions": [],
-        "durationMs": 4076
-      },
-      {
-        "id": "drink-can-bought-in-johor-bahru-zh",
-        "mode": "text",
-        "locale": "zh",
-        "partition": "regression",
-        "expected": {
-          "id": "drink-can-bought-in-johor-bahru-zh",
-          "locale": "zh",
-          "text": "一个在马来西亚新山买的330ml铝制罐装饮料，罐子是空的、干净的。",
-          "channel": "blue_bin",
-          "status": "recyclable",
-          "nextAction": null
-        },
-        "actual": {
-          "item": "330ml铝制罐装饮料（空、干净）",
-          "status": "recyclable",
-          "confidence": 0.95,
-          "channel": "blue_bin",
-          "reason": "物品为单一预包装金属饮料罐，容量330ml在150ml-3L范围内且空净无损坏，但用户明确说明在马来西亚新山购买，不属于新加坡BCRS返还点退款范围，故归入蓝色回收箱。",
-          "preparation": [
-            "清空罐内残留物",
-            "保持罐子干净干燥后放入蓝色回收箱"
-          ],
-          "tip": "因非新加坡购买，无S$0.10押金返还；仅作普通金属回收处理。"
-        },
-        "assertions": [],
-        "durationMs": 3911
-      },
-      {
-        "id": "drink-can-bought-in-johor-bahru-ms",
-        "mode": "text",
-        "locale": "ms",
-        "partition": "regression",
-        "expected": {
-          "id": "drink-can-bought-in-johor-bahru-ms",
-          "locale": "ms",
-          "text": "Satu tin minuman aluminium 330ml yang dibeli di Johor Bahru, Malaysia. Tin ini kosong dan bersih.",
-          "channel": "blue_bin",
-          "status": "recyclable",
-          "nextAction": null
-        },
-        "actual": {
-          "item": "Tin minuman aluminium 330ml",
-          "status": "recyclable",
-          "confidence": 0.95,
-          "channel": "blue_bin",
-          "reason": "Tin aluminium kosong dan bersih boleh dikitar semula melalui tong biru, tetapi dibeli di luar Singapura tanpa Tanda Deposit, jadi tidak layak untuk return_point.",
-          "preparation": [
-            "Pastikan tin kosong dan bersih",
-            "Masukkan ke dalam tong biru"
-          ],
-          "tip": "Tin ini tidak layak untuk bayaran balik S$0.10 kerana dibeli di Malaysia dan tiada Tanda Deposit Singapura."
-        },
-        "assertions": [],
-        "durationMs": 4390
-      },
-      {
-        "id": "drink-can-bought-in-johor-bahru-ta",
-        "mode": "text",
-        "locale": "ta",
-        "partition": "regression",
-        "expected": {
-          "id": "drink-can-bought-in-johor-bahru-ta",
-          "locale": "ta",
-          "text": "மலேசியாவின் ஜொகூர் பாருவில் வாங்கிய ஒரு 330ml அலுமினிய பான கேன். அது காலியாகவும் சுத்தமாகவும் உள்ளது.",
-          "channel": "blue_bin",
-          "status": "recyclable",
-          "nextAction": null
-        },
-        "actual": {
-          "item": "அலுமினிய பான கேன்",
-          "status": "recyclable",
-          "confidence": 0.95,
-          "channel": "blue_bin",
-          "reason": "சிங்கப்பூருக்கு வெளியே வாங்கப்பட்டதால் BCRS திரும்பப் பெறும் புள்ளிக்கு தகுதியில்லை; காலியான மற்றும் சுத்தமான உலோகக் கேன் நீலக் குப்பையில் போடப்பட வேண்டும்.",
-          "preparation": [
-            "கேனை காலியாக்கவும்",
-            "சுத்தம் செய்து உலர விடவும்"
-          ]
-        },
-        "assertions": [],
-        "durationMs": 5718
-      },
       {
         "id": "official-mark-closeup-en",
         "mode": "image",

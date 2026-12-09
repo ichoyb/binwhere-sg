@@ -1,6 +1,8 @@
 import type { ClassifyResult, Locale } from '@binwhere/core';
 import type { ClassificationExecutionPolicy } from '../../src/lib/ai/provider';
 
+export type ProductionScope = 'all' | 'text' | 'image';
+
 export interface ManifestCase {
   id: string;
   suite: 'text' | 'bcrs';

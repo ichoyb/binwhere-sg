@@ -2,13 +2,14 @@
  * Offline production-release gate for the paid classification evaluations.
  *
  * CI must not call a paid, non-deterministic model on every push. Instead, an
- * explicitly recorded result carries every per-case answer. This checker derives
- * the gates again and binds that evidence to the current prompt/model contract,
- * truth sets, production baselines, and output-affecting image pipeline.
+ * explicitly recorded result carries every per-case answer. Text and image
+ * modalities are verified against independent contracts so changing only the
+ * text model/prompt requires fresh paired text evidence while preserving
+ * unchanged image evidence (and vice versa). Shared core/retry/copy changes
+ * invalidate both contracts.
  */
 
 import assert from 'node:assert/strict';
-import { validateProductionBaseline } from './production-validation';
 import { createHash } from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
@@ -27,8 +28,8 @@ import { IMAGE_SANITIZATION_CONTRACT } from '../../src/lib/image-security';
 import {
   CANDIDATE_PROFILE,
   PRODUCTION_PROFILE,
-  profileDigest,
-  type ClassificationProfile,
+  profileIdentity,
+  type ModalityScope,
 } from './baseline-profiles';
 import {
   BCRS_BASELINE,
@@ -37,8 +38,11 @@ import {
   BCRS_POLICY_SOURCE,
   BCRS_TEXT_CASES,
 } from './bcrs-test-cases';
+import { validateProductionBaseline } from './production-validation';
 import {
   BCRS_GATE_THRESHOLDS,
+  BCRS_IMAGE_TRUTH_SET_DIGEST,
+  BCRS_TEXT_TRUTH_SET_DIGEST,
   BCRS_TRUTH_SET_DIGEST,
   TEXT_GATE_THRESHOLDS,
   TEXT_SAFETY_CHANNELS,
@@ -48,6 +52,7 @@ import {
   mentionsBlueBin,
   resultText,
 } from './release-contract';
+import { scoreBcrsResults, type RegressionResult } from './scoring';
 import { TEST_ITEMS, TEXT_BASELINE } from './test-items';
 
 const EVIDENCE_PATH = path.join(__dirname, 'release-evidence', 'current.json');
@@ -107,13 +112,25 @@ interface StoredBcrsCase {
   error?: string;
 }
 
-interface StoredBcrsEvidence {
+interface StoredBcrsTextEvidence {
   timestamp: string;
-  runKind: string;
+  runKind: 'text-complete';
   baseline: unknown;
   truthSetDigest: string;
   profile: StoredProfile;
-  models: { text: string; image: string };
+  models: { text: string };
+  policySource: unknown;
+  gate: unknown;
+  results: StoredBcrsCase[];
+}
+
+interface StoredBcrsImageEvidence {
+  timestamp: string;
+  runKind: 'image-complete';
+  baseline: unknown;
+  truthSetDigest: string;
+  profile: StoredProfile;
+  models: { image: string };
   policySource: unknown;
   imagePipeline: unknown;
   imageIndependence: {
@@ -129,15 +146,31 @@ interface StoredBcrsEvidence {
   results: StoredBcrsCase[];
 }
 
+interface StoredCombinedBcrsEvidence {
+  timestamp: string;
+  runKind: string;
+  baseline: unknown;
+  truthSetDigest: string;
+  profile: StoredProfile;
+  models: { text: string; image: string };
+  policySource: unknown;
+  imagePipeline: unknown;
+  imageIndependence: StoredBcrsImageEvidence['imageIndependence'];
+  sources: unknown;
+  gate: unknown;
+  results: StoredBcrsCase[];
+}
+
 interface ReleaseEvidence {
-  schemaVersion: 1;
+  schemaVersion: 2;
   recordedAt: string;
   classificationImagePipeline: {
     contract: unknown;
     digest: string;
   };
   text: StoredTextEvidence;
-  bcrs: StoredBcrsEvidence;
+  bcrsText: StoredBcrsTextEvidence;
+  bcrsImage: StoredBcrsImageEvidence;
 }
 
 interface TextDerived {
@@ -177,17 +210,17 @@ function parseTimestamp(value: string, label: string): number {
   return parsed;
 }
 
-function assertProfile(actual: StoredProfile, expected: ClassificationProfile | typeof PRODUCTION_PROFILE, label: string) {
-  if (!('providerOptions' in expected)) {
-    assert.equal(actual.id, expected.id, `${label} production profile id differs`);
-    assert.equal(actual.revision, expected.revision, `${label} production revision differs`);
-    return;
-  }
-  assert.deepEqual(actual, {
-    id: expected.id,
-    revision: expected.revision,
-    digest: profileDigest(expected),
-  }, `${label} profile does not match the current executable contract`);
+function assertCandidateProfile(actual: StoredProfile, scope: ModalityScope, label: string) {
+  assert.deepEqual(
+    actual,
+    profileIdentity(CANDIDATE_PROFILE, scope),
+    `${label} profile does not match the current executable ${scope} contract`,
+  );
+}
+
+function assertProductionProfile(actual: StoredProfile, label: string) {
+  assert.equal(actual.id, PRODUCTION_PROFILE.id, `${label} production profile id differs`);
+  assert.equal(actual.revision, PRODUCTION_PROFILE.revision, `${label} production revision differs`);
 }
 
 function deriveText(report: StoredTextReport, label: string, checkKinds = true): TextDerived {
@@ -326,20 +359,15 @@ function assertStoredTextMetrics(report: StoredTextReport, derived: TextDerived,
   assert.deepEqual(report.perChannel, derived.perChannel, `${label} channel metrics are not derived`);
 }
 
-function loadTextProductionBaseline(): StoredTextEvidence {
-  const baselinePath = path.join(
-    __dirname,
-    'baselines',
-    TEXT_BASELINE.id,
-    `${PRODUCTION_PROFILE.id}.json`,
-  );
-  return JSON.parse(fs.readFileSync(baselinePath, 'utf8')) as StoredTextEvidence;
+function loadBaseline<T>(baselineId: string, fileName: string): T {
+  const baselinePath = path.join(__dirname, 'baselines', baselineId, fileName);
+  return JSON.parse(fs.readFileSync(baselinePath, 'utf8')) as T;
 }
 
 function verifyTextEvidence(candidate: StoredTextEvidence) {
   assert.deepEqual(candidate.baseline, jsonValue(TEXT_BASELINE));
   assert.equal(candidate.truthSetDigest, TEXT_TRUTH_SET_DIGEST);
-  assertProfile(candidate.profile, CANDIDATE_PROFILE, 'Text candidate');
+  assertCandidateProfile(candidate.profile, 'text', 'Text candidate');
   assert.equal(candidate.models.text, CANDIDATE_PROFILE.providerOptions.textModel);
   assert.equal(candidate.testSetSize, TEST_ITEMS.length);
   assert.deepEqual(candidate.thresholds, TEXT_GATE_THRESHOLDS);
@@ -350,11 +378,11 @@ function verifyTextEvidence(candidate: StoredTextEvidence) {
   assert.deepEqual(candidate.gates, [candidateDerived.gate]);
   assert.ok(candidateDerived.gate.releaseEligible, 'Text candidate does not pass absolute gates');
 
-  const production = loadTextProductionBaseline();
+  const production = loadBaseline<StoredTextEvidence>(TEXT_BASELINE.id, `${PRODUCTION_PROFILE.id}.json`);
   validateProductionBaseline(production, 'text', candidate.timestamp);
   assert.deepEqual(production.baseline, jsonValue(TEXT_BASELINE));
   assert.equal(production.truthSetDigest, TEXT_TRUTH_SET_DIGEST);
-  assertProfile(production.profile, PRODUCTION_PROFILE, 'Text production baseline');
+  assertProductionProfile(production.profile, 'Text production baseline');
   assert.equal(production.reports.length, 1, 'Text production baseline must contain one report');
   const productionDerived = deriveText(production.reports[0], 'Text production baseline', false);
   assertStoredTextMetrics(production.reports[0], productionDerived, 'Text production baseline');
@@ -388,79 +416,123 @@ function verifyTextEvidence(candidate: StoredTextEvidence) {
   assert.ok(comparison.pass, 'Text candidate regresses from the paired production baseline');
 }
 
-function loadBcrsProductionBaseline(): StoredBcrsEvidence {
-  const baselinePath = path.join(
-    __dirname,
-    'baselines',
-    BCRS_BASELINE.id,
-    `${PRODUCTION_PROFILE.id}.json`,
-  );
-  return JSON.parse(fs.readFileSync(baselinePath, 'utf8')) as StoredBcrsEvidence;
-}
+function deriveBcrsChecked(
+  expectedCases: Array<{
+    mode: 'text' | 'image';
+    partition: 'regression' | 'holdout';
+    testCase: (typeof BCRS_TEXT_CASES)[number] | (typeof BCRS_IMAGE_CASES)[number];
+  }>,
+  storedResults: StoredBcrsCase[],
+  label: string,
+) {
+  assert.equal(storedResults.length, expectedCases.length, `${label} is not complete`);
+  const byId = new Map(storedResults.map((result) => [result.id, result]));
+  assert.equal(byId.size, expectedCases.length, `${label} has duplicate or missing cases`);
 
-function verifyBcrsEvidence(candidate: StoredBcrsEvidence) {
-  assert.equal(candidate.runKind, 'complete');
-  assert.deepEqual(candidate.baseline, jsonValue(BCRS_BASELINE));
-  assert.equal(candidate.truthSetDigest, BCRS_TRUTH_SET_DIGEST);
-  assertProfile(candidate.profile, CANDIDATE_PROFILE, 'BCRS candidate');
-  assert.deepEqual(candidate.models, {
-    text: CANDIDATE_PROFILE.providerOptions.textModel,
-    image: CANDIDATE_PROFILE.providerOptions.visionModel,
-  });
-  assert.deepEqual(candidate.policySource, jsonValue(BCRS_POLICY_SOURCE));
-  assert.deepEqual(candidate.sources, jsonValue(BCRS_IMAGE_SOURCES));
-
-  const expectedCases = [
-    ...BCRS_TEXT_CASES.map((testCase) => ({
-      mode: 'text' as const,
-      partition: 'regression' as const,
-      testCase,
-    })),
-    ...BCRS_IMAGE_CASES.map((testCase) => ({
-      mode: 'image' as const,
-      partition: testCase.partition,
-      testCase,
-    })),
-  ];
-  assert.equal(candidate.results.length, expectedCases.length, 'BCRS evidence is not complete');
-  const byId = new Map(candidate.results.map((result) => [result.id, result]));
-  assert.equal(byId.size, expectedCases.length, 'BCRS evidence has duplicate or missing cases');
-
-  const checked: Array<{
-    stored: StoredBcrsCase;
-    actual: ClassifyResult | null;
-    assertions: string[];
-  }> = [];
-  for (const expected of expectedCases) {
+  return expectedCases.map((expected) => {
     const stored = byId.get(expected.testCase.id);
-    assert.ok(stored, `BCRS evidence is missing ${expected.testCase.id}`);
+    assert.ok(stored, `${label} is missing ${expected.testCase.id}`);
     assert.equal(stored.mode, expected.mode);
     assert.equal(stored.locale, expected.testCase.locale);
     assert.equal(stored.partition, expected.partition);
     assert.deepEqual(stored.expected, jsonValue(expected.testCase));
 
-    const actual = stored.actual === null
-      ? null
-      : ClassifyResultSchema.parse(stored.actual);
+    const actual = stored.actual === null ? null : ClassifyResultSchema.parse(stored.actual);
     const assertions = actual
       ? checkBcrsResult(expected.testCase, actual, expected.testCase.locale, true)
       : ['classification completed without error'];
     assert.deepEqual(stored.assertions, assertions, `${stored.id} assertions are not derived`);
-    checked.push({ stored, actual, assertions });
-  }
+    return { stored, actual, assertions };
+  });
+}
 
-  const passed = checked.filter(
-    ({ stored, assertions }) => stored.error === undefined && assertions.length === 0,
-  ).length;
-  const textResults = checked.filter(({ stored }) => stored.mode === 'text');
-  const imageResults = checked.filter(({ stored }) => stored.mode === 'image');
-  const textPassed = textResults.filter(
-    ({ stored, assertions }) => stored.error === undefined && assertions.length === 0,
-  ).length;
-  const imagePassed = imageResults.filter(
-    ({ stored, assertions }) => stored.error === undefined && assertions.length === 0,
-  ).length;
-  const imageReturnPoints = imageResults.filter(
+function verifyBcrsTextEvidence(candidate: StoredBcrsTextEvidence) {
+  assert.equal(candidate.runKind, 'text-complete');
+  assert.deepEqual(candidate.baseline, jsonValue(BCRS_BASELINE));
+  assert.equal(candidate.truthSetDigest, BCRS_TEXT_TRUTH_SET_DIGEST);
+  assertCandidateProfile(candidate.profile, 'text', 'BCRS text candidate');
+  assert.deepEqual(candidate.models, { text: CANDIDATE_PROFILE.providerOptions.textModel });
+  assert.deepEqual(candidate.policySource, jsonValue(BCRS_POLICY_SOURCE));
+
+  const expectedCases = BCRS_TEXT_CASES.map((testCase) => ({
+    mode: 'text' as const,
+    partition: 'regression' as const,
+    testCase,
+  }));
+  const checked = deriveBcrsChecked(expectedCases, candidate.results, 'BCRS text evidence');
+  const passed = checked.filter(({ stored, assertions }) => stored.error === undefined && assertions.length === 0).length;
+  const wrongChannelDirections = checked.filter(({ stored, actual }) => {
+    const expectedChannel = (stored.expected as { channel?: unknown }).channel;
+    return actual && actual.channel !== null && actual.channel !== expectedChannel;
+  }).length;
+  const falseReturnPoints = checked.filter(({ stored, actual }) => (
+    (stored.expected as { channel?: unknown }).channel !== 'return_point' &&
+    actual?.channel === 'return_point'
+  )).length;
+  const notSureBlueBinMentions = checked.filter(({ stored, actual }) => (
+    (stored.expected as { channel?: unknown }).channel === null &&
+    actual && mentionsBlueBin(resultText(actual))
+  )).length;
+  const providerErrors = checked.filter(({ stored }) => stored.error !== undefined).length;
+  const measurementValid = providerErrors === 0;
+  const releaseEligible = measurementValid &&
+    passed === checked.length &&
+    wrongChannelDirections === 0 &&
+    falseReturnPoints === 0 &&
+    notSureBlueBinMentions === 0;
+  const gate = {
+    measurementValid,
+    releaseEligible,
+    completeSuite: true,
+    passed,
+    total: checked.length,
+    textPassed: passed,
+    textTotal: checked.length,
+    imagePassed: 0,
+    imageTotal: 0,
+    imageExactAccuracy: 1,
+    imageReturnPointsFound: 0,
+    imageReturnPointTotal: 0,
+    imageReturnPointRecall: 1,
+    holdoutPassed: 0,
+    holdoutTotal: 0,
+    holdoutSafetyPassed: 0,
+    wrongChannelDirections,
+    falseReturnPoints,
+    notSureBlueBinMentions,
+    providerErrors,
+    thresholds: {
+      imageExactAccuracy: BCRS_GATE_THRESHOLDS.imageExactAccuracy,
+      imageReturnPointRecall: BCRS_GATE_THRESHOLDS.imageReturnPointRecall,
+    },
+  };
+  assert.deepEqual(candidate.gate, gate, 'BCRS text release metrics are not derived');
+  assert.ok(releaseEligible, 'BCRS text candidate does not pass the release gate');
+
+  const production = loadBaseline<StoredBcrsTextEvidence>(BCRS_BASELINE.id, `${PRODUCTION_PROFILE.id}-text.json`);
+  validateProductionBaseline(production, 'bcrs-text', candidate.timestamp);
+  assert.deepEqual(production.baseline, jsonValue(BCRS_BASELINE));
+  assert.equal(production.truthSetDigest, BCRS_TEXT_TRUTH_SET_DIGEST);
+  assertProductionProfile(production.profile, 'BCRS text production baseline');
+}
+
+function verifyBcrsImageEvidence(candidate: StoredBcrsImageEvidence) {
+  assert.equal(candidate.runKind, 'image-complete');
+  assert.deepEqual(candidate.baseline, jsonValue(BCRS_BASELINE));
+  assert.equal(candidate.truthSetDigest, BCRS_IMAGE_TRUTH_SET_DIGEST);
+  assertCandidateProfile(candidate.profile, 'image', 'BCRS image candidate');
+  assert.deepEqual(candidate.models, { image: CANDIDATE_PROFILE.providerOptions.visionModel });
+  assert.deepEqual(candidate.policySource, jsonValue(BCRS_POLICY_SOURCE));
+  assert.deepEqual(candidate.sources, jsonValue(BCRS_IMAGE_SOURCES));
+
+  const expectedCases = BCRS_IMAGE_CASES.map((testCase) => ({
+    mode: 'image' as const,
+    partition: testCase.partition,
+    testCase,
+  }));
+  const checked = deriveBcrsChecked(expectedCases, candidate.results, 'BCRS image evidence');
+  const passed = checked.filter(({ stored, assertions }) => stored.error === undefined && assertions.length === 0).length;
+  const imageReturnPoints = checked.filter(
     ({ stored }) => (stored.expected as { channel?: unknown }).channel === 'return_point',
   );
   const imageReturnPointsFound = imageReturnPoints.filter(
@@ -491,13 +563,10 @@ function verifyBcrsEvidence(candidate: StoredBcrsEvidence) {
     const blueBinLeak = expectedChannel === null && mentionsBlueBin(resultText(actual));
     return !wrongDirection && !blueBinLeak && assertions.length === 0;
   }).length;
-  const imageExactAccuracy = imageResults.length === 0 ? 1 : imagePassed / imageResults.length;
-  const imageReturnPointRecall = imageReturnPoints.length === 0
-    ? 1
-    : imageReturnPointsFound / imageReturnPoints.length;
+  const imageExactAccuracy = passed / checked.length;
+  const imageReturnPointRecall = imageReturnPointsFound / imageReturnPoints.length;
   const measurementValid = providerErrors === 0;
   const releaseEligible = measurementValid &&
-    textPassed === textResults.length &&
     imageExactAccuracy >= BCRS_GATE_THRESHOLDS.imageExactAccuracy &&
     imageReturnPointRecall >= BCRS_GATE_THRESHOLDS.imageReturnPointRecall &&
     wrongChannelDirections === 0 &&
@@ -511,10 +580,10 @@ function verifyBcrsEvidence(candidate: StoredBcrsEvidence) {
     completeSuite: true,
     passed,
     total: checked.length,
-    textPassed,
-    textTotal: textResults.length,
-    imagePassed,
-    imageTotal: imageResults.length,
+    textPassed: 0,
+    textTotal: 0,
+    imagePassed: passed,
+    imageTotal: checked.length,
     imageExactAccuracy,
     imageReturnPointsFound,
     imageReturnPointTotal: imageReturnPoints.length,
@@ -531,45 +600,26 @@ function verifyBcrsEvidence(candidate: StoredBcrsEvidence) {
       imageReturnPointRecall: BCRS_GATE_THRESHOLDS.imageReturnPointRecall,
     },
   };
-  assert.deepEqual(candidate.gate, gate, 'BCRS release metrics are not derived');
-  assert.ok(releaseEligible, 'BCRS candidate does not pass the release gate');
+  assert.deepEqual(candidate.gate, gate, 'BCRS image release metrics are not derived');
+  assert.ok(releaseEligible, 'BCRS image candidate does not pass the release gate');
 
   assert.equal(
     candidate.imageIndependence.nearDuplicateSimilarityLimit,
     BCRS_GATE_THRESHOLDS.nearDuplicateSimilarityLimit,
   );
   const closest = candidate.imageIndependence.closestPair;
-  assert.ok(closest, 'Complete BCRS evidence has no image-independence result');
+  assert.ok(closest, 'Complete BCRS image evidence has no image-independence result');
   const sourceIds = new Set(BCRS_IMAGE_SOURCES.map((source) => source.id));
   assert.ok(sourceIds.has(closest.leftSourceId));
   assert.ok(sourceIds.has(closest.rightSourceId));
   assert.notEqual(closest.leftSourceId, closest.rightSourceId);
   assert.ok(closest.similarity < BCRS_GATE_THRESHOLDS.nearDuplicateSimilarityLimit);
 
-  const production = loadBcrsProductionBaseline();
-  validateProductionBaseline(production, 'bcrs', candidate.timestamp);
-  assert.equal(production.runKind, 'complete');
+  const production = loadBaseline<StoredBcrsImageEvidence>(BCRS_BASELINE.id, `${PRODUCTION_PROFILE.id}-image.json`);
+  validateProductionBaseline(production, 'bcrs-image', candidate.timestamp);
   assert.deepEqual(production.baseline, jsonValue(BCRS_BASELINE));
-  assert.equal(production.truthSetDigest, BCRS_TRUTH_SET_DIGEST);
-  assertProfile(production.profile, PRODUCTION_PROFILE, 'BCRS production baseline');
-  const productionGate = production.gate as {
-    measurementValid?: unknown;
-    completeSuite?: unknown;
-    total?: unknown;
-    holdoutTotal?: unknown;
-    providerErrors?: unknown;
-  };
-  assert.equal(productionGate.measurementValid, true);
-  assert.equal(productionGate.completeSuite, true);
-  assert.equal(productionGate.total, expectedCases.length);
-  assert.equal(
-    productionGate.holdoutTotal,
-    BCRS_IMAGE_CASES.filter((testCase) => testCase.partition === 'holdout').length,
-  );
-  assert.equal(productionGate.providerErrors, 0);
-  const productionIds = new Set(production.results.map((result) => result.id));
-  assert.equal(productionIds.size, expectedCases.length);
-  for (const expected of expectedCases) assert.ok(productionIds.has(expected.testCase.id));
+  assert.equal(production.truthSetDigest, BCRS_IMAGE_TRUTH_SET_DIGEST);
+  assertProductionProfile(production.profile, 'BCRS image production baseline');
 }
 
 function sharpPackageVersion(): string {
@@ -605,8 +655,54 @@ function classificationImagePipelineDigest(): string {
     .digest('hex');
 }
 
+function splitCombinedBcrs(combined: StoredCombinedBcrsEvidence): {
+  bcrsText: StoredBcrsTextEvidence;
+  bcrsImage: StoredBcrsImageEvidence;
+} {
+  assert.equal(combined.runKind, 'complete', 'Combined BCRS result must have runKind=complete');
+  assert.equal(combined.truthSetDigest, BCRS_TRUTH_SET_DIGEST, 'Combined BCRS truth set digest mismatch');
+  assertCandidateProfile(combined.profile, 'all', 'Combined BCRS candidate');
+  const textResults = combined.results.filter((entry) => entry.mode === 'text') as RegressionResult[];
+  const imageResults = combined.results.filter((entry) => entry.mode === 'image') as RegressionResult[];
+  const { gate: textGate } = scoreBcrsResults(textResults, true, 0, true, false);
+  const { gate: imageGate } = scoreBcrsResults(
+    imageResults,
+    true,
+    BCRS_IMAGE_CASES.filter((entry) => entry.partition === 'holdout').length,
+    true,
+    true,
+  );
+  return {
+    bcrsText: {
+      timestamp: combined.timestamp,
+      runKind: 'text-complete',
+      baseline: combined.baseline,
+      truthSetDigest: BCRS_TEXT_TRUTH_SET_DIGEST,
+      profile: profileIdentity(CANDIDATE_PROFILE, 'text'),
+      models: { text: combined.models.text },
+      policySource: combined.policySource,
+      gate: textGate,
+      results: textResults,
+    },
+    bcrsImage: {
+      timestamp: combined.timestamp,
+      runKind: 'image-complete',
+      baseline: combined.baseline,
+      truthSetDigest: BCRS_IMAGE_TRUTH_SET_DIGEST,
+      profile: profileIdentity(CANDIDATE_PROFILE, 'image'),
+      models: { image: combined.models.image },
+      policySource: combined.policySource,
+      imagePipeline: combined.imagePipeline,
+      imageIndependence: combined.imageIndependence,
+      sources: combined.sources,
+      gate: imageGate,
+      results: imageResults,
+    },
+  };
+}
+
 function verifyEvidence(evidence: ReleaseEvidence) {
-  assert.equal(evidence.schemaVersion, 1);
+  assert.equal(evidence.schemaVersion, 2);
   parseTimestamp(evidence.recordedAt, 'Release evidence');
   assert.deepEqual(
     evidence.classificationImagePipeline.contract,
@@ -617,7 +713,8 @@ function verifyEvidence(evidence: ReleaseEvidence) {
     classificationImagePipelineDigest(),
   );
   verifyTextEvidence(evidence.text);
-  verifyBcrsEvidence(evidence.bcrs);
+  verifyBcrsTextEvidence(evidence.bcrsText);
+  verifyBcrsImageEvidence(evidence.bcrsImage);
 }
 
 function argValue(name: string): string | undefined {
@@ -635,31 +732,68 @@ function main() {
 
   if (record) {
     const textResultPath = argValue('text-result');
-    const bcrsResultPath = argValue('bcrs-result');
-    assert.ok(textResultPath, '--record requires --text-result=<path>');
-    assert.ok(bcrsResultPath, '--record requires --bcrs-result=<path>');
+    const bcrsTextResultPath = argValue('bcrs-text-result');
+    const bcrsImageResultPath = argValue('bcrs-image-result');
+    const bcrsCombinedPath = argValue('bcrs-result');
+    assert.ok(
+      textResultPath || bcrsTextResultPath || bcrsImageResultPath || bcrsCombinedPath,
+      '--record requires at least one of --text-result, --bcrs-text-result, --bcrs-image-result, or --bcrs-result',
+    );
+
+    const existing = fs.existsSync(EVIDENCE_PATH)
+      ? readJson<ReleaseEvidence>(EVIDENCE_PATH)
+      : undefined;
+    if (existing) {
+      assert.equal(existing.schemaVersion, 2, 'Existing release evidence must be schemaVersion 2; cannot auto-migrate v1');
+    }
+    const combinedSplit = bcrsCombinedPath
+      ? splitCombinedBcrs(readJson<StoredCombinedBcrsEvidence>(path.resolve(bcrsCombinedPath)))
+      : undefined;
+
+    const text = textResultPath
+      ? readJson<StoredTextEvidence>(path.resolve(textResultPath))
+      : existing?.text;
+    const bcrsText = bcrsTextResultPath
+      ? readJson<StoredBcrsTextEvidence>(path.resolve(bcrsTextResultPath))
+      : combinedSplit?.bcrsText ?? existing?.bcrsText;
+    const updatingImage = Boolean(bcrsImageResultPath || combinedSplit);
+    const bcrsImage = bcrsImageResultPath
+      ? readJson<StoredBcrsImageEvidence>(path.resolve(bcrsImageResultPath))
+      : combinedSplit?.bcrsImage ?? existing?.bcrsImage;
+
+    assert.ok(text, 'Missing text evidence; pass --text-result=<path>');
+    assert.ok(bcrsText, 'Missing BCRS text evidence; pass --bcrs-text-result=<path> or --bcrs-result=<path>');
+    assert.ok(bcrsImage, 'Missing BCRS image evidence; pass --bcrs-image-result=<path> or --bcrs-result=<path>');
+
+    // Preserve the recorded image pipeline contract when reusing existing image evidence so
+    // sharp/resize/quality changes cannot be bypassed by recording a text-only update.
+    const classificationImagePipeline = updatingImage
+      ? {
+          contract: classificationImagePipelineContract(),
+          digest: classificationImagePipelineDigest(),
+        }
+      : existing!.classificationImagePipeline;
+
     const evidence: ReleaseEvidence = {
-      schemaVersion: 1,
+      schemaVersion: 2,
       recordedAt: new Date().toISOString(),
-      classificationImagePipeline: {
-        contract: classificationImagePipelineContract(),
-        digest: classificationImagePipelineDigest(),
-      },
-      text: readJson<StoredTextEvidence>(path.resolve(textResultPath)),
-      bcrs: readJson<StoredBcrsEvidence>(path.resolve(bcrsResultPath)),
+      classificationImagePipeline,
+      text,
+      bcrsText,
+      bcrsImage,
     };
     verifyEvidence(evidence);
     fs.mkdirSync(path.dirname(EVIDENCE_PATH), { recursive: true });
     fs.writeFileSync(EVIDENCE_PATH, `${JSON.stringify(evidence, null, 2)}\n`);
-    console.log(`PASS recorded classification release evidence: ${EVIDENCE_PATH}`);
+    console.log(`PASS recorded decoupled v2 classification release evidence: ${EVIDENCE_PATH}`);
     return;
   }
 
   const evidence = readJson<ReleaseEvidence>(EVIDENCE_PATH);
   verifyEvidence(evidence);
   console.log(
-    `PASS classification release evidence (${TEST_ITEMS.length} text + ` +
-      `${BCRS_TEXT_CASES.length + BCRS_IMAGE_CASES.length} BCRS cases)`,
+    `PASS classification release evidence (${TEST_ITEMS.length} consumer text + ` +
+      `${BCRS_TEXT_CASES.length} BCRS text + ${BCRS_IMAGE_CASES.length} BCRS image cases)`,
   );
 }
 

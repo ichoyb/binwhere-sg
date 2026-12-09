@@ -198,7 +198,7 @@ async function main() {
           };
         };
       };
-      assert.equal(body.model, 'hy3');
+      assert.equal(body.model, 'hy4-flash');
       assert.equal(typeof body.messages[1]?.content, 'string');
       assert.match(body.messages[1]?.content as string, /Chinese \(Simplified\)/);
       assert.equal(init?.signal, controller.signal);
@@ -341,7 +341,7 @@ async function main() {
         max_tokens: number;
         reasoning_effort?: string;
       };
-      assert.equal(body.model, 'hy3');
+      assert.equal(body.model, 'hy4-flash');
       // A chain-of-thought bills as output, consumes max_tokens, and is what
       // turned hy3 into a 500 on 2026-08-29 with no change on this side. The
       // vendor default is not a contract, so the text path must carry this.
@@ -382,7 +382,7 @@ async function main() {
     assert.match(event, /"issue":"reasoning_not_disabled"/);
     assert.match(event, /"reasoning":445/);
     assert.match(event, /"expectedReasoning":0/);
-    assert.match(event, /"model":"hy3"/);
+    assert.match(event, /"model":"hy4-flash"/);
   });
 
   await runTest('text evidence is separate from pixel-reading instructions', async () => {

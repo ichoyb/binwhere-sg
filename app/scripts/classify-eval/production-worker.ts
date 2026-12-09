@@ -104,19 +104,21 @@ async function main() {
       .resize(64, 64, { fit: 'fill' }).greyscale().raw().toBuffer() });
   }
   let closestPair: ProductionSource['imageIndependence']['closestPair'] = null;
-  for (let left = 0; left < fingerprints.length; left += 1) {
-    for (let right = left + 1; right < fingerprints.length; right += 1) {
-      const a = fingerprints[left];
-      const b = fingerprints[right];
-      assert.equal(a.bytes.length, b.bytes.length);
-      const difference = a.bytes.reduce((sum, value, index) => sum + Math.abs(value - b.bytes[index]), 0);
-      const similarity = 1 - difference / (a.bytes.length * 255);
-      if (!closestPair || similarity > closestPair.similarity) {
-        closestPair = { leftSourceId: a.sourceId, rightSourceId: b.sourceId, similarity };
+  if (preparedImages.length > 0) {
+    for (let left = 0; left < fingerprints.length; left += 1) {
+      for (let right = left + 1; right < fingerprints.length; right += 1) {
+        const a = fingerprints[left];
+        const b = fingerprints[right];
+        assert.equal(a.bytes.length, b.bytes.length);
+        const difference = a.bytes.reduce((sum, value, index) => sum + Math.abs(value - b.bytes[index]), 0);
+        const similarity = 1 - difference / (a.bytes.length * 255);
+        if (!closestPair || similarity > closestPair.similarity) {
+          closestPair = { leftSourceId: a.sourceId, rightSourceId: b.sourceId, similarity };
+        }
       }
     }
+    assert.ok(closestPair && closestPair.similarity < 0.995, 'Production image sources are near duplicates');
   }
-  assert.ok(closestPair && closestPair.similarity < 0.995, 'Production image sources are near duplicates');
   // Production route uses default TokenHub options; no evaluation profile options are injected.
   const classifier = dryRun ? undefined : new tokenhub.TokenHubProvider();
   const results: ProductionRawOutput['results'] = [];

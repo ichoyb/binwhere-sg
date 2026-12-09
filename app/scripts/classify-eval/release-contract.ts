@@ -47,6 +47,20 @@ export const TEXT_TRUTH_SET_DIGEST = createHash('sha256')
   .update(JSON.stringify({ baseline: TEXT_BASELINE, items: TEST_ITEMS }))
   .digest('hex');
 
+export const BCRS_TEXT_TRUTH_SET_DIGEST = createHash('sha256').update(JSON.stringify({
+  baseline: BCRS_BASELINE,
+  policySource: BCRS_POLICY_SOURCE,
+  textCases: BCRS_TEXT_CASES,
+})).digest('hex');
+
+export const BCRS_IMAGE_TRUTH_SET_DIGEST = createHash('sha256').update(JSON.stringify({
+  baseline: BCRS_BASELINE,
+  policySource: BCRS_POLICY_SOURCE,
+  thresholds: BCRS_GATE_THRESHOLDS,
+  imageSources: BCRS_IMAGE_SOURCES,
+  imageCases: BCRS_IMAGE_CASES,
+})).digest('hex');
+
 export const BCRS_TRUTH_SET_DIGEST = createHash('sha256').update(JSON.stringify({
   baseline: BCRS_BASELINE,
   policySource: BCRS_POLICY_SOURCE,

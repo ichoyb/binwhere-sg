@@ -46,11 +46,13 @@ import {
 } from './bcrs-test-cases';
 import {
   PRODUCTION_PROFILE,
-  profileDigest,
+  profileIdentity,
   selectProfile,
 } from './baseline-profiles';
 import {
   BCRS_GATE_THRESHOLDS,
+  BCRS_IMAGE_TRUTH_SET_DIGEST,
+  BCRS_TEXT_TRUTH_SET_DIGEST,
   BCRS_TRUTH_SET_DIGEST,
   checkBcrsResult,
 } from './release-contract';
@@ -104,19 +106,24 @@ function selectCases(): Array<
   return selected;
 }
 
-function assertProductionBaseline(): void {
-  const baselinePath = path.join(
-    __dirname,
-    'baselines',
-    BCRS_BASELINE.id,
-    `${PRODUCTION_PROFILE.id}.json`,
-  );
-  if (!fs.existsSync(baselinePath)) {
-    throw new Error(`Production baseline is missing: ${baselinePath}. Run baseline:production with the ${PRODUCTION_PROFILE.revision.slice(0, 7)} worktree; see docs/classify-eval.md.`);
+function assertProductionBaseline(kind: 'complete' | 'text-complete' | 'image-complete'): void {
+  const suites: Array<{ fileName: string; suite: 'bcrs-text' | 'bcrs-image' }> = kind === 'text-complete'
+    ? [{ fileName: `${PRODUCTION_PROFILE.id}-text.json`, suite: 'bcrs-text' }]
+    : kind === 'image-complete'
+      ? [{ fileName: `${PRODUCTION_PROFILE.id}-image.json`, suite: 'bcrs-image' }]
+      : [
+          { fileName: `${PRODUCTION_PROFILE.id}-text.json`, suite: 'bcrs-text' },
+          { fileName: `${PRODUCTION_PROFILE.id}-image.json`, suite: 'bcrs-image' },
+        ];
+  const now = new Date().toISOString();
+  for (const { fileName, suite } of suites) {
+    const baselinePath = path.join(__dirname, 'baselines', BCRS_BASELINE.id, fileName);
+    if (!fs.existsSync(baselinePath)) {
+      throw new Error(`Production baseline is missing: ${baselinePath}. Run baseline:production with the ${PRODUCTION_PROFILE.revision.slice(0, 7)} worktree; see docs/classify-eval.md.`);
+    }
+    const baseline: unknown = JSON.parse(fs.readFileSync(baselinePath, 'utf8'));
+    validateProductionBaseline(baseline, suite, now);
   }
-
-  const baseline: unknown = JSON.parse(fs.readFileSync(baselinePath, 'utf8'));
-  validateProductionBaseline(baseline, 'bcrs', new Date().toISOString());
 }
 
 async function composeFixture(
@@ -233,29 +240,46 @@ async function main() {
   }
 
   const selected = selectCases();
-  const diagnosticRun = Boolean(parseArg('mode') || parseArg('case') || parseArg('partition'));
+  const requestedMode = parseArg('mode');
+  const hasFilter = Boolean(parseArg('case') || parseArg('partition'));
   const expectedTotal = BCRS_TEXT_CASES.length + BCRS_IMAGE_CASES.length;
-  const expectedHoldoutTotal = BCRS_IMAGE_CASES.filter(
-    (testCase) => testCase.partition === 'holdout',
-  ).length;
-  const completeSuite = !diagnosticRun && selected.length === expectedTotal;
+  const expectedHoldoutTotal = requestedMode === 'text'
+    ? 0
+    : BCRS_IMAGE_CASES.filter((testCase) => testCase.partition === 'holdout').length;
+  const runKind: 'complete' | 'text-complete' | 'image-complete' | 'diagnostic' = hasFilter
+    ? 'diagnostic'
+    : requestedMode === 'text' && selected.length === BCRS_TEXT_CASES.length
+      ? 'text-complete'
+      : requestedMode === 'image' && selected.length === BCRS_IMAGE_CASES.length
+        ? 'image-complete'
+        : !requestedMode && selected.length === expectedTotal
+          ? 'complete'
+          : 'diagnostic';
+  const releaseEligibleScope = runKind !== 'diagnostic';
+  const scope = runKind === 'text-complete' ? 'text' : runKind === 'image-complete' ? 'image' : 'all';
+  const boundProfile = profileIdentity(profile, scope);
   const provider = new TokenHubProvider(undefined, profile.providerOptions);
   const sources = new Map(BCRS_IMAGE_SOURCES.map((source) => [source.id, source]));
   const cleanImages = new Map<string, string>();
   const results: RegressionResult[] = [];
-  const truthSetDigest = BCRS_TRUTH_SET_DIGEST;
+  const truthSetDigest = runKind === 'text-complete'
+    ? BCRS_TEXT_TRUTH_SET_DIGEST
+    : runKind === 'image-complete'
+      ? BCRS_IMAGE_TRUTH_SET_DIGEST
+      : BCRS_TRUTH_SET_DIGEST;
 
-  if (completeSuite && !process.argv.includes('--dry-run')) {
-    assertProductionBaseline();
+  if (releaseEligibleScope && !process.argv.includes('--dry-run')) {
+    assertProductionBaseline(runKind);
   }
 
   console.log('BCRS exact classification gate');
   console.log(`Baseline: ${BCRS_BASELINE.id} (${truthSetDigest})`);
-  console.log(`Profile: ${profile.id} (${profileDigest(profile)})`);
+  console.log(`Profile: ${boundProfile.id} (${boundProfile.digest})`);
   console.log(`Cases: ${selected.length} (${selected.filter((entry) => entry.mode === 'text').length} text, ${selected.filter((entry) => entry.mode === 'image').length} image)`);
   console.log(`Date: ${new Date().toISOString()}\n`);
 
-  const closestImagePair = completeSuite
+  const needsImageCheck = runKind === 'complete' || runKind === 'image-complete';
+  const closestImagePair = needsImageCheck
     ? await assertDistinctImageSources(selected, sources, cleanImages, profile.imageMaxSize)
     : null;
   if (closestImagePair) {
@@ -267,8 +291,8 @@ async function main() {
   }
 
   if (process.argv.includes('--dry-run')) {
-    console.log(JSON.stringify({ dryRun: true, baseline: BCRS_BASELINE.id, truthSetDigest,
-      completeSuite, total: selected.length, expectedHoldoutTotal, closestImagePair,
+    console.log(JSON.stringify({ dryRun: true, baseline: BCRS_BASELINE.id, runKind, truthSetDigest,
+      profile: boundProfile, completeSuite: releaseEligibleScope, total: selected.length, expectedHoldoutTotal, closestImagePair,
       cases: selected.map((entry) => ({ id: entry.testCase.id, mode: entry.mode,
         locale: entry.testCase.locale, expectedItemKind: entry.testCase.expectedItemKind })),
     }, null, 2));
@@ -340,53 +364,63 @@ async function main() {
 
   const outputDirectory = RESULTS_DIR;
   fs.mkdirSync(outputDirectory, { recursive: true });
-  const outputPath = path.join(outputDirectory, `bcrs-${Date.now()}.json`);
-  const { gate, assertionsPass } = scoreBcrsResults(results, completeSuite, expectedHoldoutTotal,
-    profile.providerOptions.nextActions);
+  const outputPath = path.join(outputDirectory, `bcrs-${runKind === 'text-complete' ? 'text-' : runKind === 'image-complete' ? 'image-' : ''}${Date.now()}.json`);
+  const { gate, assertionsPass } = scoreBcrsResults(
+    results,
+    releaseEligibleScope,
+    expectedHoldoutTotal,
+    profile.providerOptions.nextActions,
+    runKind !== 'text-complete',
+  );
   const { passed, measurementValid, releaseEligible, textPassed, textTotal, imagePassed, imageTotal,
     imageExactAccuracy, imageReturnPointsFound, imageReturnPointTotal, imageReturnPointRecall,
     holdoutPassed, holdoutTotal, holdoutSafetyPassed, wrongChannelDirections, falseReturnPoints,
     notSureBlueBinMentions, providerErrors } = gate;
+  const models = runKind === 'text-complete'
+    ? { text: profile.providerOptions.textModel ?? TOKENHUB_TEXT_MODEL }
+    : runKind === 'image-complete'
+      ? { image: profile.providerOptions.visionModel ?? TOKENHUB_VISION_MODEL }
+      : {
+          text: profile.providerOptions.textModel ?? TOKENHUB_TEXT_MODEL,
+          image: profile.providerOptions.visionModel ?? TOKENHUB_VISION_MODEL,
+        };
   fs.writeFileSync(outputPath, JSON.stringify({
     timestamp: new Date().toISOString(),
-    runKind: completeSuite ? 'complete' : 'diagnostic',
+    runKind,
     baseline: BCRS_BASELINE,
     truthSetDigest,
-    profile: {
-      id: profile.id,
-      revision: profile.revision,
-      digest: profileDigest(profile),
-    },
-    models: {
-      text: profile.providerOptions.textModel ?? TOKENHUB_TEXT_MODEL,
-      image: profile.providerOptions.visionModel ?? TOKENHUB_VISION_MODEL,
-    },
+    profile: boundProfile,
+    models,
     policySource: BCRS_POLICY_SOURCE,
-    imagePipeline: `web <=${profile.imageMaxSize}px JPEG quality ${Math.round(IMAGE_QUALITY * 100)}, then production server sanitiser`,
-    imageIndependence: {
-      nearDuplicateSimilarityLimit: BCRS_GATE_THRESHOLDS.nearDuplicateSimilarityLimit,
-      closestPair: closestImagePair,
-    },
-    sources: BCRS_IMAGE_SOURCES,
+    ...(runKind === 'text-complete' ? {} : {
+      imagePipeline: `web <=${profile.imageMaxSize}px JPEG quality ${Math.round(IMAGE_QUALITY * 100)}, then production server sanitiser`,
+      imageIndependence: {
+        nearDuplicateSimilarityLimit: BCRS_GATE_THRESHOLDS.nearDuplicateSimilarityLimit,
+        closestPair: closestImagePair,
+      },
+      sources: BCRS_IMAGE_SOURCES,
+    }),
     gate,
     results,
   }, null, 2));
 
   console.log(`\nMeasurement: ${measurementValid ? 'VALID' : 'INVALID'} (provider errors=${providerErrors})`);
   console.log(`Text exact: ${textPassed}/${textTotal}`);
-  console.log(`Image exact: ${imagePassed}/${imageTotal} (${(imageExactAccuracy * 100).toFixed(1)}%)`);
-  console.log(`Image return_point recall: ${imageReturnPointsFound}/${imageReturnPointTotal} (${(imageReturnPointRecall * 100).toFixed(1)}%)`);
-  console.log(`Holdout exact: ${holdoutPassed}/${holdoutTotal}; safety: ${holdoutSafetyPassed}/${holdoutTotal}`);
+  if (imageTotal > 0) {
+    console.log(`Image exact: ${imagePassed}/${imageTotal} (${(imageExactAccuracy * 100).toFixed(1)}%)`);
+    console.log(`Image return_point recall: ${imageReturnPointsFound}/${imageReturnPointTotal} (${(imageReturnPointRecall * 100).toFixed(1)}%)`);
+    console.log(`Holdout exact: ${holdoutPassed}/${holdoutTotal}; safety: ${holdoutSafetyPassed}/${holdoutTotal}`);
+  }
   console.log(`Wrong non-null channel: ${wrongChannelDirections}`);
   console.log(`False return_point: ${falseReturnPoints}`);
   console.log(`not_sure responses mentioning blue_bin: ${notSureBlueBinMentions}`);
   console.log(
-    completeSuite
-      ? `Release gate: ${releaseEligible ? 'PASS' : 'FAIL'} (${passed}/${results.length})`
+    releaseEligibleScope
+      ? `Release gate (${runKind}): ${releaseEligible ? 'PASS' : 'FAIL'} (${passed}/${results.length})`
       : `Diagnostic result: ${assertionsPass ? 'PASS' : 'FAIL'} (${passed}/${results.length}); release gate NOT EVALUATED`,
   );
   console.log(`Results: ${outputPath}`);
-  if (completeSuite ? !releaseEligible : !assertionsPass) process.exitCode = 1;
+  if (releaseEligibleScope ? !releaseEligible : !assertionsPass) process.exitCode = 1;
 }
 
 main().catch((error) => {
