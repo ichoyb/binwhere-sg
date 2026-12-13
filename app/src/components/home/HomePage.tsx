@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useCallback, useEffect } from 'react';
+import { useState, useRef, useCallback, useEffect, useEffectEvent } from 'react';
 import type { ClassifyResult } from '@/lib/ai/types';
 import type { ScanHistoryItem } from '@/types/app';
 import type { Locale } from '@/lib/i18n/types';
@@ -16,6 +16,8 @@ import CategorySelector from '@/components/home/CategorySelector';
 import LogoIcon from '@/components/shared/LogoIcon';
 import LanguageSelector from '@/components/shared/LanguageSelector';
 import type { GeoDataCounts } from '@/lib/data-gov';
+import { trackClassifySubmit } from '@/lib/analytics';
+import { consumePendingQuery } from '@/lib/pending-query';
 
 function compactCount(value: number): string {
   if (value < 1_000) return String(value);
@@ -123,6 +125,33 @@ export default function HomePage({ dataCounts, onClassified, onCategorySelect, o
     setPullY(0);
   }, []);
 
+  const isMountedRef = useRef(true);
+  const autoSubmittedRef = useRef(false);
+
+  const runPendingQuery = useEffectEvent((pending: string) => {
+    setCapturedImage(null);
+    trackClassifySubmit('blog_query', locale);
+    void classify({ text: pending, locale }).then((result) => {
+      if (result && isMountedRef.current) {
+        onClassified(result, null);
+      }
+    });
+  });
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    if (!autoSubmittedRef.current) {
+      const pending = consumePendingQuery();
+      if (pending) {
+        autoSubmittedRef.current = true;
+        runPendingQuery(pending);
+      }
+    }
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
+
   const handleSnap = async () => {
     const image = await capture();
     if (!image) return;
@@ -130,6 +159,7 @@ export default function HomePage({ dataCounts, onClassified, onCategorySelect, o
     if (navigator.vibrate) navigator.vibrate(50);
     setTimeout(() => setFlash(false), 200);
     setCapturedImage(image);
+    trackClassifySubmit('photo', locale);
     const result = await classify({ image, locale });
     if (result) {
       onClassified(result, image);
@@ -139,6 +169,7 @@ export default function HomePage({ dataCounts, onClassified, onCategorySelect, o
 
   const handleTextSubmit = async (text: string) => {
     setCapturedImage(null);
+    trackClassifySubmit('text', locale);
     const result = await classify({ text, locale });
     if (result) {
       onClassified(result, null);

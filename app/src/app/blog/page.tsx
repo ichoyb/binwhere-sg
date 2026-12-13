@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { articles } from '@/data/media';
+import { TrackedAppStoreLink, TrackedBlogCtaLink } from '@/components/site/TrackedLinks';
 
 export const metadata: Metadata = {
   title: 'Recycling Insights — BinWhere Blog',
@@ -94,15 +95,25 @@ export default function MediaPage() {
       {/* CTA */}
       <div className="mt-16 text-center">
         <div className="inline-block bg-white rounded-2xl border border-gray-100 px-8 py-6">
-          <p className="text-sm text-gray-500 mb-3">
-            Not sure how to recycle something?
+          <p className="text-sm text-gray-600 mb-4">
+            Not sure how to recycle something in Singapore?
           </p>
-          <a
-            href="https://binwhere.sg"
-            className="inline-block px-6 py-2.5 bg-[#00A651] text-white text-sm font-semibold rounded-xl hover:bg-[#00A651]/90 transition-colors"
-          >
-            Try BinWhere AI
-          </a>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <TrackedBlogCtaLink
+              href="/"
+              location="blog_index"
+              action="open_app"
+              className="inline-flex items-center justify-center min-h-[52px] px-6 py-3 bg-[#007A3D] text-white text-sm font-semibold rounded-xl hover:bg-[#065F46] transition-colors"
+            >
+              Try BinWhere on Web
+            </TrackedBlogCtaLink>
+            <TrackedAppStoreLink
+              placement="blog_index"
+              className="inline-flex items-center justify-center min-h-[52px] px-6 py-3 border border-gray-200 text-[#0F172A] text-sm font-semibold rounded-xl hover:border-[#00A651] hover:text-[#065F46] transition-colors"
+            >
+              Download iPhone App
+            </TrackedAppStoreLink>
+          </div>
         </div>
       </div>
     </div>

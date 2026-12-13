@@ -6,6 +6,7 @@ import { useMediaQuery } from '@/hooks/useMediaQuery';
 import LogoIcon from '@/components/shared/LogoIcon';
 import { SITE_URL, SUPPORT_EMAIL } from '@binwhere/core';
 import type { GeoDataCounts } from '@/lib/data-gov';
+import { TrackedAppStoreLink } from '@/components/site/TrackedLinks';
 
 /* ── Animated counter hook ── */
 function useAnimatedCounter(target: number, duration: number, active: boolean) {
@@ -212,80 +213,89 @@ export default function DesktopShell({
   const openQR = useCallback(() => setQrOpen(true), []);
   const closeQR = useCallback(() => setQrOpen(false), []);
 
-  if (!isDesktop) {
-    return <>{children}</>;
-  }
-
   return (
-    <div className="desktop-shell">
+    <div className={isDesktop ? 'desktop-shell' : 'contents'}>
       {/* Nav */}
-      <nav className="desktop-nav">
-        <div className="max-w-[1200px] mx-auto px-12 w-full flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <LogoIcon size={28} />
-            <span className="text-xl font-bold tracking-tight">
-              <span className="text-emerald-400">Bin</span>
-              <span className="text-sky-400">Where</span>
-            </span>
-          </div>
-          <button
-            onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
-            className="px-4 py-2 text-sm text-gray-400 hover:text-white border border-white/10 rounded-lg hover:border-white/20 transition-colors"
-          >
-            How It Works
-          </button>
-        </div>
-      </nav>
-
-      {/* BCRS Announcement */}
-      <BcrsAnnouncementBar
-        onClick={openQR}
-        returnPointCount={dataCounts.returnPoints}
-      />
-
-      {/* Hero */}
-      <section className="desktop-hero">
-        <div className="desktop-hero-text">
-          <p className="text-sm font-medium text-nea-green tracking-wide uppercase mb-4">Singapore&apos;s AI Recycling Guide</p>
-          <h1 className="text-5xl font-bold text-white leading-tight tracking-tight">
-            Snap a photo.<br />
-            AI shows how to recycle.<br />
-            Find nearest bin.
-          </h1>
-          <p className="mt-6 text-base text-gray-400 leading-relaxed">
-            BinWhere AI identifies your item in seconds — with disposal guidance and navigation to {totalLocationCount.toLocaleString('en-SG')} recycling points across Singapore.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {['BinWhere AI', '~3s Text Recognition', '4 Languages'].map((tag) => (
-              <span key={tag} className="border border-white/15 text-xs text-gray-400 rounded-full px-3 py-1">{tag}</span>
-            ))}
-          </div>
-          <div className="mt-6">
+      {isDesktop && (
+        <nav className="desktop-nav">
+          <div className="max-w-[1200px] mx-auto px-12 w-full flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              <LogoIcon size={28} />
+              <span className="text-xl font-bold tracking-tight">
+                <span className="text-emerald-400">Bin</span>
+                <span className="text-sky-400">Where</span>
+              </span>
+            </div>
             <button
-              onClick={openQR}
-              className="px-6 py-3 bg-nea-green text-white font-semibold rounded-xl hover:bg-nea-green/90 transition-colors"
+              onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
+              className="px-4 py-2 text-sm text-gray-400 hover:text-white border border-white/10 rounded-lg hover:border-white/20 transition-colors"
             >
-              Try on Phone
+              How It Works
             </button>
           </div>
-        </div>
+        </nav>
+      )}
+
+      {/* BCRS Announcement */}
+      {isDesktop && (
+        <BcrsAnnouncementBar
+          onClick={openQR}
+          returnPointCount={dataCounts.returnPoints}
+        />
+      )}
+
+      {/* Hero — keep children at a stable tree position so crossing 1024px never remounts the app */}
+      <section className={isDesktop ? 'desktop-hero' : 'contents'}>
+        {isDesktop && (
+          <div className="desktop-hero-text">
+            <p className="text-sm font-medium text-nea-green tracking-wide uppercase mb-4">Singapore&apos;s AI Recycling Guide</p>
+            <h1 className="text-5xl font-bold text-white leading-tight tracking-tight">
+              Snap a photo.<br />
+              AI shows how to recycle.<br />
+              Find nearest bin.
+            </h1>
+            <p className="mt-6 text-base text-gray-400 leading-relaxed">
+              BinWhere AI identifies your item in seconds — with disposal guidance and navigation to {totalLocationCount.toLocaleString('en-SG')} recycling points across Singapore.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {['BinWhere AI', '~3s Text Recognition', '4 Languages'].map((tag) => (
+                <span key={tag} className="border border-white/15 text-xs text-gray-400 rounded-full px-3 py-1">{tag}</span>
+              ))}
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <button
+                onClick={openQR}
+                className="min-h-[52px] px-6 py-3 bg-[#007A3D] text-white font-semibold rounded-xl hover:bg-[#065F46] transition-colors"
+              >
+                Try on Phone
+              </button>
+              <TrackedAppStoreLink
+                placement="desktop_hero"
+                className="inline-flex items-center min-h-[52px] px-5 py-3 border border-white/20 text-white font-medium rounded-xl hover:border-white/40 hover:bg-white/[0.06] transition-colors"
+              >
+                Download iPhone App
+              </TrackedAppStoreLink>
+            </div>
+          </div>
+        )}
 
         {/* Phone frame */}
-        <div className="phone-frame">
-          <div className="phone-screen">
+        <div className={isDesktop ? 'phone-frame' : 'contents'}>
+          <div className={isDesktop ? 'phone-screen' : 'contents'}>
             {children}
           </div>
         </div>
       </section>
 
       {/* Stats */}
-      <StatsSection dataCounts={dataCounts} />
+      {isDesktop && <StatsSection dataCounts={dataCounts} />}
 
       {/* Steps */}
-      <StepsSection />
+      {isDesktop && <StepsSection />}
 
       {/* Footer */}
-      <footer className="desktop-section border-t border-white/[0.06] !py-12">
+      {isDesktop && (
+        <footer className="desktop-section border-t border-white/[0.06] !py-12">
           {/* Resources — 4 card grid */}
           <div className="grid grid-cols-4 gap-4 mb-10">
             {[
@@ -347,17 +357,19 @@ export default function DesktopShell({
           </div>
 
           {/* Copyright + legal */}
-          <div className="mt-6 pt-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 text-xs text-gray-700">
+          <div className="mt-6 pt-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 text-sm text-gray-400">
             <p>&copy; {new Date().getFullYear()} BinWhere</p>
             <nav className="flex items-center gap-4" aria-label="Legal">
               <a href="/privacy" className="hover:text-white transition-colors">Privacy Policy</a>
               <a href="/support" className="hover:text-white transition-colors">Support</a>
+              <a href="/data-license" className="hover:text-white transition-colors">Data Licences</a>
             </nav>
           </div>
-      </footer>
+        </footer>
+      )}
 
       {/* QR Popup */}
-      <QRPopup open={qrOpen} onClose={closeQR} />
+      {isDesktop && <QRPopup open={qrOpen} onClose={closeQR} />}
     </div>
   );
 }

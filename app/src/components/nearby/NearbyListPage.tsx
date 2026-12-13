@@ -1,12 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { getResultDestinationQuery } from '@binwhere/core';
 import dynamic from 'next/dynamic';
 import type { ClassifyResult } from '@/lib/ai/types';
 import type { Locale } from '@/lib/i18n/types';
 import { t, type TranslationKey } from '@/lib/i18n';
 import { getFriendlyApiError } from '@/lib/constants';
+import { trackNearbyViewOnce } from '@/lib/analytics';
 import BackButton from '@/components/shared/BackButton';
 import RecyclingPointCard from '@/components/shared/RecyclingPointCard';
 import ViewToggle from '@/components/nearby/ViewToggle';
@@ -26,6 +27,12 @@ export default function NearbyListPage({ result, userLocation, onBack, locale }:
   const query = getResultDestinationQuery(result);
   const destination = query?.channel ?? null;
   const { points, loading, error } = useNearby(userLocation, destination, undefined, query?.itemKind);
+
+  useEffect(() => {
+    if (destination && points.length > 0) {
+      trackNearbyViewOnce(result, destination, 'nearby_page');
+    }
+  }, [result, destination, points.length]);
 
   const channelLabel = destination ? t(locale, `channel.${destination}` as TranslationKey) : '';
 

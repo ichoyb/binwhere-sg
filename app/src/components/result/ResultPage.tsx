@@ -1,11 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { getResultDestinationQuery, getResultTitleKey, requiresEwasteCollection, ALBA_COLLECTION_URL } from '@binwhere/core';
 import dynamic from 'next/dynamic';
 import type { ClassifyResult } from '@/lib/ai/types';
 import type { Locale } from '@/lib/i18n/types';
 import { t, type TranslationKey } from '@/lib/i18n';
+import { trackNearbyViewOnce } from '@/lib/analytics';
 import { STATUS_CONFIG, isSingaporeCoordinates } from '@/lib/constants';
 import ConfidenceBadge from '@/components/result/ConfidenceBadge';
 import RecyclingPointCard from '@/components/shared/RecyclingPointCard';
@@ -90,6 +91,15 @@ export default function ResultPage({
 
   const [nearbyMode, setNearbyMode] = useState<'list' | 'map'>('map');
   const [donationMode, setDonationMode] = useState<'list' | 'map'>('map');
+
+  useEffect(() => {
+    if (nearbyChannel && points.length > 0) {
+      trackNearbyViewOnce(result, nearbyChannel, 'result_inline');
+    }
+    if (result.channel === 'bulky_waste' && donationPoints.length > 0) {
+      trackNearbyViewOnce(result, 'donation', 'result_inline');
+    }
+  }, [result, nearbyChannel, points.length, donationPoints.length]);
   const statusCfg = STATUS_CONFIG[result.status];
   const channelCfg = result.channel ? CHANNEL_DISPLAY_CONFIG[result.channel] : null;
   // Use channel color when available so header matches map markers

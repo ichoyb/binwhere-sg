@@ -11,7 +11,7 @@ import { PRIVACY_POLICY_URL, SUPPORT_EMAIL } from '@binwhere/core';
  * below is the date of the last such change.
  */
 
-const EFFECTIVE_DATE = '9 December 2026';
+const EFFECTIVE_DATE = '13 December 2026';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -37,7 +37,7 @@ const DATA_ROWS: Row[] = [
   {
     data: 'Photos and text descriptions of items you want to recycle',
     why: 'To identify the item and give you recycling guidance.',
-    how: 'Sent over HTTPS to our server, which passes it to TokenHub, a Tencent Cloud service. Tencent’s hy4-flash model answers text requests; Moonshot AI’s Kimi model (kimi-k3.1-pro-highspeed) answers photo requests, both through TokenHub. Tencent Cloud may process requests outside Singapore as computing resources are allocated across countries and regions. It moderates content and retains inputs and outputs for up to 30 days after a request. BinWhere does not store the photo or text. Our server records the category returned, confidence score, language and time taken. If an AI request fails, our logs also include up to 200 characters of the provider’s response or error message for troubleshooting.',
+    how: 'Sent over HTTPS to our server, which passes it to TokenHub, a Tencent Cloud service. Tencent’s hy4-flash model answers text requests; Moonshot AI’s Kimi model (kimi-k3.1-pro-highspeed) answers photo requests, both through TokenHub. Tencent Cloud may process requests outside Singapore as computing resources are allocated across countries and regions. It moderates content and retains inputs and outputs for up to 30 days after a request. BinWhere does not store the photo or text. On the website, a description typed into a blog page’s quick-lookup box is placed in your browser’s sessionStorage so it can be passed to the home page without putting it in a web address or server access log; it is deleted as soon as the home page reads it, ignored if older than 30 seconds, and cleared when you close the tab. Our server records the category returned, confidence score, language and time taken. If an AI request fails, our logs also include up to 200 characters of the provider’s response or error message for troubleshooting.',
   },
   {
     data: 'Your location, only if you allow it',
@@ -57,7 +57,7 @@ const DATA_ROWS: Row[] = [
   {
     data: 'Website analytics (binwhere.sg only)',
     why: 'To see how the website is used.',
-    how: 'The website uses Google Analytics, which sets cookies. The mobile app does not include Google Analytics or any other analytics library.',
+    how: 'The website uses Google Analytics, which sets cookies. In addition to page views, scrolling and form interactions, our custom events record blog prompt clicks (including the blog article slug), App Store link clicks, how a lookup was started (photo, text, category, BCRS guide or blog quick-lookup) with the selected language, and the recycling channel shown when nearby points load. Outbound-link click tracking is turned off in Google Analytics so navigation links are not sent to it, and our custom events never include photos, item descriptions or your location. The mobile app does not include Google Analytics or any other analytics library.',
   },
   {
     data: 'Your recent results',
@@ -76,7 +76,7 @@ const PROCESSORS: Processor[] = [
   { name: 'Sentry (Functional Software, Inc.)', role: 'Crash and error reporting for the mobile app and website server, stored in its EU data centre in Frankfurt for 30 days.' },
   { name: 'Cloudflare', role: 'Network security and content delivery in front of our server; it sees the same request data as our web server.' },
   { name: 'Amazon Web Services (Singapore region)', role: 'Hosting for BinWhere’s own server, separate from the AI processing described above.' },
-  { name: 'Google Analytics', role: 'Website usage statistics, on binwhere.sg only.' },
+  { name: 'Google Analytics', role: 'Website usage statistics and website interaction events, on binwhere.sg only.' },
   { name: 'Google Maps (website only)', role: 'Website directions links open Google Maps walking directions to the selected recycling point, under Google’s own privacy policy.' },
 ];
 

@@ -12,3 +12,6 @@ export {
   SINGAPORE_BOUNDS,
   isSingaporeCoordinates,
 } from '@binwhere/core';
+
+/** Public Singapore App Store listing for the BinWhere iPhone app. */
+export const APP_STORE_URL = 'https://apps.apple.com/sg/app/binwhere/id6816734145';

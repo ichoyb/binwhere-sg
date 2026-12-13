@@ -13,6 +13,7 @@ import { useGeolocation } from '@/hooks/useGeolocation';
 import { useHistory } from '@/hooks/useHistory';
 import { buildBcrsGuideResult } from '@/lib/bcrs';
 import type { GeoDataCounts } from '@/lib/data-gov';
+import { trackClassifySubmit } from '@/lib/analytics';
 
 const VIEW_ORDER: Record<AppView, number> = { home: 0, result: 1, nearby: 2 };
 
@@ -54,6 +55,7 @@ export default function App({ dataCounts }: { dataCounts: GeoDataCounts }) {
   };
 
   const handleCategorySelect = (result: ClassifyResult) => {
+    trackClassifySubmit('category', locale);
     setClassifyResult(result);
     setCapturedImage(null);
     addToHistory(result, locale);
@@ -62,6 +64,7 @@ export default function App({ dataCounts }: { dataCounts: GeoDataCounts }) {
   };
 
   const handleBcrsEntry = () => {
+    trackClassifySubmit('bcrs_guide', locale);
     setClassifyResult(buildBcrsGuideResult(locale));
     setCapturedImage(null);
     requestLocation();

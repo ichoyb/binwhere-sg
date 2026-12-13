@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getArticle, getAllSlugs } from '@/data/media';
+import BlogQuickLookup from '@/components/blog/BlogQuickLookup';
+import { TrackedAppStoreLink, TrackedBlogCtaLink } from '@/components/site/TrackedLinks';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -124,6 +126,9 @@ export default async function ArticlePage({ params }: PageProps) {
           </div>
         </header>
 
+        {/* Inline quick lookup */}
+        <BlogQuickLookup articleSlug={article.slug} tags={article.tags} />
+
         {/* Body */}
         <div
           className="media-prose"
@@ -148,17 +153,28 @@ export default async function ArticlePage({ params }: PageProps) {
         )}
 
         {/* CTA */}
-        <div className="mt-12 bg-gradient-to-r from-[#00A651] to-[#0077B6] rounded-2xl p-8 text-center text-white">
+        <div className="mt-12 bg-gradient-to-r from-[#065F46] to-[#0077B6] rounded-2xl p-8 text-center text-white">
           <p className="text-lg font-bold mb-2">Not sure how to recycle something?</p>
-          <p className="text-sm text-white/80 mb-4">
-            Snap a photo and BinWhere AI will tell you exactly where it goes.
+          <p className="text-sm text-white/95 mb-5">
+            Snap a photo or type an item — BinWhere AI tells you where it goes and finds the nearest point in Singapore.
           </p>
-          <a
-            href="https://binwhere.sg"
-            className="inline-block px-6 py-2.5 bg-white text-[#00A651] text-sm font-semibold rounded-xl hover:bg-white/90 transition-colors"
-          >
-            Try BinWhere AI
-          </a>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <TrackedBlogCtaLink
+              href="/"
+              location="article_bottom"
+              action="open_app"
+              articleSlug={article.slug}
+              className="inline-flex items-center justify-center min-h-[52px] px-6 py-3 bg-white text-[#065F46] text-sm font-semibold rounded-xl hover:bg-white/90 transition-colors"
+            >
+              Try BinWhere on Web
+            </TrackedBlogCtaLink>
+            <TrackedAppStoreLink
+              placement="article_bottom"
+              className="inline-flex items-center justify-center min-h-[52px] px-6 py-3 bg-black/25 border border-white/35 text-white text-sm font-semibold rounded-xl hover:bg-black/35 transition-colors"
+            >
+              Download iPhone App
+            </TrackedAppStoreLink>
+          </div>
         </div>
 
         {/* Back */}
