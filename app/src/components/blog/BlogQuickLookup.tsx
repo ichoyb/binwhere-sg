@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { MAX_PENDING_QUERY_LENGTH, setPendingQuery } from '@/lib/pending-query';
 import { trackBlogCtaClick } from '@/lib/analytics';
-import { TrackedAppStoreLink, TrackedBlogCtaLink } from '@/components/site/TrackedLinks';
+import { TrackedBlogCtaLink } from '@/components/site/TrackedLinks';
 
 interface BlogQuickLookupProps {
   articleSlug: string;
@@ -60,13 +60,13 @@ export default function BlogQuickLookup({ articleSlug, tags }: BlogQuickLookupPr
       aria-labelledby={headingId}
       className="mb-10 rounded-2xl border border-[#00A651]/25 bg-white p-5 sm:p-6 shadow-sm"
     >
-      <div className="mb-3">
+      <div className="mb-3 flex items-center justify-between gap-2">
         <h2 id={headingId} className="text-base font-bold text-[#0F172A]">
-          Not sure where an item goes in Singapore?
+          Where does it go?
         </h2>
-        <p className="text-sm text-gray-600 mt-1">
-          Type an item to check disposal rules and nearest drop-off points with BinWhere AI.
-        </p>
+        <span className="text-sm font-medium text-[#065F46] bg-[#E8F8EF] px-2.5 py-0.5 rounded-full">
+          BinWhere AI
+        </span>
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2.5">
@@ -84,7 +84,7 @@ export default function BlogQuickLookup({ articleSlug, tags }: BlogQuickLookupPr
           placeholder={placeholder}
           maxLength={MAX_PENDING_QUERY_LENGTH}
           enterKeyHint="search"
-          className="flex-1 min-h-[52px] px-4 py-3 rounded-xl border border-gray-200 bg-[#F5F7FA] text-base text-[#0F172A] placeholder:text-gray-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A651]/30 focus:border-[#00A651]"
+          className="flex-1 min-h-[52px] px-4 py-3 rounded-xl border border-gray-200 bg-[#F5F7FA] text-base text-[#0F172A] placeholder:text-gray-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A651]/30 focus:border-[#00A651]"
         />
         <button
           type="submit"
@@ -123,25 +123,6 @@ export default function BlogQuickLookup({ articleSlug, tags }: BlogQuickLookupPr
             {item}
           </button>
         ))}
-      </div>
-
-      <div className="mt-4 pt-3.5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3 text-sm">
-        <TrackedBlogCtaLink
-          href="/"
-          location="article_top"
-          action="open_app"
-          articleSlug={articleSlug}
-          className="font-medium text-[#0077B6] hover:underline py-1"
-        >
-          Or snap a photo on Web &rarr;
-        </TrackedBlogCtaLink>
-        <TrackedAppStoreLink
-          placement="article_top"
-          className="inline-flex items-center gap-1.5 font-medium text-[#065F46] hover:underline py-1"
-        >
-          <span>Download iPhone App (3D map &amp; walking routes)</span>
-          <span aria-hidden="true">&nearr;</span>
-        </TrackedAppStoreLink>
       </div>
     </section>
   );

@@ -3,7 +3,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getArticle, getAllSlugs } from '@/data/media';
 import BlogQuickLookup from '@/components/blog/BlogQuickLookup';
-import { TrackedAppStoreLink, TrackedBlogCtaLink } from '@/components/site/TrackedLinks';
+import {
+  AppleIcon,
+  ArrowUpRightIcon,
+  CameraIcon,
+  TrackedAppStoreLink,
+  TrackedBlogCtaLink,
+} from '@/components/site/TrackedLinks';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -153,10 +159,15 @@ export default async function ArticlePage({ params }: PageProps) {
         )}
 
         {/* CTA */}
-        <div className="mt-12 bg-gradient-to-r from-[#065F46] to-[#0077B6] rounded-2xl p-8 text-center text-white">
-          <p className="text-lg font-bold mb-2">Not sure how to recycle something?</p>
-          <p className="text-sm text-white/95 mb-5">
-            Snap a photo or type an item — BinWhere AI tells you where it goes and finds the nearest point in Singapore.
+        <div className="mt-12 rounded-2xl border border-[#00A651]/25 bg-white p-6 sm:p-8 text-center shadow-sm">
+          <span className="inline-block text-sm font-medium text-[#065F46] bg-[#E8F8EF] px-3 py-0.5 rounded-full mb-3">
+            BinWhere AI
+          </span>
+          <p className="text-lg font-bold text-[#0F172A] mb-1.5">
+            Check any item in seconds
+          </p>
+          <p className="text-sm text-gray-600 mb-6">
+            Snap a photo on Web or keep the 3D map handy on iPhone.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <TrackedBlogCtaLink
@@ -164,15 +175,18 @@ export default async function ArticlePage({ params }: PageProps) {
               location="article_bottom"
               action="open_app"
               articleSlug={article.slug}
-              className="inline-flex items-center justify-center min-h-[52px] px-6 py-3 bg-white text-[#065F46] text-sm font-semibold rounded-xl hover:bg-white/90 transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3 bg-[#007A3D] text-white text-sm font-semibold rounded-xl hover:bg-[#065F46] shadow-sm transition-colors"
             >
-              Try BinWhere on Web
+              <CameraIcon size={17} />
+              <span>Snap a Photo</span>
             </TrackedBlogCtaLink>
             <TrackedAppStoreLink
               placement="article_bottom"
-              className="inline-flex items-center justify-center min-h-[52px] px-6 py-3 bg-black/25 border border-white/35 text-white text-sm font-semibold rounded-xl hover:bg-black/35 transition-colors"
+              className="group inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3 bg-[#0F172A] ring-1 ring-inset ring-white/10 text-white text-sm font-semibold rounded-xl hover:bg-[#1E293B] shadow-sm transition-colors"
             >
-              Download iPhone App
+              <AppleIcon size={17} />
+              <span>App Store</span>
+              <ArrowUpRightIcon size={15} className="text-gray-300 group-hover:text-white transition-colors" />
             </TrackedAppStoreLink>
           </div>
         </div>

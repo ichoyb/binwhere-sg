@@ -1,7 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { articles } from '@/data/media';
-import { TrackedAppStoreLink, TrackedBlogCtaLink } from '@/components/site/TrackedLinks';
+import {
+  AppleIcon,
+  ArrowUpRightIcon,
+  CameraIcon,
+  TrackedAppStoreLink,
+  TrackedBlogCtaLink,
+} from '@/components/site/TrackedLinks';
 
 export const metadata: Metadata = {
   title: 'Recycling Insights — BinWhere Blog',
@@ -94,24 +100,30 @@ export default function MediaPage() {
 
       {/* CTA */}
       <div className="mt-16 text-center">
-        <div className="inline-block bg-white rounded-2xl border border-gray-100 px-8 py-6">
-          <p className="text-sm text-gray-600 mb-4">
-            Not sure how to recycle something in Singapore?
+        <div className="inline-block rounded-2xl border border-[#00A651]/25 bg-white px-8 py-7 shadow-sm">
+          <p className="text-base font-bold text-[#0F172A] mb-1">
+            Check any item in seconds
+          </p>
+          <p className="text-sm text-gray-600 mb-5">
+            Snap a photo on Web or keep the 3D map handy on iPhone.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <TrackedBlogCtaLink
               href="/"
               location="blog_index"
               action="open_app"
-              className="inline-flex items-center justify-center min-h-[52px] px-6 py-3 bg-[#007A3D] text-white text-sm font-semibold rounded-xl hover:bg-[#065F46] transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3 bg-[#007A3D] text-white text-sm font-semibold rounded-xl hover:bg-[#065F46] shadow-sm transition-colors"
             >
-              Try BinWhere on Web
+              <CameraIcon size={17} />
+              <span>Snap a Photo</span>
             </TrackedBlogCtaLink>
             <TrackedAppStoreLink
               placement="blog_index"
-              className="inline-flex items-center justify-center min-h-[52px] px-6 py-3 border border-gray-200 text-[#0F172A] text-sm font-semibold rounded-xl hover:border-[#00A651] hover:text-[#065F46] transition-colors"
+              className="group inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3 bg-[#0F172A] ring-1 ring-inset ring-white/10 text-white text-sm font-semibold rounded-xl hover:bg-[#1E293B] shadow-sm transition-colors"
             >
-              Download iPhone App
+              <AppleIcon size={17} />
+              <span>App Store</span>
+              <ArrowUpRightIcon size={15} className="text-gray-300 group-hover:text-white transition-colors" />
             </TrackedAppStoreLink>
           </div>
         </div>

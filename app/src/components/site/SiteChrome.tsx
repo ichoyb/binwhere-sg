@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { SUPPORT_EMAIL } from '@binwhere/core';
-import { TrackedAppStoreLink } from '@/components/site/TrackedLinks';
+import { AppleIcon, CameraIcon, TrackedAppStoreLink } from '@/components/site/TrackedLinks';
 
 /**
  * Header and footer shared by every content page (blog, privacy, support).
@@ -23,24 +23,30 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
               <span className="text-[#0077B6]">Where</span>
             </span>
           </Link>
-          <nav className="flex items-center gap-2.5 sm:gap-4 whitespace-nowrap">
+          <nav className="flex items-center gap-2 sm:gap-3 whitespace-nowrap">
             <Link
               href="/blog"
-              className="text-sm font-medium text-gray-600 hover:text-[#065F46] transition-colors"
+              className="text-sm font-medium text-gray-600 hover:text-[#065F46] px-2 py-2 transition-colors"
             >
               Blog
             </Link>
             <TrackedAppStoreLink
               placement="site_header"
-              className="text-sm font-medium text-[#065F46] hover:underline transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-[40px] px-3 sm:px-3.5 py-2 rounded-full bg-[#0F172A] text-white text-sm font-medium hover:bg-[#1E293B] transition-colors"
             >
-              iPhone App
+              <AppleIcon size={15} />
+              <span>
+                <span className="hidden sm:inline">iPhone </span>App
+              </span>
             </TrackedAppStoreLink>
             <Link
               href="/"
-              className="text-sm px-3 sm:px-3.5 py-1.5 rounded-lg border border-gray-200 text-gray-700 hover:border-[#00A651] hover:text-[#065F46] transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-[40px] px-3 sm:px-3.5 py-2 rounded-full border border-[#00A651]/30 bg-[#E8F8EF] text-[#065F46] text-sm font-semibold hover:bg-[#007A3D] hover:text-white hover:border-[#007A3D] transition-colors"
             >
-              <span className="hidden sm:inline">Open </span>Web App
+              <CameraIcon size={15} />
+              <span>
+                <span className="hidden sm:inline">Open </span>Web
+              </span>
             </Link>
           </nav>
         </div>

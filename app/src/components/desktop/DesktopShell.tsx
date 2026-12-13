@@ -6,7 +6,7 @@ import { useMediaQuery } from '@/hooks/useMediaQuery';
 import LogoIcon from '@/components/shared/LogoIcon';
 import { SITE_URL, SUPPORT_EMAIL } from '@binwhere/core';
 import type { GeoDataCounts } from '@/lib/data-gov';
-import { TrackedAppStoreLink } from '@/components/site/TrackedLinks';
+import { AppleIcon, ArrowUpRightIcon, TrackedAppStoreLink } from '@/components/site/TrackedLinks';
 
 /* ── Animated counter hook ── */
 function useAnimatedCounter(target: number, duration: number, active: boolean) {
@@ -271,9 +271,11 @@ export default function DesktopShell({
               </button>
               <TrackedAppStoreLink
                 placement="desktop_hero"
-                className="inline-flex items-center min-h-[52px] px-5 py-3 border border-white/20 text-white font-medium rounded-xl hover:border-white/40 hover:bg-white/[0.06] transition-colors"
+                className="group inline-flex items-center gap-2 min-h-[52px] px-5 py-3 border border-white/25 bg-white/[0.06] text-white font-semibold rounded-xl hover:border-white/45 hover:bg-white/[0.12] transition-colors"
               >
-                Download iPhone App
+                <AppleIcon size={18} />
+                <span>App Store</span>
+                <ArrowUpRightIcon size={15} className="text-gray-300 group-hover:text-white transition-colors" />
               </TrackedAppStoreLink>
             </div>
           </div>
