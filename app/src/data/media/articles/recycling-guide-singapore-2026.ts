@@ -3,8 +3,11 @@ import type { MediaArticle } from '../types';
 export const recyclingGuideSingapore2026: MediaArticle = {
   slug: 'recycling-guide-singapore-2026',
   title: 'How to Recycle in Singapore: Complete Blue Bin & E-Waste Guide 2026',
+  seoTitle: 'How to Recycle in Singapore: 2026 Complete Guide',
   description:
     'A comprehensive guide to recycling in Singapore — what goes in the blue bin, where to drop off e-waste and textiles, common mistakes to avoid, and how AI tools like BinWhere make it simple.',
+  seoDescription:
+    'Complete 2026 Singapore recycling guide: NEA Blue Bin rules, S$0.10 BCRS bottles, ALBA e-waste & textile drop-offs, plus common mistakes to avoid.',
   date: '2026-09-04',
   dateDisplay: 'September 4, 2026',
   readingTime: '8 min read',

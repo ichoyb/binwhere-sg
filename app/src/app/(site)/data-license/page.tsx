@@ -4,14 +4,23 @@ import data from '@/data/data-license.json';
 
 export const metadata: Metadata = {
   title: 'Data License',
-  description: 'Sources, licenses and downloadable build methods for BinWhere’s map and walking-route data.',
+  description:
+    'Sources, ODbL-1.0 licenses, SHA256 hashes, and downloadable build methods for BinWhere’s Singapore 3D basemap, tree layer, and OSRM footpaths.',
   alternates: { canonical: DATA_LICENSE_URL },
   openGraph: {
     title: 'Data License — BinWhere',
-    description: 'Sources and build methods for BinWhere’s map and walking-route data.',
+    description:
+      'Sources, ODbL-1.0 licenses, SHA256 hashes, and build methods for BinWhere’s Singapore map and walking-route data.',
     url: DATA_LICENSE_URL,
     siteName: 'BinWhere',
     type: 'article',
+    images: [{ url: 'https://binwhere.sg/icons/icon-512.png', width: 512, height: 512, alt: 'BinWhere' }],
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Data License — BinWhere',
+    description: 'Sources, ODbL-1.0 licenses, and build methods for BinWhere’s Singapore map and walking-route data.',
+    images: ['https://binwhere.sg/icons/icon-512.png'],
   },
 };
 

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PRIVACY_POLICY_URL, SUPPORT_EMAIL } from '@binwhere/core';
+import { ProtectedEmailLink } from '@/components/site/ProtectedEmailLink';
 
 /**
  * Privacy policy for the app and the website.
@@ -24,6 +25,13 @@ export const metadata: Metadata = {
     url: PRIVACY_POLICY_URL,
     siteName: 'BinWhere',
     type: 'article',
+    images: [{ url: 'https://binwhere.sg/icons/icon-512.png', width: 512, height: 512, alt: 'BinWhere' }],
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Privacy Policy — BinWhere',
+    description: 'What BinWhere does with the photos, descriptions and location you share.',
+    images: ['https://binwhere.sg/icons/icon-512.png'],
   },
 };
 
@@ -102,7 +110,7 @@ export default function PrivacyPage() {
         <p>
           BinWhere is an independent, non-commercial recycling helper for Singapore, operated by an
           individual developer based in Singapore. You can reach us at{' '}
-          <a className="text-[#0077B6] underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+          <ProtectedEmailLink className="text-[#0077B6] underline" email={SUPPORT_EMAIL} />.
         </p>
       </Section>
 
@@ -207,7 +215,7 @@ export default function PrivacyPage() {
       <Section title="Contact">
         <p>
           Questions, concerns or requests:{' '}
-          <a className="text-[#0077B6] underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+          <ProtectedEmailLink className="text-[#0077B6] underline" email={SUPPORT_EMAIL} />.
           See also our <Link className="text-[#0077B6] underline" href="/support">support page</Link>.
         </p>
       </Section>

@@ -10,12 +10,13 @@ import {
 } from '@/components/site/TrackedLinks';
 
 export const metadata: Metadata = {
-  title: 'Recycling Insights — BinWhere Blog',
+  title: 'Singapore Recycling Blog & Guides',
   description:
-    'Guides, tips, and news about recycling in Singapore. Learn how to recycle right with BinWhere.',
+    'Practical guides on Singapore recycling, NEA Blue Bin rules, S$0.10 BCRS bottle return machines, ALBA e-waste bins, and textile donation spots.',
   openGraph: {
-    title: 'Recycling Insights — BinWhere Blog',
-    description: 'Guides, tips, and news about recycling in Singapore.',
+    title: 'Singapore Recycling Blog & Guides — BinWhere',
+    description:
+      'Practical guides on Singapore recycling, NEA Blue Bin rules, S$0.10 BCRS bottle return machines, and e-waste drop-off points.',
     url: 'https://binwhere.sg/blog',
     siteName: 'BinWhere',
     type: 'website',
@@ -23,8 +24,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary',
-    title: 'Recycling Insights — BinWhere Blog',
-    description: 'Guides, tips, and news about recycling in Singapore.',
+    title: 'Singapore Recycling Blog & Guides — BinWhere',
+    description:
+      'Practical guides on Singapore recycling, NEA Blue Bin rules, BCRS S$0.10 machines, and e-waste drop-offs.',
     images: ['https://binwhere.sg/icons/icon-512.png'],
   },
   alternates: {

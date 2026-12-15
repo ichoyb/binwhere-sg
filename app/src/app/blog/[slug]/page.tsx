@@ -24,12 +24,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const article = getArticle(slug);
   if (!article) return {};
 
+  const metaTitle = article.seoTitle ?? article.title;
+  const metaDescription = article.seoDescription ?? article.description;
+
   return {
-    title: article.title,
-    description: article.description,
+    title: metaTitle,
+    description: metaDescription,
     openGraph: {
       title: article.title,
-      description: article.description,
+      description: metaDescription,
       url: `https://binwhere.sg/blog/${article.slug}`,
       siteName: 'BinWhere',
       type: 'article',
@@ -38,8 +41,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary',
-      title: article.title,
-      description: article.description,
+      title: metaTitle,
+      description: metaDescription,
       images: ['https://binwhere.sg/icons/icon-512.png'],
     },
     alternates: {

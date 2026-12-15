@@ -1,17 +1,27 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SUPPORT_EMAIL, SUPPORT_URL } from '@binwhere/core';
+import { ProtectedEmailLink } from '@/components/site/ProtectedEmailLink';
 
 export const metadata: Metadata = {
   title: 'Support',
-  description: 'Get help with the BinWhere app: contact, common questions, and what to include in a report.',
+  description:
+    'Get help with the BinWhere Singapore recycling app and website: contact support, troubleshooting FAQs, BCRS refund rules, and privacy tips.',
   alternates: { canonical: SUPPORT_URL },
   openGraph: {
     title: 'Support — BinWhere',
-    description: 'Get help with the BinWhere app.',
+    description:
+      'Get help with the BinWhere Singapore recycling app and website: contact support, troubleshooting FAQs, and BCRS refund rules.',
     url: SUPPORT_URL,
     siteName: 'BinWhere',
     type: 'website',
+    images: [{ url: 'https://binwhere.sg/icons/icon-512.png', width: 512, height: 512, alt: 'BinWhere' }],
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Support — BinWhere',
+    description: 'Get help with the BinWhere Singapore recycling app and website.',
+    images: ['https://binwhere.sg/icons/icon-512.png'],
   },
 };
 
@@ -44,18 +54,36 @@ const FAQS: Faq[] = [
 ];
 
 export default function SupportPage() {
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.a,
+      },
+    })),
+  };
+
   return (
-    <article className="max-w-[760px] mx-auto px-6 py-12 text-gray-700">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <article className="max-w-[760px] mx-auto px-6 py-12 text-gray-700">
       <p className="text-sm font-medium text-[#00A651] tracking-wide uppercase mb-2">BinWhere</p>
       <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight">Support</h1>
       <p className="mt-3 text-base text-gray-500">
         BinWhere is built and supported by one person. Email is the fastest way to reach us.
       </p>
 
-      <section className="mt-8 rounded-2xl bg-white border border-gray-100 p-6">
+      <section id="contact" className="mt-8 rounded-2xl bg-white border border-gray-100 p-6 scroll-mt-20">
         <h2 className="text-lg font-bold text-gray-900">Contact</h2>
         <p className="mt-2 text-base leading-relaxed">
-          <a className="text-[#0077B6] underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+          <ProtectedEmailLink className="text-[#0077B6] underline" email={SUPPORT_EMAIL} />
         </p>
         <p className="mt-3 text-sm text-gray-500">
           To help us reproduce a problem, include your device model, the iOS or Android version, the app
@@ -82,6 +110,7 @@ export default function SupportPage() {
           <Link className="text-[#0077B6] underline" href="/privacy">privacy policy</Link>.
         </p>
       </section>
-    </article>
+      </article>
+    </>
   );
 }

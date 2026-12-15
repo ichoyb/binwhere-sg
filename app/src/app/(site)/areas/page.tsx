@@ -5,8 +5,8 @@ import { PLANNING_AREA_STATS } from '@/lib/planning-area-stats';
 const { islandSummary, areas } = PLANNING_AREA_STATS;
 
 export const metadata: Metadata = {
-  title: 'Singapore Recycling by Planning Area — All 32 Towns',
-  description: `Compare Blue Bins, S$0.10 BCRS Return Points, E-Waste (ICT & Battery), Textile, and Donation points across all 32 URA planning areas in Singapore (${islandSummary.totalPoints.toLocaleString('en-SG')} total points).`,
+  title: 'Singapore Recycling by Town — 32 Areas',
+  description: `Compare ${islandSummary.totalPoints.toLocaleString('en-SG')} Blue Bins, S$0.10 BCRS Return Points, ICT E-Waste, Textile & Donation spots across all 32 URA planning areas in Singapore.`,
   openGraph: {
     title: 'Singapore Recycling Directory by Planning Area (32 Towns) — BinWhere',
     description: `Browse ${islandSummary.totalPoints.toLocaleString('en-SG')} recycling drop-off points across Singapore’s 32 major planning areas.`,
@@ -14,6 +14,12 @@ export const metadata: Metadata = {
     siteName: 'BinWhere',
     type: 'website',
     images: [{ url: 'https://binwhere.sg/icons/icon-512.png', width: 512, height: 512, alt: 'BinWhere' }],
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Singapore Recycling by Town — 32 Areas',
+    description: `Compare ${islandSummary.totalPoints.toLocaleString('en-SG')} recycling drop-off points across Singapore’s 32 URA planning areas.`,
+    images: ['https://binwhere.sg/icons/icon-512.png'],
   },
   alternates: {
     canonical: 'https://binwhere.sg/areas',

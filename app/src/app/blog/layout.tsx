@@ -3,8 +3,8 @@ import { SiteChrome } from '@/components/site/SiteChrome';
 
 export const metadata: Metadata = {
   title: {
-    template: '%s | BinWhere Blog',
-    default: 'Blog — BinWhere',
+    template: '%s | BinWhere',
+    default: 'Singapore Recycling Blog | BinWhere',
   },
 };
 

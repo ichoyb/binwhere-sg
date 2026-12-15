@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PLANNING_AREA_STATS, getAreaStatBySlug } from '@/lib/planning-area-stats';
+import { buildAreaSeoDescription, buildAreaSeoTitle } from '@/lib/seo-meta';
 import {
   AppleIcon,
   ArrowUpRightIcon,
@@ -22,8 +23,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const area = getAreaStatBySlug(slug);
   if (!area) return {};
 
-  const title = `Recycling Bins, BCRS & E-Waste Points in ${area.name}, Singapore`;
-  const description = `${area.counts.total.toLocaleString('en-SG')} recycling points in ${area.name}: ${area.counts.blueBins} Blue Bins, ${area.counts.returnPoints} S$0.10 BCRS Return Points (${area.counts.returnPoints24h} open 24h), ${area.counts.ewaste} E-Waste points (${area.counts.ewasteIct} ICT/power bank), and ${area.counts.textile} Textile bins.`;
+  const title = buildAreaSeoTitle(area);
+  const description = buildAreaSeoDescription(area);
 
   return {
     title,

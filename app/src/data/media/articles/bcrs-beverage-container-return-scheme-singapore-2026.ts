@@ -3,6 +3,7 @@ import type { MediaArticle } from '../types';
 export const bcrsBeverageContainerReturnSchemeSingapore2026: MediaArticle = {
   slug: 'bcrs-beverage-container-return-scheme-singapore-2026',
   title: 'BCRS Singapore 2026: Beverage Container Return Scheme Guide',
+  seoTitle: 'BCRS Singapore 2026: S$0.10 Bottle Return Guide',
   description:
     'How Singapore\'s Beverage Container Return Scheme (BCRS) works — eligible containers, the S$0.10 deposit refund, reverse vending machines, and return tips.',
   date: '2026-09-04',

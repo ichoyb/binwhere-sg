@@ -1,7 +1,9 @@
 export interface MediaArticle {
   slug: string;
   title: string;
+  seoTitle?: string;
   description: string;
+  seoDescription?: string;
   date: string;
   dateDisplay: string;
   readingTime: string;

@@ -15,8 +15,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "BinWhere — Singapore Recycling Guide",
-  description: "Snap a photo or describe an item to find out how to recycle it in Singapore",
+  title: "BinWhere — Singapore Recycling Guide & 3D Map",
+  description: "Snap a photo or search any item for instant Singapore NEA & BCRS recycling rules, plus a 3D map of 15,237 Blue Bins, BCRS, E-Waste & Textile points.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
     title: "BinWhere",
   },
   openGraph: {
-    title: "BinWhere — Singapore Recycling Guide",
-    description: "Snap a photo or describe an item to find out how to recycle it in Singapore",
+    title: "BinWhere — Singapore Recycling Guide & 3D Map",
+    description: "Snap a photo or search any item for instant Singapore NEA & BCRS recycling rules, plus a 3D map of 15,237 Blue Bins, BCRS, E-Waste & Textile points.",
     url: "https://binwhere.sg",
     siteName: "BinWhere",
     type: "website",
@@ -33,8 +33,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "BinWhere — Singapore Recycling Guide",
-    description: "Snap a photo or describe an item to find out how to recycle it in Singapore",
+    title: "BinWhere — Singapore Recycling Guide & 3D Map",
+    description: "Instant Singapore NEA & BCRS recycling rules and a 3D map of 15,237 recycling drop-off points.",
     images: ["https://binwhere.sg/icons/icon-512.png"],
   },
   alternates: {

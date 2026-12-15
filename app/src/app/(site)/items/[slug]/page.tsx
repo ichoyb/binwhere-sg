@@ -12,6 +12,10 @@ import {
   buildMapHref,
   getEligibleIslandPointCount,
 } from '@/lib/planning-area-stats';
+import {
+  buildItemSeoDescription,
+  buildItemSeoTitle,
+} from '@/lib/seo-meta';
 import BlogQuickLookup from '@/components/blog/BlogQuickLookup';
 import {
   AppleIcon,
@@ -41,9 +45,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const item = getSeoItem(slug);
   if (!item) return {};
 
-  const channel = getChannelDisplay(item.result.channel);
-  const title = `How to Recycle ${item.name} in Singapore (${channel.shortLabel})`;
-  const description = `${item.result.reason} Step-by-step Singapore NEA/BCRS disposal rules and nearest drop-off map for ${item.name.toLowerCase()}.`;
+  const title = buildItemSeoTitle(item);
+  const description = buildItemSeoDescription(item);
 
   return {
     title,

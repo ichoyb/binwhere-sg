@@ -5,9 +5,9 @@ import ItemCatalogFilter, { type ItemCardSummary } from '@/components/seo/ItemCa
 import BlogQuickLookup from '@/components/blog/BlogQuickLookup';
 
 export const metadata: Metadata = {
-  title: 'Can I Recycle This in Singapore? 75 Common Items A–Z',
+  title: 'Can I Recycle This in Singapore? 75 Items A–Z',
   description:
-    'Instant Singapore recycling rules for 75 everyday items — Blue Bins, BCRS S$0.10 Return Points, regulated ICT E-Waste, Cloop Textile Bins, Donation & General Waste.',
+    'Instant Singapore recycling rules for 75 everyday items across NEA Blue Bins, BCRS S$0.10 Return Points, ICT E-Waste, Cloop Textile Bins & Donation.',
   openGraph: {
     title: 'Singapore Recycling Items Directory (A–Z) — BinWhere',
     description:
@@ -16,6 +16,13 @@ export const metadata: Metadata = {
     siteName: 'BinWhere',
     type: 'website',
     images: [{ url: 'https://binwhere.sg/icons/icon-512.png', width: 512, height: 512, alt: 'BinWhere' }],
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Can I Recycle This in Singapore? 75 Items A–Z',
+    description:
+      'Instant Singapore recycling rules for 75 everyday items across Blue Bins, BCRS, E-Waste, Textile & Donation.',
+    images: ['https://binwhere.sg/icons/icon-512.png'],
   },
   alternates: {
     canonical: 'https://binwhere.sg/items',

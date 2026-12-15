@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { SUPPORT_EMAIL } from '@binwhere/core';
 import { AppleIcon, CameraIcon, TrackedAppStoreLink } from '@/components/site/TrackedLinks';
 
 /**
@@ -101,7 +100,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
               <Link href="/privacy" className="hover:text-[#065F46] transition-colors">Privacy Policy</Link>
               <Link href="/support" className="hover:text-[#065F46] transition-colors">Support</Link>
               <Link href="/data-license" className="hover:text-[#065F46] transition-colors">Data Licences</Link>
-              <a href={`mailto:${SUPPORT_EMAIL}`} className="hover:text-[#065F46] transition-colors">Contact</a>
+              <Link href="/support#contact" className="hover:text-[#065F46] transition-colors">Contact</Link>
             </nav>
           </div>
           <p className="mt-4 text-sm text-gray-500 text-center sm:text-left">

@@ -12,8 +12,8 @@ import {
 const { islandSummary, areas } = PLANNING_AREA_STATS;
 
 export const metadata: Metadata = {
-  title: '2026 Singapore 32-Planning-Area Recycling & BCRS Accessibility Report',
-  description: `An open-data audit of all ${islandSummary.totalPoints.toLocaleString('en-SG')} mapped recycling drop-off points across Singapore’s 32 major planning areas: BCRS S$0.10 24-hour gaps, the ICT Power Bank e-waste penalty, and textile bin concentration.`,
+  title: '2026 Singapore Recycling & BCRS Access Report',
+  description: `Open-data audit of ${islandSummary.totalPoints.toLocaleString('en-SG')} recycling points across 32 Singapore planning areas: 24h BCRS gaps, Power Bank e-waste distance & textile bin hotspots.`,
   openGraph: {
     title: '2026 Singapore Recycling & BCRS Accessibility Report — BinWhere',
     description: `Audit of ${islandSummary.totalPoints.toLocaleString('en-SG')} recycling points across 32 Singapore planning areas: 24h BCRS gaps, Power Bank e-waste mismatch & town rankings.`,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary',
-    title: '2026 Singapore Recycling & BCRS Accessibility Report',
+    title: '2026 Singapore Recycling & BCRS Access Report',
     description: `How close is a S$0.10 BCRS return machine or Power Bank e-waste bin in your town? Full 32-area audit.`,
     images: ['https://binwhere.sg/icons/icon-512.png'],
   },
@@ -58,16 +58,44 @@ export default function RecyclingAccessReport2026Page() {
 
   const reportSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Report',
+    '@type': ['Report', 'Article'],
     name: '2026 Singapore 32-Planning-Area Recycling & BCRS Accessibility Report',
+    headline: '2026 Singapore 32-Planning-Area Recycling & BCRS Accessibility Report',
     description: metadata.description,
+    image: 'https://binwhere.sg/icons/icon-512.png',
     datePublished: '2026-12-14',
+    dateModified: '2026-12-15',
     url: 'https://binwhere.sg/reports/singapore-recycling-access-2026',
-    publisher: {
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': 'https://binwhere.sg/reports/singapore-recycling-access-2026',
+    },
+    author: {
       '@type': 'Organization',
       name: 'BinWhere',
       url: 'https://binwhere.sg',
     },
+    publisher: {
+      '@type': 'Organization',
+      name: 'BinWhere',
+      url: 'https://binwhere.sg',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://binwhere.sg/icons/icon-512.png',
+        width: 512,
+        height: 512,
+      },
+    },
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://binwhere.sg' },
+      { '@type': 'ListItem', position: 2, name: '32 Planning Areas', item: 'https://binwhere.sg/areas' },
+      { '@type': 'ListItem', position: 3, name: '2026 Accessibility Report', item: 'https://binwhere.sg/reports/singapore-recycling-access-2026' },
+    ],
   };
 
   return (
@@ -75,6 +103,10 @@ export default function RecyclingAccessReport2026Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(reportSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
       <article className="max-w-[920px] mx-auto px-6 py-12">
