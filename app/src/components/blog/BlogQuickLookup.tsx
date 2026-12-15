@@ -18,6 +18,20 @@ const BCRS_EXAMPLES = [
   'Milo packet drink',
 ];
 
+const TEXTILE_EXAMPLES = [
+  'Old T-shirts & jeans',
+  'Worn running shoes',
+  'Clean bedsheets',
+  'Winter jacket',
+];
+
+const EWASTE_EXAMPLES = [
+  'Power bank',
+  'AA batteries',
+  'Old smartphone',
+  'Broken electric kettle',
+];
+
 const GENERAL_EXAMPLES = [
   'Bubble tea cup',
   'Power bank',
@@ -31,12 +45,24 @@ export default function BlogQuickLookup({ articleSlug, tags }: BlogQuickLookupPr
   const [storageUnavailable, setStorageUnavailable] = useState(false);
 
   const isBcrsArticle = tags.includes('BCRS') || articleSlug.includes('bcrs');
-  const examples = isBcrsArticle ? BCRS_EXAMPLES : GENERAL_EXAMPLES;
+  const isTextileArticle = tags.includes('Textile') || articleSlug.includes('clothes');
+  const isEwasteArticle = tags.includes('E-Waste') && !articleSlug.includes('recycling-guide');
+  const examples = isBcrsArticle
+    ? BCRS_EXAMPLES
+    : isTextileArticle
+      ? TEXTILE_EXAMPLES
+      : isEwasteArticle
+        ? EWASTE_EXAMPLES
+        : GENERAL_EXAMPLES;
   const headingId = `quick-lookup-heading-${articleSlug}`;
   const inputId = `quick-lookup-input-${articleSlug}`;
   const placeholder = isBcrsArticle
     ? 'e.g. 500ml PET bottle, Milo can, glass juice bottle...'
-    : 'e.g. Bubble tea cup, power bank, pizza box...';
+    : isTextileArticle
+      ? 'e.g. Old jeans, worn sneakers, bedsheets, winter coat...'
+      : isEwasteArticle
+        ? 'e.g. Power bank, AA batteries, old laptop, LED bulb...'
+        : 'e.g. Bubble tea cup, power bank, pizza box...';
 
   const submitLookup = (rawText: string, action: 'quick_lookup' | 'example_chip') => {
     const trimmed = rawText.trim();

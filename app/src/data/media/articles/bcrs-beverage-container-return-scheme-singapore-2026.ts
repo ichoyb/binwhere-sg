@@ -7,8 +7,9 @@ export const bcrsBeverageContainerReturnSchemeSingapore2026: MediaArticle = {
   description:
     'How Singapore\'s Beverage Container Return Scheme (BCRS) works — eligible containers, the S$0.10 deposit refund, reverse vending machines, and return tips.',
   date: '2026-09-04',
-  dateDisplay: 'September 4, 2026',
-  readingTime: '7 min read',
+  dateModified: '2026-12-15',
+  dateDisplay: 'Updated December 15, 2026',
+  readingTime: '9 min read',
   tags: ['BCRS', 'Recycling', 'Singapore', 'Sustainability'],
   faq: [
     {
@@ -30,6 +31,16 @@ export const bcrsBeverageContainerReturnSchemeSingapore2026: MediaArticle = {
       question: 'Can I return crushed or damaged containers for the BCRS refund?',
       answer:
         'Containers must be empty and uncrushed, with the barcode clearly visible for scanning. A crushed container or unreadable barcode may be rejected. Do not promise a refund based on appearance alone: the container must also carry the BCRS Deposit Mark.',
+    },
+    {
+      question: 'Why did the BCRS recycling machine reject my can or bottle?',
+      answer:
+        'The most common causes are: (1) the container does not carry the official Singapore BCRS Deposit Mark (e.g., parallel-imported or pre-scheme stock), (2) the can or bottle is dented/crushed so the optical scanner cannot read its shape, (3) the barcode is wet, torn, or obscured, (4) leftover liquid makes it fail the weight check, or (5) the machine bin is temporarily full. Unmarked clean plastic bottles and metal cans can still be recycled in a Blue Bin.',
+    },
+    {
+      question: 'How many BCRS return points are in Singapore and are they open 24 hours?',
+      answer:
+        'BinWhere’s December 2026 snapshot maps 1,483 official BCRS Return Points across Singapore (sourced from NEA’s recycle.gov.sg). Of these, 856 (57.7%) operate 24 hours a day, and 99.6% of public HDB estate anchors sit within 400 m of a return point. Check opening hours live on BinWhere’s 3D Map before heading out.',
     },
   ],
   content: `
@@ -89,15 +100,15 @@ export const bcrsBeverageContainerReturnSchemeSingapore2026: MediaArticle = {
 
 <h3>RVM Locations</h3>
 
-<p>The Return Right network started with more than 1,000 RVMs. Official locations include:</p>
+<p>The Return Right network has expanded to <strong>1,483 official BCRS Return Points</strong> mapped in BinWhere’s December 2026 dataset (sourced from NEA’s recycle.gov.sg) — with <strong>856 points (57.7%) operating 24 hours a day</strong> and <strong>99.6% of HDB estate anchors within 400 m</strong> of a return point. Major hubs include <a href="/areas/bedok">Bedok</a> (116 points, 89.7% 24h), <a href="/areas/tampines">Tampines</a> (113 points, 83.2% 24h), <a href="/areas/woodlands">Woodlands</a> (83), and <a href="/areas/jurong-west">Jurong West</a> (80). Official locations include:</p>
 
 <ul>
   <li><strong>Larger supermarkets</strong>: Outlets with a floor area above 200 m² are required to have a return point.</li>
-  <li><strong>Town centres and HDB void decks</strong>: These bring return points closer to homes.</li>
+  <li><strong>Town centres and HDB void decks</strong>: These bring return points closer to homes, with many operating 24/7.</li>
   <li><strong>Some hawker centres</strong>: RVMs are also placed in or near selected hawker centres.</li>
 </ul>
 
-<p>Use the official Return Right locator or <a href="https://binwhere.sg">BinWhere</a> to find a current nearby RVM. Locations can change, so use live location data rather than a static list in this article.</p>
+<p>Open the <a href="/map?layer=return_point">BinWhere 3D BCRS Return Point Map (1,483 locations)</a> to inspect nearby machines, check 24-hour vs. retail opening hours, and get walking directions — or read our <a href="/reports/singapore-recycling-access-2026">2026 32-Planning-Area BCRS Accessibility Report</a> to see how your town ranks.</p>
 
 <h2 id="how-to-return">How to Return Containers and Get Your Refund</h2>
 
@@ -119,6 +130,21 @@ export const bcrsBeverageContainerReturnSchemeSingapore2026: MediaArticle = {
   <li><strong>Batch your returns</strong>: Rather than making individual trips, save up containers and return a batch at once. A bag of 20 containers earns you S$2.00.</li>
   <li><strong>Check the mark and barcode</strong>: The individual container needs both the BCRS Deposit Mark and a visible, scannable barcode.</li>
 </ul>
+
+<h2 id="rejected-containers">Why Did the BCRS Machine Reject My Can or Bottle?</h2>
+
+<p>If a reverse vending machine spits your <a href="/items/aluminium-drink-can">aluminium can</a> or <a href="/items/pet-drink-bottle">plastic drink bottle</a> back out, it is almost always one of these six reasons:</p>
+
+<ol>
+  <li><strong>No official Singapore BCRS Deposit Mark</strong>: Parallel-imported drinks, duty-free purchases, or older pre-scheme inventory are not registered in the BCRS barcode database and will be rejected even if the brand looks identical.</li>
+  <li><strong>Dented, bent, or crushed shape</strong>: RVMs use optical sensors to verify container geometry as well as the barcode. A heavily dented can or flattened bottle often fails shape recognition.</li>
+  <li><strong>Wet, scratched, peeled, or condensed barcode</strong>: Wipe condensation off chilled cans and make sure the label is flat and facing the scanner without tears across the barcode lines.</li>
+  <li><strong>Leftover liquid inside</strong>: Machines check container weight; even a small pool of liquid can trigger a rejection. Empty every drop before inserting.</li>
+  <li><strong>Excluded material or volume</strong>: <a href="/items/glass-beer-bottle">Glass bottles</a>, <a href="/items/milo-packet-drink">packet/carton drinks</a>, bottles under 150 ml, and jugs over 3 litres are outside the scheme.</li>
+  <li><strong>Machine bin full or temporarily offline</strong>: High-traffic supermarket and void-deck RVMs can fill up on weekends. Check the screen message — if full, try the next closest point on the <a href="/map?layer=return_point">BinWhere 3D BCRS Map</a>.</li>
+</ol>
+
+<p><strong>What should you do with a rejected container?</strong> If a clean plastic bottle or metal can is genuinely ineligible (no BCRS mark) or too dented to scan, do not throw it into general trash — empty, rinse, and drop it into any nearby <a href="/map?layer=blue_bin">NEA Blue Recycling Bin</a> instead.</p>
 
 <h2 id="why-bcrs-matters">Why the BCRS Matters for Singapore's Future</h2>
 

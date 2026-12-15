@@ -40,6 +40,7 @@ const TAG_COLORS: Record<string, string> = {
   'E-Waste': 'bg-amber-100 text-amber-700',
   Singapore: 'bg-red-100 text-red-700',
   Textile: 'bg-purple-100 text-purple-700',
+  Donation: 'bg-pink-100 text-pink-700',
   BCRS: 'bg-orange-100 text-orange-700',
 };
 

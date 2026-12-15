@@ -75,7 +75,12 @@ export default async function ArticlePage({ params }: PageProps) {
     headline: article.title,
     description: article.description,
     datePublished: article.date,
+    dateModified: article.dateModified ?? article.date,
     image: 'https://binwhere.sg/icons/icon-512.png',
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `https://binwhere.sg/blog/${article.slug}`,
+    },
     author: {
       '@type': 'Organization',
       name: 'BinWhere',
@@ -86,9 +91,21 @@ export default async function ArticlePage({ params }: PageProps) {
       url: 'https://binwhere.sg',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://binwhere.sg/icons/binwhere-logo.png',
+        url: 'https://binwhere.sg/icons/icon-512.png',
+        width: 512,
+        height: 512,
       },
     },
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://binwhere.sg' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://binwhere.sg/blog' },
+      { '@type': 'ListItem', position: 3, name: article.title, item: `https://binwhere.sg/blog/${article.slug}` },
+    ],
   };
 
   return (
@@ -101,6 +118,10 @@ export default async function ArticlePage({ params }: PageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
       <article className="max-w-[720px] mx-auto px-6 py-12">

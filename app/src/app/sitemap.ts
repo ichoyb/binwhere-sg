@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const mediaArticles = articles.map((article) => ({
     url: `${BASE}/blog/${article.slug}`,
-    lastModified: new Date(article.date),
+    lastModified: new Date(article.dateModified ?? article.date),
     changeFrequency: 'monthly' as const,
     priority: 0.75,
   }));
@@ -62,7 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/blog`,
-      lastModified: new Date('2026-09-04'),
+      lastModified: new Date('2026-12-15'),
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     },

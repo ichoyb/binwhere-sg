@@ -5,6 +5,7 @@ export interface MediaArticle {
   description: string;
   seoDescription?: string;
   date: string;
+  dateModified?: string;
   dateDisplay: string;
   readingTime: string;
   tags: string[];
