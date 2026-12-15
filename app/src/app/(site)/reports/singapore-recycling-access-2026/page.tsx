@@ -51,6 +51,10 @@ export default function RecyclingAccessReport2026Page() {
     )
     .slice(0, 5);
   const zeroBlueAreas = areas.filter((a) => a.counts.blueBins === 0);
+  const topTextile = [...areas].sort((a, b) => b.counts.textile - a.counts.textile);
+  const textileLeader = topTextile[0];
+  const textileLeaderPct = ((textileLeader.counts.textile / islandSummary.textile) * 100).toFixed(1);
+  const textileRunnersUp = topTextile.slice(1, 4);
 
   const reportSchema = {
     '@context': 'https://schema.org',
@@ -107,7 +111,7 @@ export default function RecyclingAccessReport2026Page() {
               href="/map"
               className="inline-flex items-center justify-center min-h-[46px] px-5 py-2.5 rounded-xl bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#1E293B] transition-colors"
             >
-              Explore All 15,067 Points on 3D Map →
+              Explore All {islandSummary.totalPoints.toLocaleString('en-SG')} Points on 3D Map →
             </Link>
             <a
               href="#league-table"
@@ -143,9 +147,9 @@ export default function RecyclingAccessReport2026Page() {
           </div>
           <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
             <p className="text-xs font-semibold text-gray-500 uppercase">Textile Concentration</p>
-            <p className="text-3xl font-bold text-purple-700 mt-1 tabular-nums">20.4%</p>
+            <p className="text-3xl font-bold text-purple-700 mt-1 tabular-nums">{textileLeaderPct}%</p>
             <p className="text-xs text-gray-600 mt-1.5">
-              Sengkang alone has 82 of {islandSummary.textile} bins; Bishan has 0
+              {textileLeader.name} alone has {textileLeader.counts.textile} of {islandSummary.textile} bins; Bishan has 0
             </p>
           </div>
         </section>
@@ -160,7 +164,7 @@ export default function RecyclingAccessReport2026Page() {
             </h2>
             <p className="text-base text-gray-700 leading-relaxed mb-5">
               Across <strong>{islandSummary.estateAnchorCount.toLocaleString('en-SG')}</strong> public
-              Blue Bin estate anchors, Singapore’s 1,338 BCRS Return Points achieve a remarkably tight
+              Blue Bin estate anchors, Singapore’s {islandSummary.returnPoints.toLocaleString('en-SG')} BCRS Return Points achieve a remarkably tight
               median straight-line proximity of <strong>{islandSummary.medianBcrsM} m</strong>.
               Yet once shopping malls and supermarkets close after 10 pm, availability depends on whether
               your town’s machines sit at HDB void decks/24h spots or indoors.
@@ -254,16 +258,20 @@ export default function RecyclingAccessReport2026Page() {
           <section className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-7">
             <p className="text-xs font-bold uppercase tracking-wider text-purple-700 mb-1">Finding 03</p>
             <h2 className="text-2xl font-bold text-gray-900 mb-3">
-              Textile Bins Are Heavily Clustered: 82 in Sengkang vs 0 in Bishan
+              Textile Bins Are Heavily Clustered: {textileLeader.counts.textile} in {textileLeader.name} vs 0 in Bishan
             </h2>
             <p className="text-base text-gray-700 leading-relaxed">
               Unlike Blue Bins or BCRS machines, textile recycling bins (Cloop / recycle.gov.sg,{' '}
               <strong>{islandSummary.textile}</strong> bins island-wide) show extreme geographic skew.{' '}
-              <Link href="/areas/sengkang" className="text-[#007A3D] font-semibold underline">Sengkang</Link>{' '}
-              holds <strong>82</strong> textile bins — more than one-fifth of the nation’s supply —
-              followed by <Link href="/areas/bedok" className="text-[#007A3D] font-semibold underline">Bedok</Link> (29),{' '}
-              <Link href="/areas/ang-mo-kio" className="text-[#007A3D] font-semibold underline">Ang Mo Kio</Link> (28), and{' '}
-              <Link href="/areas/jurong-west" className="text-[#007A3D] font-semibold underline">Jurong West</Link> (28).
+              <Link href={`/areas/${textileLeader.slug}`} className="text-[#007A3D] font-semibold underline">{textileLeader.name}</Link>{' '}
+              holds <strong>{textileLeader.counts.textile}</strong> textile bins ({textileLeaderPct}% of the nation’s supply) —
+              followed by{' '}
+              {textileRunnersUp.map((a, idx) => (
+                <span key={a.code}>
+                  {idx > 0 && (idx === textileRunnersUp.length - 1 ? ', and ' : ', ')}
+                  <Link href={`/areas/${a.slug}`} className="text-[#007A3D] font-semibold underline">{a.name}</Link> ({a.counts.textile})
+                </span>
+              ))}.
               Meanwhile, mature residential hub{' '}
               <Link href="/areas/bishan" className="text-[#007A3D] font-semibold underline">Bishan</Link>{' '}
               and new estate{' '}
@@ -350,7 +358,7 @@ export default function RecyclingAccessReport2026Page() {
             Built by BinWhere — Open Civic Tech for Singapore Recycling
           </p>
           <p className="text-sm text-gray-600 mb-6">
-            Explore all 15,067 points on Web, snap an item with AI, or keep the offline 3D map on iPhone.
+            Explore all {islandSummary.totalPoints.toLocaleString('en-SG')} points on Web, snap an item with AI, or keep the offline 3D map on iPhone.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link

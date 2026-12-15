@@ -1,6 +1,7 @@
 /**
- * Fetch the NEA reuse-channel feed and convert every declared map point to
- * GeoJSON. Invalid or missing records fail the build instead of disappearing.
+ * Fetch NEA's "Channels for Donation, Resale and Repair" GeoJSON dataset from
+ * data.gov.sg (replaces the retired nea.gov.sg/api/OneMap/GetMapData/reusechannels
+ * endpoint) and normalize properties for BinWhere.
  *
  * Usage: npx tsx scripts/convert-reusechannels-data.ts
  */
@@ -8,196 +9,118 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 
+import { DatasetClient } from '../src/lib/data-gov/api/dataset-client';
+import { HttpClient } from '../src/lib/data-gov/api/http-client';
+import { API_URLS } from '../src/lib/data-gov/shared/constants';
 import type { GeoJSONFeature, GeoJSONFeatureCollection } from '../src/lib/data-gov/shared/types';
 import { GEO_DATA_POLICIES, validateGeoData } from './geo-data-quality';
 
-export const NEA_REUSE_API_URL = 'https://www.nea.gov.sg/api/OneMap/GetMapData/reusechannels';
+export const NEA_REUSE_DATASET_ID = 'd_7e1f0da76a744c85e3d3ecc76642dcb5';
+export const NEA_REUSE_API_URL = `${API_URLS.DATASET_METADATA}/datasets/${NEA_REUSE_DATASET_ID}/metadata`;
 
 const DEFAULT_GENERATED_DIR = path.join(__dirname, '..', 'src', 'data', 'generated');
-const REQUEST_TIMEOUT_MS = 60_000;
 
-interface NEAReusechannelPoint {
-  NAME?: unknown;
-  DESCRIPTION?: unknown;
-  ADDRESSBUILDINGNAME?: unknown;
-  ADDRESSBLOCKHOUSENUMBER?: unknown;
-  ADDRESSPOSTALCODE?: unknown;
-  ADDRESSSTREETNAME?: unknown;
-  ACCEPTEDITEMS?: unknown;
-  REUSETYPE?: unknown;
-  FULLADDRESS?: unknown;
-  LatLng?: unknown;
-}
-
-interface NEAReuseMetadata {
-  FeatCount?: unknown;
-  Theme_Name?: unknown;
-  Owner?: unknown;
-  DateTime?: unknown;
-  Published_Date?: unknown;
-}
-
-export interface ReuseConversionResult {
-  geojson: GeoJSONFeatureCollection;
-  declaredFeatureCount: number;
-  sourceUpdatedAt: string;
-  sourcePublishedAt: string | null;
-  sourceOwner: string;
-}
-
-export interface ReuseBuildResult extends Omit<ReuseConversionResult, 'geojson'> {
+export interface ReuseBuildResult {
   featureCount: number;
   outputPath: string;
+  sourceUpdatedAt: string | null;
+  sourcePublishedAt: string | null;
+  sourceOwner: string;
   retrievedAt: string;
-  responseDate: string | null;
-  responseEtag: string | null;
 }
 
-function requiredText(value: unknown, field: string, index: number): string {
-  if (typeof value !== 'string' || !value.trim()) {
-    throw new Error(`NEA reuse point ${index} is missing ${field}`);
-  }
-  return value.trim();
-}
-
-function optionalText(value: unknown): string {
+function cleanText(value: unknown): string {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-function unwrapPayload(payload: unknown): unknown {
-  if (typeof payload !== 'string') return payload;
-  try {
-    return JSON.parse(payload) as unknown;
-  } catch {
-    throw new Error('NEA reuse API returned an invalid JSON string');
+function requiredText(value: unknown, field: string, index: number): string {
+  const text = cleanText(value);
+  if (!text) {
+    throw new Error(`NEA reuse channel ${index} is missing ${field}`);
   }
+  return text;
 }
 
-export function convertReusechannelsPayload(payload: unknown): ReuseConversionResult {
-  const unwrapped = unwrapPayload(payload);
-  if (!unwrapped || typeof unwrapped !== 'object' || Array.isArray(unwrapped)) {
-    throw new Error('NEA reuse API returned a non-object response');
+export function convertReusechannelsGeoJson(
+  raw: GeoJSONFeatureCollection,
+): GeoJSONFeatureCollection {
+  if (raw?.type !== 'FeatureCollection' || !Array.isArray(raw.features)) {
+    throw new Error('NEA reuse channels payload is not a GeoJSON FeatureCollection');
   }
 
-  const results = (unwrapped as { SrchResults?: unknown }).SrchResults;
-  if (!Array.isArray(results) || results.length < 2) {
-    throw new Error('NEA reuse API returned empty or invalid SrchResults');
-  }
-
-  const metadata = results[0] as NEAReuseMetadata;
-  const declaredFeatureCount = Number(metadata?.FeatCount);
-  const sourceUpdatedAt = optionalText(metadata?.DateTime);
-  const sourcePublishedAt = optionalText(metadata?.Published_Date) || null;
-  const sourceOwner = requiredText(metadata?.Owner, 'metadata Owner', 0);
-
-  if (!Number.isInteger(declaredFeatureCount) || declaredFeatureCount < 0) {
-    throw new Error('NEA reuse metadata has an invalid FeatCount');
-  }
-  if (!sourceUpdatedAt || Number.isNaN(Date.parse(sourceUpdatedAt))) {
-    throw new Error('NEA reuse metadata has an invalid DateTime');
-  }
-
-  const points = results.slice(1) as NEAReusechannelPoint[];
-  if (points.length !== declaredFeatureCount) {
-    throw new Error(
-      `NEA reuse API declared ${declaredFeatureCount} features but returned ${points.length}`,
-    );
-  }
-
-  const features: GeoJSONFeature[] = points.map((point, index) => {
-    if (!point || typeof point !== 'object' || Array.isArray(point)) {
-      throw new Error(`NEA reuse point ${index} is not an object`);
+  const features: GeoJSONFeature[] = raw.features.map((feature, index) => {
+    if (feature?.type !== 'Feature' || feature.geometry?.type !== 'Point') {
+      throw new Error(`NEA reuse channel ${index} is not a Point feature`);
+    }
+    const [lng, lat] = feature.geometry.coordinates;
+    if (!Number.isFinite(lng) || !Number.isFinite(lat)) {
+      throw new Error(`NEA reuse channel ${index} has invalid coordinates`);
     }
 
-    const latLng = requiredText(point.LatLng, 'LatLng', index).split(',');
-    if (latLng.length !== 2) {
-      throw new Error(`NEA reuse point ${index} has invalid LatLng`);
-    }
-
-    const lat = Number(latLng[0]);
-    const lng = Number(latLng[1]);
-    if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
-      throw new Error(`NEA reuse point ${index} has non-numeric LatLng`);
+    const props = feature.properties ?? {};
+    const name = requiredText(props.NAME, 'NAME', index);
+    const fullAddress =
+      cleanText(props.FULLADDRESS) ||
+      [cleanText(props.ADDRESSBLOCKHOUSENUMBER), cleanText(props.ADDRESSSTREETNAME), cleanText(props.ADDRESSBUILDINGNAME)]
+        .filter(Boolean)
+        .join(', ');
+    if (!fullAddress) {
+      throw new Error(`NEA reuse channel ${index} is missing FULLADDRESS`);
     }
 
     return {
       type: 'Feature',
       geometry: { type: 'Point', coordinates: [lng, lat] },
       properties: {
-        NAME: requiredText(point.NAME, 'NAME', index),
-        DESCRIPTION: optionalText(point.DESCRIPTION),
-        ADDRESSBUILDINGNAME: optionalText(point.ADDRESSBUILDINGNAME),
-        ADDRESSBLOCKHOUSENUMBER: optionalText(point.ADDRESSBLOCKHOUSENUMBER),
-        ADDRESSPOSTALCODE: optionalText(point.ADDRESSPOSTALCODE),
-        ADDRESSSTREETNAME: optionalText(point.ADDRESSSTREETNAME),
-        ACCEPTEDITEMS: requiredText(point.ACCEPTEDITEMS, 'ACCEPTEDITEMS', index),
-        REUSETYPE: requiredText(point.REUSETYPE, 'REUSETYPE', index),
-        FULLADDRESS: requiredText(point.FULLADDRESS, 'FULLADDRESS', index),
+        NAME: name,
+        DESCRIPTION: cleanText(props.DESCRIPTION),
+        ADDRESSBUILDINGNAME: cleanText(props.ADDRESSBUILDINGNAME),
+        ADDRESSBLOCKHOUSENUMBER: cleanText(props.ADDRESSBLOCKHOUSENUMBER),
+        ADDRESSPOSTALCODE: cleanText(props.ADDRESSPOSTALCODE),
+        ADDRESSSTREETNAME: cleanText(props.ADDRESSSTREETNAME),
+        ACCEPTEDITEMS: requiredText(props.ACCEPTEDITEMS, 'ACCEPTEDITEMS', index),
+        REUSETYPE: requiredText(props.REUSETYPE, 'REUSETYPE', index),
+        FULLADDRESS: fullAddress,
       },
     };
   });
 
-  return {
-    geojson: { type: 'FeatureCollection', features },
-    declaredFeatureCount,
-    sourceUpdatedAt,
-    sourcePublishedAt,
-    sourceOwner,
-  };
+  return { type: 'FeatureCollection', features };
 }
 
 export async function fetchAndConvertReusechannels(
   outputDirectory = DEFAULT_GENERATED_DIR,
+  sharedClient?: DatasetClient,
 ): Promise<ReuseBuildResult> {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const client = sharedClient ?? new DatasetClient(new HttpClient({ timeoutMs: 60_000, maxRetries: 3 }));
+  const metadata = await client.getMetadata(NEA_REUSE_DATASET_ID);
+  const raw = await client.getGeoJSON(NEA_REUSE_DATASET_ID);
+  const geojson = convertReusechannelsGeoJson(raw);
+  validateGeoData(geojson, GEO_DATA_POLICIES.reuseChannels);
 
-  try {
-    const response = await fetch(NEA_REUSE_API_URL, {
-      headers: {
-        Accept: 'application/json',
-        Referer: 'https://www.nea.gov.sg/',
-        'User-Agent': 'BinWhere/1.0',
-      },
-      cache: 'no-store',
-      signal: controller.signal,
-    });
+  const outputPath = path.join(outputDirectory, 'reuse-channels.json');
+  fs.mkdirSync(outputDirectory, { recursive: true });
+  fs.writeFileSync(outputPath, JSON.stringify(geojson));
 
-    if (!response.ok) {
-      throw new Error(`NEA API responded ${response.status}: ${response.statusText}`);
-    }
-
-    const converted = convertReusechannelsPayload(await response.json());
-    validateGeoData(converted.geojson, GEO_DATA_POLICIES.reuseChannels);
-
-    const outputPath = path.join(outputDirectory, 'reuse-channels.json');
-    fs.mkdirSync(outputDirectory, { recursive: true });
-    fs.writeFileSync(outputPath, JSON.stringify(converted.geojson));
-
-    return {
-      featureCount: converted.geojson.features.length,
-      outputPath,
-      declaredFeatureCount: converted.declaredFeatureCount,
-      sourceUpdatedAt: converted.sourceUpdatedAt,
-      sourcePublishedAt: converted.sourcePublishedAt,
-      sourceOwner: converted.sourceOwner,
-      retrievedAt: new Date().toISOString(),
-      responseDate: response.headers.get('date'),
-      responseEtag: response.headers.get('etag'),
-    };
-  } finally {
-    clearTimeout(timeout);
-  }
+  return {
+    featureCount: geojson.features.length,
+    outputPath,
+    sourceUpdatedAt: metadata.lastUpdatedAt ?? null,
+    sourcePublishedAt: metadata.coverageStart ?? null,
+    sourceOwner: metadata.managedBy || 'National Environment Agency',
+    retrievedAt: new Date().toISOString(),
+  };
 }
 
 if (require.main === module) {
   fetchAndConvertReusechannels()
-    .then(({ featureCount, outputPath }) => {
-      const fileSizeKB = (fs.statSync(outputPath).size / 1024).toFixed(0);
-      console.log(`[reusechannels] ${featureCount} features -> ${outputPath} (${fileSizeKB} KB)`);
+    .then((result) => {
+      console.log(
+        `Converted ${result.featureCount} reuse channels (data.gov.sg ${NEA_REUSE_DATASET_ID}) -> ${result.outputPath}`,
+      );
     })
-    .catch((error) => {
-      console.error('[reusechannels] Failed:', error);
+    .catch((err) => {
+      console.error('Error:', err);
       process.exit(1);
     });
 }

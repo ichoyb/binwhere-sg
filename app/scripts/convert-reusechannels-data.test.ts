@@ -1,58 +1,61 @@
 import assert from 'node:assert/strict';
 
-import { convertReusechannelsPayload } from './convert-reusechannels-data';
+import type { GeoJSONFeatureCollection } from '../src/lib/data-gov/shared/types';
+import { convertReusechannelsGeoJson } from './convert-reusechannels-data';
 
 function runTest(name: string, fn: () => void) {
   fn();
   console.log(`PASS ${name}`);
 }
 
-function payload() {
+function sampleGeoJson(): GeoJSONFeatureCollection {
   return {
-    SrchResults: [
+    type: 'FeatureCollection',
+    features: [
       {
-        FeatCount: 1,
-        Theme_Name: 'Channels for Donation, Resale and Repair',
-        Owner: 'NATIONAL ENVIRONMENT AGENCY',
-        DateTime: '2024-01-03T14:53:51+00:00',
-        Published_Date: '2022-08-19T00:00:00+00:00',
-      },
-      {
-        NAME: 'Donation Point',
-        DESCRIPTION: 'Accepts reusable goods',
-        ADDRESSBUILDINGNAME: 'Example Building',
-        ADDRESSBLOCKHOUSENUMBER: '1',
-        ADDRESSPOSTALCODE: '018989',
-        ADDRESSSTREETNAME: 'Marina Boulevard',
-        ACCEPTEDITEMS: 'Clothing',
-        REUSETYPE: 'Donate',
-        FULLADDRESS: '1 Marina Boulevard',
-        LatLng: '1.2823,103.8585',
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [103.8585, 1.2823] },
+        properties: {
+          OBJECTID: 321,
+          NAME: 'Donation Point',
+          DESCRIPTION: 'Accepts reusable goods',
+          ADDRESSBUILDINGNAME: 'Example Building',
+          ADDRESSBLOCKHOUSENUMBER: '1',
+          ADDRESSPOSTALCODE: '018989',
+          ADDRESSSTREETNAME: 'Marina Boulevard',
+          ACCEPTEDITEMS: 'Clothing',
+          REUSETYPE: 'Donate',
+          FULLADDRESS: '1 Marina Boulevard',
+        },
       },
     ],
   };
 }
 
-runTest('convertReusechannelsPayload preserves every declared point', () => {
-  const result = convertReusechannelsPayload(payload());
-  assert.equal(result.declaredFeatureCount, 1);
-  assert.equal(result.geojson.features.length, 1);
-  assert.deepEqual(result.geojson.features[0].geometry.coordinates, [103.8585, 1.2823]);
+runTest('convertReusechannelsGeoJson normalizes official data.gov.sg features', () => {
+  const result = convertReusechannelsGeoJson(sampleGeoJson());
+  assert.equal(result.features.length, 1);
+  assert.deepEqual(result.features[0].geometry.coordinates, [103.8585, 1.2823]);
+  assert.equal(result.features[0].properties.NAME, 'Donation Point');
+  assert.equal(result.features[0].properties.ACCEPTEDITEMS, 'Clothing');
+  assert.equal(result.features[0].properties.REUSETYPE, 'Donate');
 });
 
-runTest('convertReusechannelsPayload accepts the API string wrapper', () => {
-  const result = convertReusechannelsPayload(JSON.stringify(payload()));
-  assert.equal(result.geojson.features.length, 1);
+runTest('convertReusechannelsGeoJson builds FULLADDRESS fallback from address fields', () => {
+  const fc = sampleGeoJson();
+  fc.features[0].properties.FULLADDRESS = '';
+  const result = convertReusechannelsGeoJson(fc);
+  assert.equal(result.features[0].properties.FULLADDRESS, '1, Marina Boulevard, Example Building');
 });
 
-runTest('convertReusechannelsPayload rejects count mismatches', () => {
-  const data = payload();
-  data.SrchResults[0].FeatCount = 2;
-  assert.throws(() => convertReusechannelsPayload(data), /declared 2 features but returned 1/);
+runTest('convertReusechannelsGeoJson rejects missing required fields', () => {
+  const fc = sampleGeoJson();
+  fc.features[0].properties.ACCEPTEDITEMS = '';
+  assert.throws(() => convertReusechannelsGeoJson(fc), /missing ACCEPTEDITEMS/);
 });
 
-runTest('convertReusechannelsPayload rejects malformed coordinates', () => {
-  const data = payload();
-  data.SrchResults[1].LatLng = 'not-a-coordinate';
-  assert.throws(() => convertReusechannelsPayload(data), /invalid LatLng/);
+runTest('convertReusechannelsGeoJson rejects invalid coordinates', () => {
+  const fc = sampleGeoJson();
+  fc.features[0].geometry.coordinates = [Number.NaN, 1.2823];
+  assert.throws(() => convertReusechannelsGeoJson(fc), /invalid coordinates/);
 });

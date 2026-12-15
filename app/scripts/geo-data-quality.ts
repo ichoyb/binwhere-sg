@@ -40,7 +40,7 @@ export const GEO_DATA_POLICIES = {
   returnPoints: {
     label: 'BCRS Return Points',
     minimumFeatureCount: 1_000,
-    requiredProperties: ['OBJECTID', 'NAME', 'FULLADDRESS', 'ADDRESSPOSTALCODE'],
+    requiredProperties: ['OBJECTID', 'NAME'],
     uniqueProperty: 'OBJECTID',
   },
 } as const satisfies Record<string, GeoDataQualityPolicy>;

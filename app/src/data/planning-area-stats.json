@@ -1,34 +1,34 @@
 {
-  "generatedFromDataVersion": "97627d905b2f013f8ac857ef95257c8e87f9f462bf3375ab5f5d333f16f67f9a",
-  "snapshotGeneratedAt": "2026-11-07T17:48:53.606Z",
+  "generatedFromDataVersion": "37273f41fb44859ce975961423b3d3ed9fa297b3b06c3417a12c6b57845b0661",
+  "snapshotGeneratedAt": "2026-12-15T02:28:29.072Z",
   "uraBoundaryDatasetId": "d_2cc750190544007400b2cfd5d7f53209",
   "uraBoundaryLicence": "Singapore Open Data Licence v1.0",
   "islandSummary": {
-    "totalPoints": 15067,
+    "totalPoints": 15237,
     "blueBins": 12578,
-    "returnPoints": 1338,
-    "returnPoints24h": 799,
-    "returnPoints24hPct": 59.7,
+    "returnPoints": 1483,
+    "returnPoints24h": 856,
+    "returnPoints24hPct": 57.7,
     "ewaste": 675,
     "ewasteIct": 335,
     "ewasteIctPct": 49.6,
-    "textile": 401,
+    "textile": 426,
     "donation": 75,
     "outside32Areas": {
       "blue": 11,
-      "bcrs": 71,
+      "bcrs": 89,
       "ewaste": 82,
       "textile": 10,
       "donation": 18
     },
     "estateAnchorCount": 12564,
-    "medianBcrsM": 120,
-    "bcrsWithin400mPct": 99.1,
+    "medianBcrsM": 114,
+    "bcrsWithin400mPct": 99.6,
     "bcrsWithin800mPct": 100.0,
-    "medianBcrs24hM": 152,
+    "medianBcrs24hM": 148,
     "medianEwasteM": 255,
     "medianEwasteIctM": 376,
-    "medianTextileM": 273
+    "medianTextileM": 272
   },
   "areas": [
     {
@@ -43,7 +43,7 @@
       "counts": {
         "blueBins": 461,
         "returnPoints": 42,
-        "returnPoints24h": 17,
+        "returnPoints24h": 20,
         "ewaste": 21,
         "ewasteIct": 13,
         "ewasteBattery": 18,
@@ -54,7 +54,7 @@
         "total": 553
       },
       "rates": {
-        "returnPoints24hPct": 40.5,
+        "returnPoints24hPct": 47.6,
         "ewasteIctPct": 61.9,
         "blueBinsPerKm2": 33.1,
         "returnPointsPerKm2": 3.01,
@@ -64,11 +64,11 @@
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 461,
-        "medianBcrsM": 137,
-        "p90BcrsM": 263,
+        "medianBcrsM": 141,
+        "p90BcrsM": 278,
         "bcrsWithin400mPct": 99.3,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 228,
+        "medianBcrs24hM": 209,
         "bcrs24hWithin800mPct": 100.0,
         "medianEwasteM": 245,
         "medianEwasteIctM": 355,
@@ -80,7 +80,7 @@
         "returnPoints": [
           {
             "name": "212 Ang Mo Kio Ave 3",
-            "address": "212 Ang Mo Kio Ave 2, 560212",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.368933,
@@ -88,7 +88,7 @@
           },
           {
             "name": "225 Ang Mo Kio Ave 1",
-            "address": "225 Ang Mo Kio Ave 1, 560225",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.367349,
@@ -96,7 +96,7 @@
           },
           {
             "name": "442 Ang Mo Kio Avenue 10",
-            "address": "442 Ang Mo Kio Ave 10, 560442",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.365732,
@@ -104,7 +104,7 @@
           },
           {
             "name": "584 Ang Mo Kio Ave 3",
-            "address": "584 Ang Mo Kio Ave 3, 560584",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.370886,
@@ -112,7 +112,7 @@
           },
           {
             "name": "628 Ang Mo Kio Food Centre",
-            "address": "628 Ang Mo Kio Avenue 4, 560628",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.380887,
@@ -120,25 +120,25 @@
           },
           {
             "name": "ANG MO SUPERMARKET-260 ANG MO KIO ST21",
-            "address": "BLK 260 ANG MO KIO ST 21 #01-05 SINGAPORE 560260",
-            "hours": "Mon - Sun: 08:00 AM - 10:00 PM",
+            "address": "",
+            "hours": "08:00 AM - 10:00 PM",
             "is24h": false,
             "lat": 1.3689,
             "lng": 103.8347
           },
           {
             "name": "Ang Mo Kio Market & Food Centre Blk 724",
-            "address": "724 Ang Mo Kio Avenue 6, 560724",
-            "hours": "Check site hours",
-            "is24h": false,
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
             "lat": 1.372184,
             "lng": 103.8465
           },
           {
             "name": "Blk 409 Ang Mo Kio Ave 10 Market & Hawker Centre",
-            "address": "409 Ang Mo Kio Ave 10, 560409",
-            "hours": "Check site hours",
-            "is24h": false,
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
             "lat": 1.362706,
             "lng": 103.855339
           }
@@ -212,25 +212,25 @@
         "textile": [
           {
             "name": "106 Ang Mo Kio Ave 4 (SG0214)",
-            "address": "More info to come",
-            "lat": 1.3721,
-            "lng": 103.837185
+            "address": "",
+            "lat": 1.371959,
+            "lng": 103.837251
           },
           {
             "name": "121 Ang Mo Kio Ave 3 (SG0461)",
-            "address": "Near YCK Zone 3 Office",
+            "address": "",
             "lat": 1.369794,
             "lng": 103.843197
           },
           {
             "name": "178 Ang Mo Kio Ave 4 (SG0133)",
-            "address": "Near Lift C",
+            "address": "",
             "lat": 1.376315,
             "lng": 103.83688
           },
           {
             "name": "209 Ang Mo Kio Ave 3 (SG0139)",
-            "address": "At the void deck near the bus stop",
+            "address": "",
             "lat": 1.368921,
             "lng": 103.843267
           },
@@ -259,9 +259,9 @@
       },
       "ranks": {
         "totalPoints": 13,
-        "returnPoints": 15,
-        "bcrsDensity": 20,
-        "bcrsProximity": 20,
+        "returnPoints": 17,
+        "bcrsDensity": 22,
+        "bcrsProximity": 26,
         "ewasteIctProximity": 14
       }
     },
@@ -276,8 +276,8 @@
       "areaKm2": 21.73,
       "counts": {
         "blueBins": 643,
-        "returnPoints": 114,
-        "returnPoints24h": 93,
+        "returnPoints": 116,
+        "returnPoints24h": 104,
         "ewaste": 28,
         "ewasteIct": 9,
         "ewasteBattery": 25,
@@ -285,24 +285,24 @@
         "ewasteAllRegulated": 0,
         "textile": 29,
         "donation": 1,
-        "total": 815
+        "total": 817
       },
       "rates": {
-        "returnPoints24hPct": 81.6,
+        "returnPoints24hPct": 89.7,
         "ewasteIctPct": 32.1,
         "blueBinsPerKm2": 29.6,
-        "returnPointsPerKm2": 5.25,
+        "returnPointsPerKm2": 5.34,
         "ewastePerKm2": 1.29,
-        "totalPerKm2": 37.5
+        "totalPerKm2": 37.6
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 643,
-        "medianBcrsM": 86,
-        "p90BcrsM": 171,
+        "medianBcrsM": 89,
+        "p90BcrsM": 175,
         "bcrsWithin400mPct": 100.0,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 100,
+        "medianBcrs24hM": 92,
         "bcrs24hWithin800mPct": 100.0,
         "medianEwasteM": 318,
         "medianEwasteIctM": 547,
@@ -313,24 +313,32 @@
       "samples": {
         "returnPoints": [
           {
-            "name": "16 Bedok South Rd Hawker Centre",
-            "address": "16 Bedok South Rd, 460016",
+            "name": "1 Kaki Bukit Ave 3",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
+            "lat": 1.336528,
+            "lng": 103.9115
+          },
+          {
+            "name": "16 Bedok South Rd Hawker Centre",
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
             "lat": 1.320793,
             "lng": 103.9354
           },
           {
             "name": "208B New Upper Changi Road Hawker Centre",
-            "address": "208B New Upper Changi Rd, 462208",
-            "hours": "Check site hours",
-            "is24h": false,
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
             "lat": 1.324687,
             "lng": 103.9303
           },
           {
             "name": "85 Fengshan Centre",
-            "address": "85 Bedok North Street 4, 460085",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.332266,
@@ -338,7 +346,7 @@
           },
           {
             "name": "Bedok Food Centre",
-            "address": "1 Bedok Road, Singapore 469572",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.320339,
@@ -346,15 +354,15 @@
           },
           {
             "name": "Bedok North Street 3 Blk 538 Hawker Centre",
-            "address": "538 Bedok North Street 3, 460538",
-            "hours": "Check site hours",
-            "is24h": false,
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
             "lat": 1.332267,
             "lng": 103.9248
           },
           {
             "name": "Bedok Reservoir Food Centre",
-            "address": "630 Bedok Reservoir Rd, 470630",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.333315,
@@ -362,19 +370,11 @@
           },
           {
             "name": "Blk 1, Bedok South Avenue 1",
-            "address": "Blk 1, Bedok South Avenue 1, 460001",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.320956,
             "lng": 103.933824
-          },
-          {
-            "name": "Blk 104, Lengkong Tiga",
-            "address": "Blk 104, Lengkong Tiga, 410104",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.325839,
-            "lng": 103.909919
           }
         ],
         "ewaste": [
@@ -446,7 +446,7 @@
         "textile": [
           {
             "name": "0404 Bedok North Ave 3 (SG0452",
-            "address": "Void deck near Lift E",
+            "address": "",
             "lat": 1.329362,
             "lng": 103.933897
           },
@@ -458,25 +458,25 @@
           },
           {
             "name": "116 Bedok North Rd (SG0430)",
-            "address": "Void deck near Lift C",
+            "address": "",
             "lat": 1.330976,
             "lng": 103.938079
           },
           {
             "name": "127 Bedok North Street 2 (SG0428)",
-            "address": "Void deck near Lift A & B",
+            "address": "",
             "lat": 1.327979,
             "lng": 103.937875
           },
           {
             "name": "133 Bedok North Ave 3 (SG0455)",
-            "address": "Void deck next to seating area",
+            "address": "",
             "lat": 1.327512,
             "lng": 103.935724
           },
           {
             "name": "138 Bedok North Street 2 (SG0453)",
-            "address": "Void deck next to seating area",
+            "address": "",
             "lat": 1.329696,
             "lng": 103.936219
           }
@@ -494,8 +494,8 @@
       "ranks": {
         "totalPoints": 6,
         "returnPoints": 1,
-        "bcrsDensity": 8,
-        "bcrsProximity": 2,
+        "bcrsDensity": 11,
+        "bcrsProximity": 3,
         "ewasteIctProximity": 28
       }
     },
@@ -510,8 +510,8 @@
       "areaKm2": 7.61,
       "counts": {
         "blueBins": 276,
-        "returnPoints": 17,
-        "returnPoints24h": 11,
+        "returnPoints": 22,
+        "returnPoints24h": 13,
         "ewaste": 12,
         "ewasteIct": 5,
         "ewasteBattery": 12,
@@ -519,24 +519,24 @@
         "ewasteAllRegulated": 0,
         "textile": 0,
         "donation": 1,
-        "total": 306
+        "total": 311
       },
       "rates": {
-        "returnPoints24hPct": 64.7,
+        "returnPoints24hPct": 59.1,
         "ewasteIctPct": 41.7,
         "blueBinsPerKm2": 36.3,
-        "returnPointsPerKm2": 2.23,
+        "returnPointsPerKm2": 2.89,
         "ewastePerKm2": 1.58,
-        "totalPerKm2": 40.2
+        "totalPerKm2": 40.9
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 276,
-        "medianBcrsM": 149,
-        "p90BcrsM": 274,
-        "bcrsWithin400mPct": 99.3,
+        "medianBcrsM": 128,
+        "p90BcrsM": 227,
+        "bcrsWithin400mPct": 100.0,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 164,
+        "medianBcrs24hM": 163,
         "bcrs24hWithin800mPct": 100.0,
         "medianEwasteM": 291,
         "medianEwasteIctM": 492,
@@ -547,16 +547,32 @@
       "samples": {
         "returnPoints": [
           {
-            "name": "Blk 36 Sin Ming Industrial Estate",
-            "address": "36 Sin Ming Drive, 575710",
+            "name": "262 Bishan St 22",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
+            "lat": 1.359034,
+            "lng": 103.842636
+          },
+          {
+            "name": "Blk 160 Sin Ming AutoCity",
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
+            "lat": 1.359688,
+            "lng": 103.838441
+          },
+          {
+            "name": "Blk 36 Sin Ming Industrial Estate",
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
             "lat": 1.358835,
             "lng": 103.838853
           },
           {
             "name": "Block 112 Bishan Street 12",
-            "address": "112 Bishan Street 12, 570112",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.346887,
@@ -564,51 +580,35 @@
           },
           {
             "name": "Block 138 Bishan Street 12",
-            "address": "138 Bishan Street 12, 570138",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.344371,
             "lng": 103.85249
           },
           {
+            "name": "Block 145 Bishan St 11",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.344949,
+            "lng": 103.854454
+          },
+          {
+            "name": "Block 167 Bishan St 13",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.347605,
+            "lng": 103.855244
+          },
+          {
             "name": "Block 177 Bishan Street 13",
-            "address": "177 Bishan Street 13, 570177",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.347867,
             "lng": 103.8535
-          },
-          {
-            "name": "Block 204 Bishan Street 23",
-            "address": "204 Bishan Street 23, 570204",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.354988,
-            "lng": 103.8474
-          },
-          {
-            "name": "Block 228 Bishan Street 23",
-            "address": "228 Bishan Street 23, 570228",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.35809,
-            "lng": 103.846475
-          },
-          {
-            "name": "Block 243 Bishan Street 22",
-            "address": "243 Bishan Street 22, 570243",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.360876,
-            "lng": 103.8447
-          },
-          {
-            "name": "Block 25 Sin Ming Road",
-            "address": "25 Sin Ming Road, 570025",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.35492,
-            "lng": 103.837758
           }
         ],
         "ewaste": [
@@ -689,10 +689,10 @@
         ]
       },
       "ranks": {
-        "totalPoints": 23,
-        "returnPoints": 24,
+        "totalPoints": 22,
+        "returnPoints": 23,
         "bcrsDensity": 23,
-        "bcrsProximity": 25,
+        "bcrsProximity": 22,
         "ewasteIctProximity": 23
       }
     },
@@ -707,7 +707,7 @@
       "areaKm2": 11.14,
       "counts": {
         "blueBins": 528,
-        "returnPoints": 37,
+        "returnPoints": 46,
         "returnPoints24h": 28,
         "ewaste": 20,
         "ewasteIct": 6,
@@ -716,24 +716,24 @@
         "ewasteAllRegulated": 0,
         "textile": 18,
         "donation": 0,
-        "total": 603
+        "total": 612
       },
       "rates": {
-        "returnPoints24hPct": 75.7,
+        "returnPoints24hPct": 60.9,
         "ewasteIctPct": 30.0,
         "blueBinsPerKm2": 47.4,
-        "returnPointsPerKm2": 3.32,
+        "returnPointsPerKm2": 4.13,
         "ewastePerKm2": 1.8,
-        "totalPerKm2": 54.1
+        "totalPerKm2": 54.9
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 528,
-        "medianBcrsM": 137,
-        "p90BcrsM": 335,
-        "bcrsWithin400mPct": 93.6,
+        "medianBcrsM": 118,
+        "p90BcrsM": 253,
+        "bcrsWithin400mPct": 98.9,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 160,
+        "medianBcrs24hM": 168,
         "bcrs24hWithin800mPct": 100.0,
         "medianEwasteM": 270,
         "medianEwasteIctM": 545,
@@ -745,15 +745,15 @@
         "returnPoints": [
           {
             "name": "103 Bukit Batok Central",
-            "address": "103 Bukit Batok Central, 650103",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
-            "lat": 1.350119,
-            "lng": 103.745366
+            "lat": 1.348223,
+            "lng": 103.748034
           },
           {
             "name": "104 Bukit Batok Central, Block 104",
-            "address": "104 Bukit Batok Central, Block 104, 650104",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.34902,
@@ -761,7 +761,7 @@
           },
           {
             "name": "125 Bukit Batok Central",
-            "address": "125 Bukit Batok Central, 650125",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.351541,
@@ -769,7 +769,7 @@
           },
           {
             "name": "138 Bukit Batok West Ave 6",
-            "address": "138 Bukit Batok West Ave 6, 650138",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.350551,
@@ -777,15 +777,15 @@
           },
           {
             "name": "162 Bukit Batok Street 11",
-            "address": "162 Bukit Batok Street 11, 650162",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
-            "lat": 1.348282,
-            "lng": 103.748058
+            "lat": 1.34768,
+            "lng": 103.741887
           },
           {
             "name": "164 Bukit Batok Street 11",
-            "address": "164 Bukit Batok Street 11, 650164",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.34774,
@@ -793,7 +793,7 @@
           },
           {
             "name": "169 Bukit Batok West Ave 8",
-            "address": "169 Bukit Batok West Ave 8, 650169",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.346742,
@@ -801,7 +801,7 @@
           },
           {
             "name": "188 Bukit Batok West Ave 6",
-            "address": "188 Bukit Batok West Ave 6, 650188",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.346373,
@@ -882,10 +882,10 @@
             "lng": 103.747381
           },
           {
-            "name": "331 Bukit Batok Street 33 (SG0599)",
+            "name": "331 Bukit Batok Street 33 (SG0559)",
             "address": "",
-            "lat": 1.363589,
-            "lng": 103.747708
+            "lat": 1.363629,
+            "lng": 103.747639
           },
           {
             "name": "343 Bukit Batok Street 34 (SG0548)",
@@ -916,9 +916,9 @@
       },
       "ranks": {
         "totalPoints": 12,
-        "returnPoints": 17,
-        "bcrsDensity": 17,
-        "bcrsProximity": 21,
+        "returnPoints": 13,
+        "bcrsDensity": 15,
+        "bcrsProximity": 19,
         "ewasteIctProximity": 27
       }
     },
@@ -934,7 +934,7 @@
       "counts": {
         "blueBins": 598,
         "returnPoints": 45,
-        "returnPoints24h": 12,
+        "returnPoints24h": 14,
         "ewaste": 27,
         "ewasteIct": 17,
         "ewasteBattery": 24,
@@ -945,7 +945,7 @@
         "total": 700
       },
       "rates": {
-        "returnPoints24hPct": 26.7,
+        "returnPoints24hPct": 31.1,
         "ewasteIctPct": 63.0,
         "blueBinsPerKm2": 41.4,
         "returnPointsPerKm2": 3.11,
@@ -959,7 +959,7 @@
         "p90BcrsM": 258,
         "bcrsWithin400mPct": 98.2,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 286,
+        "medianBcrs24hM": 263,
         "bcrs24hWithin800mPct": 95.5,
         "medianEwasteM": 318,
         "medianEwasteIctM": 379,
@@ -971,7 +971,7 @@
         "returnPoints": [
           {
             "name": "11 Telok Blangah Crescent Market and Food Centre",
-            "address": "11 Telok Blangah Crescent, 090011",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.277303,
@@ -979,7 +979,7 @@
           },
           {
             "name": "ACE MARKETPLACE (86RC)",
-            "address": "86 Redhill Close, #01-610, 150086",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.286924,
@@ -987,7 +987,7 @@
           },
           {
             "name": "Alexandra Village Food Centre",
-            "address": "120 Bukit Merah Lane 1, 150120",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.286608,
@@ -995,7 +995,7 @@
           },
           {
             "name": "Beo Crescent Market",
-            "address": "38A Beo Cres, 169982",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.288918,
@@ -1003,23 +1003,23 @@
           },
           {
             "name": "Blk 112 Jalan Bukit Merah Market and Food Centre",
-            "address": "112 Jalan Bukit Merah, 160112",
-            "hours": "Check site hours",
-            "is24h": false,
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
             "lat": 1.280271,
             "lng": 103.826004
           },
           {
             "name": "Blk 115 Bukit Merah View Market and Food Centre",
-            "address": "115 Bukit Merah View, 151115",
-            "hours": "Check site hours",
-            "is24h": false,
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
             "lat": 1.285494,
             "lng": 103.822424
           },
           {
             "name": "Block 102 Bukit Purmei Road",
-            "address": "Block 102 Bukit Purmei Road, 090102",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.271908,
@@ -1027,7 +1027,7 @@
           },
           {
             "name": "Block 106 Henderson Crescent",
-            "address": "106 Henderson Cres, 150106",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.28968,
@@ -1103,8 +1103,8 @@
         "textile": [
           {
             "name": "103B Depot Rd (SG0476)",
-            "address": "Outside Depot Heights RN office",
-            "lat": 1.280812,
+            "address": "",
+            "lat": 1.280809,
             "lng": 103.813074
           },
           {
@@ -1115,7 +1115,7 @@
           },
           {
             "name": "45 Telok Blangah Heights Dr (SG0478)",
-            "address": "open space, near Lift D",
+            "address": "",
             "lat": 1.272519,
             "lng": 103.809321
           },
@@ -1127,13 +1127,13 @@
           },
           {
             "name": "51 Havelock Road (SG0348)",
-            "address": "Sustainability Zone Kim Seng",
+            "address": "",
             "lat": 1.289836,
             "lng": 103.827875
           },
           {
             "name": "59 Telok Blangah Heights (SG0500)",
-            "address": "Void deck, near lift E",
+            "address": "",
             "lat": 1.275322,
             "lng": 103.813493
           }
@@ -1185,9 +1185,9 @@
       },
       "ranks": {
         "totalPoints": 10,
-        "returnPoints": 12,
-        "bcrsDensity": 19,
-        "bcrsProximity": 18,
+        "returnPoints": 14,
+        "bcrsDensity": 20,
+        "bcrsProximity": 24,
         "ewasteIctProximity": 17
       }
     },
@@ -1203,7 +1203,7 @@
       "counts": {
         "blueBins": 418,
         "returnPoints": 42,
-        "returnPoints24h": 27,
+        "returnPoints24h": 29,
         "ewaste": 13,
         "ewasteIct": 6,
         "ewasteBattery": 13,
@@ -1214,7 +1214,7 @@
         "total": 478
       },
       "rates": {
-        "returnPoints24hPct": 64.3,
+        "returnPoints24hPct": 69.0,
         "ewasteIctPct": 46.2,
         "blueBinsPerKm2": 46.4,
         "returnPointsPerKm2": 4.66,
@@ -1224,11 +1224,11 @@
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 418,
-        "medianBcrsM": 109,
-        "p90BcrsM": 210,
+        "medianBcrsM": 110,
+        "p90BcrsM": 217,
         "bcrsWithin400mPct": 100.0,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 147,
+        "medianBcrs24hM": 142,
         "bcrs24hWithin800mPct": 100.0,
         "medianEwasteM": 238,
         "medianEwasteIctM": 346,
@@ -1240,7 +1240,7 @@
         "returnPoints": [
           {
             "name": "101 Gangsa Rd",
-            "address": "101 Gangsa Rd, 670101",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.37939,
@@ -1248,7 +1248,7 @@
           },
           {
             "name": "108 Gangsa Rd",
-            "address": "108 Gangsa Rd, 670108",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.37769,
@@ -1256,7 +1256,7 @@
           },
           {
             "name": "129 Pending Rd",
-            "address": "129 Pending Rd, 670129",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.3757,
@@ -1264,7 +1264,7 @@
           },
           {
             "name": "131 Cashew Rd",
-            "address": "131 Cashew Rd, 670131",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.374604,
@@ -1272,7 +1272,7 @@
           },
           {
             "name": "140 Petir Rd",
-            "address": "140 Petir Rd, 670140",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.375459,
@@ -1280,7 +1280,7 @@
           },
           {
             "name": "153 Gangsa Rd",
-            "address": "153 Gangsa Rd, 670153",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.375984,
@@ -1288,7 +1288,7 @@
           },
           {
             "name": "167 Petir Rd",
-            "address": "167 Petir Rd, 670167",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.37763,
@@ -1296,7 +1296,7 @@
           },
           {
             "name": "175 Lompang Rd",
-            "address": "175 Lompang Rd, 670175",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.37981,
@@ -1378,7 +1378,7 @@
           },
           {
             "name": "643 Senja Close (SG0470)",
-            "address": "Beside the Sheng Siong supermarket",
+            "address": "",
             "lat": 1.388622,
             "lng": 103.762778
           },
@@ -1407,10 +1407,10 @@
         ]
       },
       "ranks": {
-        "totalPoints": 14,
-        "returnPoints": 13,
-        "bcrsDensity": 11,
-        "bcrsProximity": 8,
+        "totalPoints": 15,
+        "returnPoints": 16,
+        "bcrsDensity": 12,
+        "bcrsProximity": 10,
         "ewasteIctProximity": 12
       }
     },
@@ -1463,7 +1463,7 @@
         "returnPoints": [
           {
             "name": "Block 3 Queen's Road",
-            "address": "3 Queen's Rd, 260003",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.318418,
@@ -1471,23 +1471,23 @@
           },
           {
             "name": "Block 9 Toh Yi Drive",
-            "address": "9 Toh Yi drive, 590009",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.338297,
             "lng": 103.773589
           },
           {
-            "name": "Cold Storage Guthrie House",
-            "address": "1 Fifth Ave Guthrie House #01-05, 268802",
-            "hours": "Mon - Sun: 08:00 AM - 10:00 PM",
+            "name": "CS Fresh Guthrie House",
+            "address": "",
+            "hours": "08:00 AM - 10:00 PM",
             "is24h": false,
             "lat": 1.330753,
             "lng": 103.7956
           },
           {
             "name": "Cold Storage Jelita",
-            "address": "293 Holland Rd #01-01 Jelita, 278628",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.317578,
@@ -1495,35 +1495,35 @@
           },
           {
             "name": "Empress Road Market and Food Centre",
-            "address": "7 Empress Rd, 260007",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.316339,
             "lng": 103.805642
           },
           {
-            "name": "FairPrice 12 Greenwood Ave",
-            "address": "12 Greenwood Avenue, 289204",
+            "name": "FairPrice Finest 12 Greenwood Ave",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.33146,
             "lng": 103.807022
           },
           {
-            "name": "FairPrice Bukit Timah Plaza",
-            "address": "No.1 Jln Anak Bukit #B1-01 & #B2-01 Bukit Timah Plaza, 588996",
+            "name": "FairPrice Finest Bukit Timah Plaza",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.3387,
             "lng": 103.7788
           },
           {
-            "name": "FairPrice Dunearn Village",
-            "address": "896 Dunearn Rd, #02-01, (589472)",
-            "hours": "Mon - Sun: 08:00 AM - 11:00 PM",
+            "name": "FairPrice Finest Coronation Plaza",
+            "address": "",
+            "hours": "08:00 AM - 11:00 PM",
             "is24h": false,
-            "lat": 1.3367,
-            "lng": 103.7836
+            "lat": 1.3239,
+            "lng": 103.8099
           }
         ],
         "ewaste": [
@@ -1595,18 +1595,18 @@
         "textile": [
           {
             "name": "Raffles Girls’ Primary School (SG0332)",
-            "address": "Outside the school gate",
-            "lat": 1.330407,
-            "lng": 103.806627
+            "address": "",
+            "lat": 1.330415,
+            "lng": 103.806626
           }
         ],
         "donation": []
       },
       "ranks": {
         "totalPoints": 28,
-        "returnPoints": 26,
-        "bcrsDensity": 30,
-        "bcrsProximity": 22,
+        "returnPoints": 27,
+        "bcrsDensity": 31,
+        "bcrsProximity": 25,
         "ewasteIctProximity": 22
       }
     },
@@ -1621,8 +1621,8 @@
       "areaKm2": 6.12,
       "counts": {
         "blueBins": 638,
-        "returnPoints": 52,
-        "returnPoints24h": 46,
+        "returnPoints": 57,
+        "returnPoints24h": 45,
         "ewaste": 22,
         "ewasteIct": 11,
         "ewasteBattery": 21,
@@ -1630,24 +1630,24 @@
         "ewasteAllRegulated": 0,
         "textile": 8,
         "donation": 0,
-        "total": 720
+        "total": 725
       },
       "rates": {
-        "returnPoints24hPct": 88.5,
+        "returnPoints24hPct": 78.9,
         "ewasteIctPct": 50.0,
         "blueBinsPerKm2": 104.2,
-        "returnPointsPerKm2": 8.5,
+        "returnPointsPerKm2": 9.31,
         "ewastePerKm2": 3.59,
-        "totalPerKm2": 117.6
+        "totalPerKm2": 118.5
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 638,
-        "medianBcrsM": 117,
-        "p90BcrsM": 238,
-        "bcrsWithin400mPct": 99.4,
+        "medianBcrsM": 113,
+        "p90BcrsM": 211,
+        "bcrsWithin400mPct": 100.0,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 119,
+        "medianBcrs24hM": 121,
         "bcrs24hWithin800mPct": 100.0,
         "medianEwasteM": 292,
         "medianEwasteIctM": 367,
@@ -1658,16 +1658,8 @@
       "samples": {
         "returnPoints": [
           {
-            "name": "112 Teck Whye Ln",
-            "address": "112 Teck Whye Ln, 680112",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.377645,
-            "lng": 103.752334
-          },
-          {
             "name": "137 Teck Whye Ln",
-            "address": "137 Teck Whye Ln, 680137",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.379964,
@@ -1675,7 +1667,7 @@
           },
           {
             "name": "15 Teck Whye Ln",
-            "address": "15 Teck Whye Ln, 680015",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.379105,
@@ -1683,7 +1675,7 @@
           },
           {
             "name": "164 Jln Teck Whye",
-            "address": "164 Jln Teck Whye, 680164",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.38131,
@@ -1691,7 +1683,7 @@
           },
           {
             "name": "219 Choa Chu Kang Central",
-            "address": "219 Choa Chu Kang Central, 680219",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.38274,
@@ -1699,7 +1691,7 @@
           },
           {
             "name": "230 Choa Chu Kang Central",
-            "address": "230 Choa Chu Kang Central, 680230",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.380357,
@@ -1707,7 +1699,7 @@
           },
           {
             "name": "234 Choa Chu Kang Central",
-            "address": "234 Choa Chu Kang Central, 680234",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.380196,
@@ -1715,11 +1707,19 @@
           },
           {
             "name": "274 Choa Chu Kang Ave 2",
-            "address": "274 Choa Chu Kang Ave 2, 680274",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.37937,
             "lng": 103.74282
+          },
+          {
+            "name": "276 Choa Chu Kang Ave 2, Singapore 680276",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.379531,
+            "lng": 103.744454
           }
         ],
         "ewaste": [
@@ -1791,37 +1791,37 @@
         "textile": [
           {
             "name": "343 Choa Chu Kang Loop (SG0565)",
-            "address": "Void deck, near playground",
+            "address": "",
             "lat": 1.383537,
             "lng": 103.745623
           },
           {
             "name": "351 Choa Chu Kang Central (SG0591)",
-            "address": "Void deck, near round stone chair",
+            "address": "",
             "lat": 1.383527,
             "lng": 103.743075
           },
           {
             "name": "425 Choa Chu Kang Ave 4 (SG0502)",
-            "address": "Near carpark entrance",
+            "address": "",
             "lat": 1.38123,
             "lng": 103.739459
           },
           {
             "name": "458 Choa Chu Kang Ave 4 (SG0582)",
-            "address": "Near bus stop",
+            "address": "",
             "lat": 1.37812,
             "lng": 103.736142
           },
           {
             "name": "464 Choa Chu Kang Ave 4 (SG0592)",
-            "address": "Near bus stop",
+            "address": "",
             "lat": 1.376871,
             "lng": 103.735843
           },
           {
             "name": "818 Keat Hong Link (SG0554)",
-            "address": "Bin is located behind McDonald's Keat Hong",
+            "address": "",
             "lat": 1.377933,
             "lng": 103.749402
           }
@@ -1830,9 +1830,9 @@
       },
       "ranks": {
         "totalPoints": 9,
-        "returnPoints": 9,
-        "bcrsDensity": 1,
-        "bcrsProximity": 12,
+        "returnPoints": 11,
+        "bcrsDensity": 2,
+        "bcrsProximity": 13,
         "ewasteIctProximity": 15
       }
     },
@@ -1847,7 +1847,7 @@
       "areaKm2": 9.52,
       "counts": {
         "blueBins": 256,
-        "returnPoints": 32,
+        "returnPoints": 33,
         "returnPoints24h": 19,
         "ewaste": 13,
         "ewasteIct": 6,
@@ -1856,20 +1856,20 @@
         "ewasteAllRegulated": 0,
         "textile": 8,
         "donation": 0,
-        "total": 309
+        "total": 310
       },
       "rates": {
-        "returnPoints24hPct": 59.4,
+        "returnPoints24hPct": 57.6,
         "ewasteIctPct": 46.2,
         "blueBinsPerKm2": 26.9,
-        "returnPointsPerKm2": 3.36,
+        "returnPointsPerKm2": 3.47,
         "ewastePerKm2": 1.37,
-        "totalPerKm2": 32.5
+        "totalPerKm2": 32.6
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 256,
-        "medianBcrsM": 111,
+        "medianBcrsM": 104,
         "p90BcrsM": 226,
         "bcrsWithin400mPct": 99.6,
         "bcrsWithin800mPct": 100.0,
@@ -1885,7 +1885,7 @@
         "returnPoints": [
           {
             "name": "103 Clementi Street 14",
-            "address": "103 Clementi Street 14, 120103",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.32268,
@@ -1893,7 +1893,7 @@
           },
           {
             "name": "113 Clementi Street 13",
-            "address": "113 Clementi Street 13, 120113",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.323472,
@@ -1901,7 +1901,7 @@
           },
           {
             "name": "204 Clementi Ave 6, Singapore 120204",
-            "address": "204 Clementi Ave 6, 120204",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.321002,
@@ -1909,7 +1909,7 @@
           },
           {
             "name": "306 Clementi Ave 4",
-            "address": "306 Clementi Ave 4, 120306",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.321496,
@@ -1917,7 +1917,7 @@
           },
           {
             "name": "311B Clementi Ave 4",
-            "address": "311B Clementi Ave 4, 122311",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.319451,
@@ -1925,7 +1925,7 @@
           },
           {
             "name": "319 Clementi Ave 4",
-            "address": "319 Clementi Ave 4, 120319",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.317501,
@@ -1933,7 +1933,7 @@
           },
           {
             "name": "326 Clementi Ave 5",
-            "address": "326 Clementi Ave 5 , 120326",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.314475,
@@ -1941,7 +1941,7 @@
           },
           {
             "name": "330 Clementi Ave 2",
-            "address": "330 Clementi Ave 2, 120330",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.313743,
@@ -2023,19 +2023,19 @@
           },
           {
             "name": "512 West Coast Drive (SG0497)",
-            "address": "near Lift C / bus stop linkway",
+            "address": "",
             "lat": 1.309999,
             "lng": 103.760169
           },
           {
             "name": "601 Clementi West Street 1 (SG0390)",
-            "address": "Void deck, near Lift D/Switch Room 1",
+            "address": "",
             "lat": 1.304785,
             "lng": 103.765178
           },
           {
             "name": "708 Clementi West Street 2 (SG0493)",
-            "address": "Void deck, near lift B",
+            "address": "",
             "lat": 1.305726,
             "lng": 103.762106
           },
@@ -2047,7 +2047,7 @@
           },
           {
             "name": "Ayer Rajah Market (SG0379)",
-            "address": "Near NTUC",
+            "address": "",
             "lat": 1.311799,
             "lng": 103.759093
           }
@@ -2055,10 +2055,10 @@
         "donation": []
       },
       "ranks": {
-        "totalPoints": 22,
-        "returnPoints": 18,
-        "bcrsDensity": 15,
-        "bcrsProximity": 9,
+        "totalPoints": 23,
+        "returnPoints": 20,
+        "bcrsDensity": 18,
+        "bcrsProximity": 7,
         "ewasteIctProximity": 19
       }
     },
@@ -2073,8 +2073,8 @@
       "areaKm2": 9.64,
       "counts": {
         "blueBins": 346,
-        "returnPoints": 64,
-        "returnPoints24h": 44,
+        "returnPoints": 61,
+        "returnPoints24h": 45,
         "ewaste": 25,
         "ewasteIct": 9,
         "ewasteBattery": 22,
@@ -2082,52 +2082,44 @@
         "ewasteAllRegulated": 0,
         "textile": 9,
         "donation": 4,
-        "total": 448
+        "total": 445
       },
       "rates": {
-        "returnPoints24hPct": 68.8,
+        "returnPoints24hPct": 73.8,
         "ewasteIctPct": 36.0,
         "blueBinsPerKm2": 35.9,
-        "returnPointsPerKm2": 6.64,
+        "returnPointsPerKm2": 6.33,
         "ewastePerKm2": 2.59,
-        "totalPerKm2": 46.5
+        "totalPerKm2": 46.2
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 346,
-        "medianBcrsM": 101,
-        "p90BcrsM": 201,
+        "medianBcrsM": 105,
+        "p90BcrsM": 211,
         "bcrsWithin400mPct": 99.7,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 120,
+        "medianBcrs24hM": 124,
         "bcrs24hWithin800mPct": 100.0,
         "medianEwasteM": 337,
         "medianEwasteIctM": 603,
         "ewasteIctWithin800mPct": 66.5,
-        "medianTextileM": 250,
+        "medianTextileM": 253,
         "textileWithin800mPct": 98.0
       },
       "samples": {
         "returnPoints": [
           {
-            "name": "117 Aljunied Ave 2 Market & Food Centre",
-            "address": "117 Aljunied Ave 2, 380117",
-            "hours": "Check site hours",
-            "is24h": false,
-            "lat": 1.320963,
-            "lng": 103.8869
-          },
-          {
             "name": "79/79A Circuit Road Hawker Centre",
-            "address": "Block 79/79A Circuit Rd, 370079",
-            "hours": "Check site hours",
-            "is24h": false,
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
             "lat": 1.326161,
             "lng": 103.885112
           },
           {
             "name": "80 Circuit Road Market and Food Centre",
-            "address": "80 Circuit Road, 370080",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.327908,
@@ -2135,7 +2127,7 @@
           },
           {
             "name": "Blk 1, Pine Close",
-            "address": "Blk 1, Pine Close, 390001",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.308194,
@@ -2143,15 +2135,15 @@
           },
           {
             "name": "Blk 10, Pine Close",
-            "address": "Blk 10, Pine Close, 391010",
-            "hours": "Check site hours",
-            "is24h": false,
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
             "lat": 1.30917,
             "lng": 103.882149
           },
           {
             "name": "Blk 105, Aljunied Crescent",
-            "address": "Blk 105, Aljunied Crescent, 380105",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.31947,
@@ -2159,7 +2151,7 @@
           },
           {
             "name": "Blk 109, Aljunied Crescent",
-            "address": "Blk 109, Aljunied Crescent, 380109",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.319491,
@@ -2167,11 +2159,19 @@
           },
           {
             "name": "Blk 11, Haig Road",
-            "address": "Blk 11, Haig Road, 430011",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.314847,
             "lng": 103.896627
+          },
+          {
+            "name": "Blk 12, Pine Close",
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
+            "lat": 1.308549,
+            "lng": 103.88224
           }
         ],
         "ewaste": [
@@ -2243,13 +2243,13 @@
         "textile": [
           {
             "name": "120 Geylang East Central (SG0302)",
-            "address": "Near to lift E beside drop off point",
+            "address": "",
             "lat": 1.318217,
             "lng": 103.88475
           },
           {
             "name": "13 Haig Road (SG0313)",
-            "address": "Next to SG recycle machine",
+            "address": "",
             "lat": 1.315093,
             "lng": 103.895319
           },
@@ -2311,9 +2311,9 @@
       },
       "ranks": {
         "totalPoints": 17,
-        "returnPoints": 7,
-        "bcrsDensity": 4,
-        "bcrsProximity": 6,
+        "returnPoints": 9,
+        "bcrsDensity": 5,
+        "bcrsProximity": 9,
         "ewasteIctProximity": 29
       }
     },
@@ -2328,8 +2328,8 @@
       "areaKm2": 13.93,
       "counts": {
         "blueBins": 678,
-        "returnPoints": 47,
-        "returnPoints24h": 32,
+        "returnPoints": 63,
+        "returnPoints24h": 33,
         "ewaste": 22,
         "ewasteIct": 11,
         "ewasteBattery": 22,
@@ -2337,24 +2337,24 @@
         "ewasteAllRegulated": 0,
         "textile": 23,
         "donation": 1,
-        "total": 771
+        "total": 787
       },
       "rates": {
-        "returnPoints24hPct": 68.1,
+        "returnPoints24hPct": 52.4,
         "ewasteIctPct": 50.0,
         "blueBinsPerKm2": 48.7,
-        "returnPointsPerKm2": 3.37,
+        "returnPointsPerKm2": 4.52,
         "ewastePerKm2": 1.58,
-        "totalPerKm2": 55.3
+        "totalPerKm2": 56.5
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 678,
-        "medianBcrsM": 131,
-        "p90BcrsM": 247,
-        "bcrsWithin400mPct": 99.0,
+        "medianBcrsM": 116,
+        "p90BcrsM": 220,
+        "bcrsWithin400mPct": 99.4,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 161,
+        "medianBcrs24hM": 159,
         "bcrs24hWithin800mPct": 100.0,
         "medianEwasteM": 285,
         "medianEwasteIctM": 387,
@@ -2366,15 +2366,15 @@
         "returnPoints": [
           {
             "name": "Blk 648 Hougang Ave 8",
-            "address": "Blk 648 Hougang Ave 8, 530648",
-            "hours": "Check site hours",
-            "is24h": false,
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
             "lat": 1.372214,
             "lng": 103.879874
           },
           {
             "name": "Block 129 Lorong Ah Soo",
-            "address": "129 Lorong Ah Soo, 530129",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.351523,
@@ -2382,15 +2382,23 @@
           },
           {
             "name": "Block 174B Hougang Avenue 1",
-            "address": "174B Hougang Avenue 1, 532174",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.349563,
             "lng": 103.8892
           },
           {
+            "name": "Block 2 Defu Lane 10",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.358599,
+            "lng": 103.893905
+          },
+          {
             "name": "Block 22 Hougang Avenue 3",
-            "address": "22 Hougang Avenue 3, 530022",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.36427,
@@ -2398,35 +2406,27 @@
           },
           {
             "name": "Block 236 Hougang Avenue 1",
-            "address": "236 Hougang Avenue 1, 530236",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.35783,
             "lng": 103.8889
           },
           {
-            "name": "Block 302 Hougang Avenue 5",
-            "address": "302 Hougang Avenue 5, 530302",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.368499,
-            "lng": 103.894358
+            "name": "Block 24 Hougang Avenue 3",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.365447,
+            "lng": 103.892271
           },
           {
-            "name": "Block 336 Hougang Avenue 7",
-            "address": "336 Hougang Avenue 7, 530336",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.369362,
-            "lng": 103.8982
-          },
-          {
-            "name": "Block 444 Hougang Avenue 8",
-            "address": "444 Hougang Ave 8, 530444",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.379501,
-            "lng": 103.893865
+            "name": "Block 240 Hougang Street 22",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.356422,
+            "lng": 103.890651
           }
         ],
         "ewaste": [
@@ -2498,37 +2498,37 @@
         "textile": [
           {
             "name": "110 Hougang Ave 1 (SG0046)",
-            "address": "Void deck, next to sitting area",
+            "address": "",
             "lat": 1.354766,
             "lng": 103.889583
           },
           {
             "name": "129 Lorong Ah Soo (SG0056)",
-            "address": "Void deck, opposite letterboxes",
+            "address": "",
             "lat": 1.351509,
             "lng": 103.887711
           },
           {
             "name": "145 Lorong Ah Soo (SG0036)",
-            "address": "Void deck, next to parcel delivery lockers",
+            "address": "",
             "lat": 1.351453,
             "lng": 103.882972
           },
           {
             "name": "22 Hougang Avenue 3 (SG0051)",
-            "address": "Void deck, next to tables",
+            "address": "",
             "lat": 1.364271,
-            "lng": 103.89047
+            "lng": 103.890472
           },
           {
             "name": "231 Hougang St 21 (SG0048)",
-            "address": "Open hall",
+            "address": "",
             "lat": 1.358415,
             "lng": 103.887862
           },
           {
             "name": "409 Hougang Ave 10 (Gable End) (SG0054)",
-            "address": "Gable end of the block facing Blk 404",
+            "address": "",
             "lat": 1.373778,
             "lng": 103.895029
           }
@@ -2544,10 +2544,10 @@
         ]
       },
       "ranks": {
-        "totalPoints": 8,
-        "returnPoints": 11,
-        "bcrsDensity": 14,
-        "bcrsProximity": 17,
+        "totalPoints": 7,
+        "returnPoints": 7,
+        "bcrsDensity": 13,
+        "bcrsProximity": 14,
         "ewasteIctProximity": 18
       }
     },
@@ -2562,7 +2562,7 @@
       "areaKm2": 17.87,
       "counts": {
         "blueBins": 282,
-        "returnPoints": 28,
+        "returnPoints": 38,
         "returnPoints24h": 11,
         "ewaste": 21,
         "ewasteIct": 15,
@@ -2571,25 +2571,25 @@
         "ewasteAllRegulated": 0,
         "textile": 8,
         "donation": 5,
-        "total": 344
+        "total": 354
       },
       "rates": {
-        "returnPoints24hPct": 39.3,
+        "returnPoints24hPct": 28.9,
         "ewasteIctPct": 71.4,
         "blueBinsPerKm2": 15.8,
-        "returnPointsPerKm2": 1.57,
+        "returnPointsPerKm2": 2.13,
         "ewastePerKm2": 1.18,
-        "totalPerKm2": 19.3
+        "totalPerKm2": 19.8
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 282,
-        "medianBcrsM": 158,
-        "p90BcrsM": 289,
-        "bcrsWithin400mPct": 98.9,
+        "medianBcrsM": 116,
+        "p90BcrsM": 201,
+        "bcrsWithin400mPct": 100.0,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 292,
-        "bcrs24hWithin800mPct": 74.8,
+        "medianBcrs24hM": 225,
+        "bcrs24hWithin800mPct": 92.9,
         "medianEwasteM": 387,
         "medianEwasteIctM": 645,
         "ewasteIctWithin800mPct": 69.9,
@@ -2599,68 +2599,68 @@
       "samples": {
         "returnPoints": [
           {
+            "name": "102 Jurong East St 13, Singapore 600102",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.336102,
+            "lng": 103.738382
+          },
+          {
+            "name": "112 Jurong East Street 13, Singapore 600112",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.33925,
+            "lng": 103.735914
+          },
+          {
+            "name": "204 Jurong East Street 21, Singapore 600204",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.337389,
+            "lng": 103.741493
+          },
+          {
             "name": "214 Jurong East Street 21",
-            "address": "214 Jurong East Street 21, 600214",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.33928,
             "lng": 103.73894
           },
           {
+            "name": "221A Jurong East Street 21, Singapore 601221",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.340682,
+            "lng": 103.736333
+          },
+          {
+            "name": "234 Jurong East Street 21, Singapore 600234",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.339867,
+            "lng": 103.741772
+          },
+          {
+            "name": "241 Jurong East Street 21, Singapore 600241",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.341497,
+            "lng": 103.743145
+          },
+          {
             "name": "252 Jurong East Street 24",
-            "address": "252 Jurong East St 24, Singapore 600252",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.343079,
             "lng": 103.738221
-          },
-          {
-            "name": "288C Jurong East Street 21",
-            "address": "288C Jurong East Street 21, 603288",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.339725,
-            "lng": 103.743636
-          },
-          {
-            "name": "308 Jurong East Street 32",
-            "address": "308 Jurong East Street 32, 600308",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.34732,
-            "lng": 103.734449
-          },
-          {
-            "name": "316 Jurong East Street 32",
-            "address": "316 Jurong East Street 32, 600316",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.34705,
-            "lng": 103.73216
-          },
-          {
-            "name": "317 Jurong East Street 31",
-            "address": "317 Jurong East Street 31, 600317",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.34687,
-            "lng": 103.73124
-          },
-          {
-            "name": "320 Jurong East Street 31",
-            "address": "320 Jurong East Street 31, 600320",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.348439,
-            "lng": 103.731003
-          },
-          {
-            "name": "325 Jurong East Street 31",
-            "address": "325 Jurong East Street 31, 600325",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.34881,
-            "lng": 103.72894
           }
         ],
         "ewaste": [
@@ -2762,7 +2762,7 @@
           },
           {
             "name": "Jem (SG0328)",
-            "address": "B2 near the downward slope travelator to the carpark",
+            "address": "",
             "lat": 1.333132,
             "lng": 103.743516
           }
@@ -2807,9 +2807,9 @@
       },
       "ranks": {
         "totalPoints": 19,
-        "returnPoints": 20,
-        "bcrsDensity": 27,
-        "bcrsProximity": 26,
+        "returnPoints": 19,
+        "bcrsDensity": 25,
+        "bcrsProximity": 15,
         "ewasteIctProximity": 30
       }
     },
@@ -2824,7 +2824,7 @@
       "areaKm2": 14.68,
       "counts": {
         "blueBins": 905,
-        "returnPoints": 72,
+        "returnPoints": 80,
         "returnPoints24h": 53,
         "ewaste": 31,
         "ewasteIct": 17,
@@ -2833,36 +2833,36 @@
         "ewasteAllRegulated": 0,
         "textile": 28,
         "donation": 1,
-        "total": 1037
+        "total": 1045
       },
       "rates": {
-        "returnPoints24hPct": 73.6,
+        "returnPoints24hPct": 66.2,
         "ewasteIctPct": 54.8,
         "blueBinsPerKm2": 61.6,
-        "returnPointsPerKm2": 4.9,
+        "returnPointsPerKm2": 5.45,
         "ewastePerKm2": 2.11,
-        "totalPerKm2": 70.6
+        "totalPerKm2": 71.2
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 905,
-        "medianBcrsM": 125,
-        "p90BcrsM": 256,
-        "bcrsWithin400mPct": 98.0,
+        "medianBcrsM": 117,
+        "p90BcrsM": 210,
+        "bcrsWithin400mPct": 100.0,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 150,
+        "medianBcrs24hM": 145,
         "bcrs24hWithin800mPct": 100.0,
         "medianEwasteM": 264,
         "medianEwasteIctM": 340,
         "ewasteIctWithin800mPct": 91.3,
-        "medianTextileM": 211,
+        "medianTextileM": 210,
         "textileWithin800mPct": 99.9
       },
       "samples": {
         "returnPoints": [
           {
             "name": "115A Ho Ching Rd",
-            "address": "115A Ho Ching Rd, 611115",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.33435,
@@ -2870,7 +2870,7 @@
           },
           {
             "name": "140 Corporation Drive",
-            "address": "140 Corporation Drive, 610140",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.32686,
@@ -2878,7 +2878,7 @@
           },
           {
             "name": "153 Yung Ho Rd",
-            "address": "153 Yung Ho Rd, 610153",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.32756,
@@ -2886,7 +2886,7 @@
           },
           {
             "name": "183C Boon Lay Avenue",
-            "address": "183C Boon Lay Avenue, 643183",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.348694,
@@ -2894,7 +2894,7 @@
           },
           {
             "name": "184 Yung Sheng Rd",
-            "address": "184 Yung Sheng Rd, 610184",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.33336,
@@ -2902,7 +2902,7 @@
           },
           {
             "name": "190 Boon Lay Dr",
-            "address": "190 Boon Lay Dr, 640190",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.345153,
@@ -2910,7 +2910,7 @@
           },
           {
             "name": "196B Boon Lay Drive",
-            "address": "196B Boon Lay Drive, 642196",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.34291,
@@ -2918,7 +2918,7 @@
           },
           {
             "name": "207 Boon Lay Place",
-            "address": "207 Boon Lay Place, 640207",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.346683,
@@ -3005,6 +3005,12 @@
             "lng": 103.71399
           },
           {
+            "name": "218A Boon Lay View (SG0396)",
+            "address": "",
+            "lat": 1.35001,
+            "lng": 103.710439
+          },
+          {
             "name": "221 Boon Lay Place (SG0525)",
             "address": "",
             "lat": 1.346208,
@@ -3012,21 +3018,15 @@
           },
           {
             "name": "276B Jurong West Ave 3 (SG0449)",
-            "address": "Void deck, near letter box",
+            "address": "",
             "lat": 1.3527,
             "lng": 103.704475
           },
           {
             "name": "353 Kang Chin Road (SG0286)",
-            "address": "Void deck nearby RC Centre and seating area and linkway to Blk 354 Kang Ching Rd",
+            "address": "",
             "lat": 1.339711,
             "lng": 103.720799
-          },
-          {
-            "name": "425 Jurong West Ave 1 (SG0292)",
-            "address": "",
-            "lat": 1.351065,
-            "lng": 103.724165
           }
         ],
         "donation": [
@@ -3042,8 +3042,8 @@
       "ranks": {
         "totalPoints": 2,
         "returnPoints": 4,
-        "bcrsDensity": 10,
-        "bcrsProximity": 14,
+        "bcrsDensity": 9,
+        "bcrsProximity": 18,
         "ewasteIctProximity": 11
       }
     },
@@ -3058,45 +3058,45 @@
       "areaKm2": 8.58,
       "counts": {
         "blueBins": 274,
-        "returnPoints": 28,
-        "returnPoints24h": 13,
+        "returnPoints": 31,
+        "returnPoints24h": 16,
         "ewaste": 20,
         "ewasteIct": 9,
         "ewasteBattery": 20,
         "ewasteLamp": 18,
         "ewasteAllRegulated": 0,
-        "textile": 7,
+        "textile": 6,
         "donation": 2,
-        "total": 331
+        "total": 333
       },
       "rates": {
-        "returnPoints24hPct": 46.4,
+        "returnPoints24hPct": 51.6,
         "ewasteIctPct": 45.0,
         "blueBinsPerKm2": 31.9,
-        "returnPointsPerKm2": 3.26,
+        "returnPointsPerKm2": 3.61,
         "ewastePerKm2": 2.33,
-        "totalPerKm2": 38.6
+        "totalPerKm2": 38.8
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 274,
-        "medianBcrsM": 143,
-        "p90BcrsM": 261,
+        "medianBcrsM": 131,
+        "p90BcrsM": 237,
         "bcrsWithin400mPct": 99.3,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 203,
+        "medianBcrs24hM": 179,
         "bcrs24hWithin800mPct": 100.0,
         "medianEwasteM": 262,
         "medianEwasteIctM": 533,
         "ewasteIctWithin800mPct": 85.0,
-        "medianTextileM": 619,
-        "textileWithin800mPct": 77.4
+        "medianTextileM": 710,
+        "textileWithin800mPct": 60.6
       },
       "samples": {
         "returnPoints": [
           {
             "name": "Bendemeer Market and Food Centre",
-            "address": "29 Bendemeer Rd, 330029",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.31911,
@@ -3104,7 +3104,7 @@
           },
           {
             "name": "Blk 1, Kampong Kayu Rd",
-            "address": "Blk 1, Kampong Kayu Rd, 431001",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.303625,
@@ -3112,39 +3112,31 @@
           },
           {
             "name": "Blk 12 Kampong Arang Rd",
-            "address": "Blk 12 Kampong Arang Rd, 431012",
-            "hours": "Check site hours",
-            "is24h": false,
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
             "lat": 1.300841,
             "lng": 103.883721
           },
           {
             "name": "Blk 17 Upper Boon Keng Market and Food Centre",
-            "address": "17 Upper Boon Keng Road, 380017",
-            "hours": "Check site hours",
-            "is24h": false,
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
             "lat": 1.314861,
             "lng": 103.871653
           },
           {
-            "name": "Blk 4A Jalan Batu Hawker Centre",
-            "address": "4A Jalan Batu, 432004",
-            "hours": "Check site hours",
-            "is24h": false,
-            "lat": 1.302627,
-            "lng": 103.8839
-          },
-          {
             "name": "Blk 69 Geylang Bahru Market and Food Centre",
-            "address": "69 Geylang Bahru, 330069",
-            "hours": "Check site hours",
-            "is24h": false,
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
             "lat": 1.321556,
             "lng": 103.870089
           },
           {
             "name": "Block 12 Farrer Park Road",
-            "address": "12 Farrer Park rd, 210012",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.312127,
@@ -3152,11 +3144,19 @@
           },
           {
             "name": "Block 120 McNair Road",
-            "address": "120 Mcnair road, 320120",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.319359,
             "lng": 103.856844
+          },
+          {
+            "name": "Block 22 Saint George's Road",
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
+            "lat": 1.325236,
+            "lng": 103.862439
           }
         ],
         "ewaste": [
@@ -3234,31 +3234,31 @@
           },
           {
             "name": "68 Geylang Bahru (SG0357)",
-            "address": "Sustainability Zone Geylang Bahru",
+            "address": "",
             "lat": 1.32215,
             "lng": 103.870138
           },
           {
             "name": "Decathlon Singapore Lab (Kallang) (SG0593)",
-            "address": "Outside the store, at the side entrance, besides the sports zones",
-            "lat": 1.304459,
-            "lng": 103.882454
+            "address": "",
+            "lat": 1.304293,
+            "lng": 103.882372
           },
           {
             "name": "Farrer Park Gardens (SG0370)",
-            "address": "Void deck",
-            "lat": 1.313721,
-            "lng": 103.850832
+            "address": "",
+            "lat": 1.313722,
+            "lng": 103.85083
           },
           {
             "name": "Our Green Hub (SG0010)",
-            "address": "Our Green Hub - void deck, next to Eco Snakes & Ladders",
+            "address": "",
             "lat": 1.315593,
             "lng": 103.848826
           },
           {
             "name": "PAssion Wave @ Marina Bay (SG0170)",
-            "address": "Inside PAssion Wave office",
+            "address": "",
             "lat": 1.295001,
             "lng": 103.86681
           }
@@ -3282,8 +3282,8 @@
       },
       "ranks": {
         "totalPoints": 20,
-        "returnPoints": 19,
-        "bcrsDensity": 18,
+        "returnPoints": 21,
+        "bcrsDensity": 16,
         "bcrsProximity": 23,
         "ewasteIctProximity": 26
       }
@@ -3299,8 +3299,8 @@
       "areaKm2": 6.13,
       "counts": {
         "blueBins": 80,
-        "returnPoints": 18,
-        "returnPoints24h": 6,
+        "returnPoints": 19,
+        "returnPoints24h": 9,
         "ewaste": 13,
         "ewasteIct": 9,
         "ewasteBattery": 13,
@@ -3308,15 +3308,15 @@
         "ewasteAllRegulated": 0,
         "textile": 4,
         "donation": 0,
-        "total": 115
+        "total": 116
       },
       "rates": {
-        "returnPoints24hPct": 33.3,
+        "returnPoints24hPct": 47.4,
         "ewasteIctPct": 69.2,
         "blueBinsPerKm2": 13.1,
-        "returnPointsPerKm2": 2.94,
+        "returnPointsPerKm2": 3.1,
         "ewastePerKm2": 2.12,
-        "totalPerKm2": 18.8
+        "totalPerKm2": 18.9
       },
       "proximity": {
         "anchorMode": "blue_bins",
@@ -3325,7 +3325,7 @@
         "p90BcrsM": 203,
         "bcrsWithin400mPct": 100.0,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 134,
+        "medianBcrs24hM": 113,
         "bcrs24hWithin800mPct": 100.0,
         "medianEwasteM": 200,
         "medianEwasteIctM": 205,
@@ -3337,15 +3337,15 @@
         "returnPoints": [
           {
             "name": "50A Marine Terrace Hawker Centre",
-            "address": "50A Marine Terrace, 441050",
-            "hours": "Check site hours",
-            "is24h": false,
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
             "lat": 1.306019,
             "lng": 103.9157
           },
           {
             "name": "84 Marine Parade Central Market and Food Centre",
-            "address": "84 Marine Parade Central, 440084",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.302495,
@@ -3353,7 +3353,7 @@
           },
           {
             "name": "Blk 30, Marine Crescent",
-            "address": "Blk 30, Marine Crescent, 440030",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.30417,
@@ -3361,7 +3361,7 @@
           },
           {
             "name": "Blk 4, Marine Ter",
-            "address": "Blk 4, Marine Ter, 440004",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.305155,
@@ -3369,7 +3369,7 @@
           },
           {
             "name": "Blk 47, Marine Crescent",
-            "address": "Blk 47, Marine Crescent, 440047",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.305716,
@@ -3377,7 +3377,7 @@
           },
           {
             "name": "Blk 55, Marine Ter",
-            "address": "Blk 55, Marine Ter, 440055",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.305427,
@@ -3385,15 +3385,15 @@
           },
           {
             "name": "Blk 60, Marine Drive",
-            "address": "Blk 60, Marine Drive, 440060",
-            "hours": "Check site hours",
-            "is24h": false,
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
             "lat": 1.303423,
             "lng": 103.908588
           },
           {
             "name": "Blk 64, Marine Drive",
-            "address": "Blk 64, Marine Drive, 440064",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.301955,
@@ -3475,19 +3475,19 @@
           },
           {
             "name": "50 Marine Terrace (SG0367)",
-            "address": "Outside main office next to E-Waste Recycle bin",
+            "address": "",
             "lat": 1.305147,
             "lng": 103.915754
           },
           {
             "name": "67 Marine Drive (SG0304)",
-            "address": "Near the pump room",
+            "address": "",
             "lat": 1.304356,
             "lng": 103.909602
           },
           {
             "name": "Parkway Parade (SG0346)",
-            "address": "Level 4 near #04-01 (Challenger)",
+            "address": "",
             "lat": 1.301058,
             "lng": 103.90528
           }
@@ -3496,7 +3496,7 @@
       },
       "ranks": {
         "totalPoints": 25,
-        "returnPoints": 23,
+        "returnPoints": 24,
         "bcrsDensity": 21,
         "bcrsProximity": 5,
         "ewasteIctProximity": 2
@@ -3551,7 +3551,7 @@
         "returnPoints": [
           {
             "name": "Newton Food Centre",
-            "address": "500 Clemenceau Avenue North, 229495",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.311947,
@@ -3590,7 +3590,7 @@
       "areaKm2": 8.97,
       "counts": {
         "blueBins": 113,
-        "returnPoints": 15,
+        "returnPoints": 17,
         "returnPoints24h": 6,
         "ewaste": 16,
         "ewasteIct": 7,
@@ -3599,21 +3599,21 @@
         "ewasteAllRegulated": 0,
         "textile": 2,
         "donation": 1,
-        "total": 147
+        "total": 149
       },
       "rates": {
-        "returnPoints24hPct": 40.0,
+        "returnPoints24hPct": 35.3,
         "ewasteIctPct": 43.8,
         "blueBinsPerKm2": 12.6,
-        "returnPointsPerKm2": 1.67,
+        "returnPointsPerKm2": 1.9,
         "ewastePerKm2": 1.78,
-        "totalPerKm2": 16.4
+        "totalPerKm2": 16.6
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 113,
-        "medianBcrsM": 173,
-        "p90BcrsM": 300,
+        "medianBcrsM": 150,
+        "p90BcrsM": 291,
         "bcrsWithin400mPct": 98.2,
         "bcrsWithin800mPct": 100.0,
         "medianBcrs24hM": 173,
@@ -3628,7 +3628,7 @@
         "returnPoints": [
           {
             "name": "Adam Road Food Centre",
-            "address": "2 Adam Rd, 289876",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.324244,
@@ -3636,7 +3636,7 @@
           },
           {
             "name": "Block 102 Jalan Rajah",
-            "address": "102 Jln Rajah, 321102",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.328325,
@@ -3644,51 +3644,51 @@
           },
           {
             "name": "Block 113 Whampoa Road",
-            "address": "113 Whampoa Road, 320113",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.325816,
             "lng": 103.857193
           },
           {
+            "name": "Block 18 Jalan Tenteram",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.328049,
+            "lng": 103.86001
+          },
+          {
+            "name": "Block 30 Jalan Bahagia",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.325717,
+            "lng": 103.858219
+          },
+          {
             "name": "Block 93 Whampoa Drive",
-            "address": "93 Whampoa Drive, 320093",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.322233,
             "lng": 103.854838
           },
           {
-            "name": "Cold Storage Chancery Court",
-            "address": "36H Dunearn Road #01 - 44A to #01 - 44D, 309433",
+            "name": "CS Fresh Chancery Court",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.3173,
             "lng": 103.836
           },
           {
-            "name": "Cold Storage Novena Square",
-            "address": "No 238 Thomson Road #01-29, 307683",
-            "hours": "Mon - Sun: 09:00 AM - 10:00 PM",
-            "is24h": false,
-            "lat": 1.319957,
-            "lng": 103.8439
-          },
-          {
-            "name": "Cold Storage United Square",
-            "address": "101 Thomson Road #B1-52, 307591",
-            "hours": "Mon - Sun: 09:00 AM - 10:00 PM",
+            "name": "CS Fresh United Square",
+            "address": "",
+            "hours": "09:00 AM - 10:00 PM",
             "is24h": false,
             "lat": 1.3173,
             "lng": 103.8435
-          },
-          {
-            "name": "Don Don Donki (Square2)",
-            "address": "10 Sinaran Drive, #B1 01-85, 307506",
-            "hours": "Mon - Sun: 09:00 AM - 11:00 PM",
-            "is24h": false,
-            "lat": 1.3207,
-            "lng": 103.8443
           }
         ],
         "ewaste": [
@@ -3760,13 +3760,13 @@
         "textile": [
           {
             "name": "106 Jalan Dusun (SG0366)",
-            "address": "Sustainability Zone",
+            "address": "",
             "lat": 1.328723,
             "lng": 103.844607
           },
           {
             "name": "93 Whampoa Drive (SG0375)",
-            "address": "Sustainability Zone Whampoa",
+            "address": "",
             "lat": 1.322272,
             "lng": 103.854712
           }
@@ -3774,7 +3774,7 @@
         "donation": [
           {
             "name": "H&M - United Square",
-            "address": "101 Thomson RoadUnited Square #01-04",
+            "address": "101 Thomson Road United Square #01-04",
             "accepts": "Clothing",
             "lat": 1.317335,
             "lng": 103.843463
@@ -3784,7 +3784,7 @@
       "ranks": {
         "totalPoints": 24,
         "returnPoints": 25,
-        "bcrsDensity": 26,
+        "bcrsDensity": 27,
         "bcrsProximity": 27,
         "ewasteIctProximity": 8
       }
@@ -3800,8 +3800,8 @@
       "areaKm2": 1.37,
       "counts": {
         "blueBins": 50,
-        "returnPoints": 11,
-        "returnPoints24h": 4,
+        "returnPoints": 14,
+        "returnPoints24h": 6,
         "ewaste": 7,
         "ewasteIct": 4,
         "ewasteBattery": 7,
@@ -3809,24 +3809,24 @@
         "ewasteAllRegulated": 0,
         "textile": 1,
         "donation": 1,
-        "total": 70
+        "total": 73
       },
       "rates": {
-        "returnPoints24hPct": 36.4,
+        "returnPoints24hPct": 42.9,
         "ewasteIctPct": 57.1,
         "blueBinsPerKm2": 36.5,
-        "returnPointsPerKm2": 8.03,
+        "returnPointsPerKm2": 10.22,
         "ewastePerKm2": 5.11,
-        "totalPerKm2": 51.1
+        "totalPerKm2": 53.3
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 50,
-        "medianBcrsM": 91,
-        "p90BcrsM": 188,
+        "medianBcrsM": 71,
+        "p90BcrsM": 121,
         "bcrsWithin400mPct": 100.0,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 158,
+        "medianBcrs24hM": 122,
         "bcrs24hWithin800mPct": 100.0,
         "medianEwasteM": 141,
         "medianEwasteIctM": 188,
@@ -3838,7 +3838,7 @@
         "returnPoints": [
           {
             "name": "Blk 6 Tanjong Pagar Plaza Market and Food Centre",
-            "address": "6 Tanjong Pagar Plaza, 081006",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.276553,
@@ -3846,7 +3846,7 @@
           },
           {
             "name": "Block 11 York Hill",
-            "address": "11 York Hill, 162011",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.287127,
@@ -3854,23 +3854,31 @@
           },
           {
             "name": "Block 8 Tanjong Pagar Plaza",
-            "address": "Block 8 Tanjong Pagar Plaza, 080008",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.27722,
             "lng": 103.84299
           },
           {
+            "name": "Chinatown Complex Market",
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
+            "lat": 1.282411,
+            "lng": 103.843067
+          },
+          {
             "name": "FairPrice Chinatown Point",
-            "address": "133 New Bridge Road #B1-01 Chinatown Point (059413)",
-            "hours": "Mon - Sun: 08:00 AM - 11:00 PM",
+            "address": "",
+            "hours": "08:00 AM - 11:00 PM",
             "is24h": false,
             "lat": 1.2854,
             "lng": 103.845
           },
           {
             "name": "FairPrice Tanjong Pagar",
-            "address": "Block 1 Tanjong Pagar Plaza #01-01, 082001",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.2759,
@@ -3878,7 +3886,7 @@
           },
           {
             "name": "Hong Lim Food Centre and Market",
-            "address": "531A Upper Cross St, 051531",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.285402,
@@ -3886,19 +3894,11 @@
           },
           {
             "name": "Kukoh 21 Food Centre",
-            "address": "1 Jln Kukoh, 161001",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.288286,
             "lng": 103.839885
-          },
-          {
-            "name": "People's Park Food Centre",
-            "address": "32 New Market Rd, 050032",
-            "hours": "Check site hours",
-            "is24h": false,
-            "lat": 1.285051,
-            "lng": 103.842577
           }
         ],
         "ewaste": [
@@ -3962,7 +3962,7 @@
         "textile": [
           {
             "name": "Tanjong Pagar Plaza (SG0012)",
-            "address": "Level 1 plaza area - next to paper recycling machine",
+            "address": "",
             "lat": 1.275991,
             "lng": 103.842517
           }
@@ -3979,9 +3979,9 @@
       },
       "ranks": {
         "totalPoints": 26,
-        "returnPoints": 28,
-        "bcrsDensity": 2,
-        "bcrsProximity": 3,
+        "returnPoints": 26,
+        "bcrsDensity": 1,
+        "bcrsProximity": 1,
         "ewasteIctProximity": 1
       }
     },
@@ -3996,8 +3996,8 @@
       "areaKm2": 15.97,
       "counts": {
         "blueBins": 529,
-        "returnPoints": 65,
-        "returnPoints24h": 53,
+        "returnPoints": 68,
+        "returnPoints24h": 58,
         "ewaste": 16,
         "ewasteIct": 5,
         "ewasteBattery": 15,
@@ -4005,21 +4005,21 @@
         "ewasteAllRegulated": 0,
         "textile": 14,
         "donation": 2,
-        "total": 626
+        "total": 629
       },
       "rates": {
-        "returnPoints24hPct": 81.5,
+        "returnPoints24hPct": 85.3,
         "ewasteIctPct": 31.2,
         "blueBinsPerKm2": 33.1,
-        "returnPointsPerKm2": 4.07,
+        "returnPointsPerKm2": 4.26,
         "ewastePerKm2": 1.0,
-        "totalPerKm2": 39.2
+        "totalPerKm2": 39.4
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 529,
-        "medianBcrsM": 94,
-        "p90BcrsM": 159,
+        "medianBcrsM": 96,
+        "p90BcrsM": 165,
         "bcrsWithin400mPct": 100.0,
         "bcrsWithin800mPct": 100.0,
         "medianBcrs24hM": 96,
@@ -4034,15 +4034,15 @@
         "returnPoints": [
           {
             "name": "ACE SIGNATURE @ LIV CHANGI",
-            "address": "933 Upper Changi Road North, #01-01 to #01-08, 506785",
-            "hours": "Mon - Sun: 07:00 AM - 11:00 PM",
+            "address": "",
+            "hours": "07:00 AM - 11:00 PM",
             "is24h": false,
             "lat": 1.358659,
             "lng": 103.969439
           },
           {
             "name": "Blk 105, Pasir Ris Street 12",
-            "address": "Blk 105, Pasir Ris Street 12, 510105",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.36854,
@@ -4050,7 +4050,7 @@
           },
           {
             "name": "Blk 120, Pasir Ris Street 11",
-            "address": "Blk 120, Pasir Ris Street 11, 510120",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.367294,
@@ -4058,7 +4058,7 @@
           },
           {
             "name": "Blk 132, Pasir Ris Street 11",
-            "address": "Blk 132, Pasir Ris Street 11, 510132",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.366157,
@@ -4066,7 +4066,7 @@
           },
           {
             "name": "Blk 141, Pasir Ris Street 11",
-            "address": "Blk 141, Pasir Ris Street 11, 510141",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.364175,
@@ -4074,7 +4074,7 @@
           },
           {
             "name": "Blk 148, Pasir Ris Street 13",
-            "address": "Blk 148, Pasir Ris Street 13, 510148",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.362083,
@@ -4082,7 +4082,7 @@
           },
           {
             "name": "Blk 160, Pasir Ris Street 13",
-            "address": "Blk 160, Pasir Ris Street 13, 510160",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.364086,
@@ -4090,7 +4090,7 @@
           },
           {
             "name": "Blk 187, Pasir Ris Street 11",
-            "address": "Blk 187, Pasir Ris Street 11, 510187",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.364642,
@@ -4166,7 +4166,7 @@
         "textile": [
           {
             "name": "198 Pasir Ris Street 12 (SG0167)",
-            "address": "Beside White Sand Primary School",
+            "address": "",
             "lat": 1.366867,
             "lng": 103.960225
           },
@@ -4178,25 +4178,25 @@
           },
           {
             "name": "254 Pasir Ris Street 21 (SG0166)",
-            "address": "Void Deck (Subject to relocate)",
+            "address": "",
             "lat": 1.368343,
             "lng": 103.963484
           },
           {
             "name": "426A Pasir Ris Drive 6 (SG0075)",
-            "address": "MPH (Multi Purpose Hall)",
+            "address": "",
             "lat": 1.369989,
             "lng": 103.955668
           },
           {
             "name": "476A Pasir Ris Drive 6 (SG0164)",
-            "address": "Subject to relocate",
-            "lat": 1.375059,
-            "lng": 103.95784
+            "address": "",
+            "lat": 1.375061,
+            "lng": 103.957833
           },
           {
             "name": "517 Pasir Ris Street 52 (SG0165)",
-            "address": "Void Deck near the sheltered linkway",
+            "address": "",
             "lat": 1.374514,
             "lng": 103.94394
           }
@@ -4221,7 +4221,7 @@
       "ranks": {
         "totalPoints": 11,
         "returnPoints": 6,
-        "bcrsDensity": 13,
+        "bcrsDensity": 14,
         "bcrsProximity": 4,
         "ewasteIctProximity": 16
       }
@@ -4237,8 +4237,8 @@
       "areaKm2": 9.37,
       "counts": {
         "blueBins": 674,
-        "returnPoints": 59,
-        "returnPoints24h": 29,
+        "returnPoints": 61,
+        "returnPoints24h": 30,
         "ewaste": 21,
         "ewasteIct": 8,
         "ewasteBattery": 21,
@@ -4246,15 +4246,15 @@
         "ewasteAllRegulated": 0,
         "textile": 19,
         "donation": 0,
-        "total": 773
+        "total": 775
       },
       "rates": {
         "returnPoints24hPct": 49.2,
         "ewasteIctPct": 38.1,
         "blueBinsPerKm2": 71.9,
-        "returnPointsPerKm2": 6.3,
+        "returnPointsPerKm2": 6.51,
         "ewastePerKm2": 2.24,
-        "totalPerKm2": 82.5
+        "totalPerKm2": 82.7
       },
       "proximity": {
         "anchorMode": "blue_bins",
@@ -4275,15 +4275,15 @@
         "returnPoints": [
           {
             "name": "ANG MO SUPERMARKET-639 PUNGGOL DRIVE",
-            "address": "BLK 639 PUNGGOL DRIVE #01-01 SINGAPORE 820639, The Meadows",
-            "hours": "Mon - Sun: 08:00 AM - 10:00 PM",
+            "address": "",
+            "hours": "08:00 AM - 10:00 PM",
             "is24h": false,
             "lat": 1.3994,
             "lng": 103.916
           },
           {
             "name": "Block 103B Edgefield Plains",
-            "address": "103B Edgefield Plains, 822103",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.397823,
@@ -4291,7 +4291,7 @@
           },
           {
             "name": "Block 114 Edgefield Plains",
-            "address": "Block 114 Edgefield Plains, 820114",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.395677,
@@ -4299,7 +4299,7 @@
           },
           {
             "name": "Block 126A Edgedale Plains",
-            "address": "126A Edgedale Plains, 821126",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.394238,
@@ -4307,7 +4307,7 @@
           },
           {
             "name": "Block 134 Edgedale Plains",
-            "address": "Block 134 Edgedale Plains, 820134",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.392853,
@@ -4315,7 +4315,7 @@
           },
           {
             "name": "Block 165A Punggol Central",
-            "address": "Block 165A Punggol Central, 821165",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.394877,
@@ -4323,7 +4323,7 @@
           },
           {
             "name": "Block 168A Punggol East",
-            "address": "Block 168A Punggol East, The Sundial, 821168",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.394747,
@@ -4331,7 +4331,7 @@
           },
           {
             "name": "Block 185 Edgefield Plains",
-            "address": "185 Edgefield Plains, 820185",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.398223,
@@ -4407,37 +4407,37 @@
         "textile": [
           {
             "name": "121A Edgedale Plains (SG0082)",
-            "address": "Void Deck beside parcel delivery locker",
+            "address": "",
             "lat": 1.394106,
             "lng": 103.90839
           },
           {
             "name": "122 Edgedale Plains (SG0085)",
-            "address": "Near the Pre-School",
-            "lat": 1.393795,
-            "lng": 103.908961
+            "address": "",
+            "lat": 1.393849,
+            "lng": 103.908916
           },
           {
             "name": "133 Edgedale Plains (SG0080)",
-            "address": "Void Deck beside parcel delivery locker",
+            "address": "",
             "lat": 1.392839,
             "lng": 103.910506
           },
           {
             "name": "171A Edgedale Plains (SG0076)",
-            "address": "Void Deck facing Punggol Plaza",
+            "address": "",
             "lat": 1.394582,
             "lng": 103.91236
           },
           {
             "name": "196C Punggol Field (SG0081)",
-            "address": "Void Deck near the lift lobby area",
-            "lat": 1.399394,
-            "lng": 103.907443
+            "address": "",
+            "lat": 1.399395,
+            "lng": 103.907452
           },
           {
             "name": "201D Punggol Field (SG0181)",
-            "address": "Located in sheltered walkway",
+            "address": "",
             "lat": 1.399552,
             "lng": 103.903268
           }
@@ -4445,10 +4445,10 @@
         "donation": []
       },
       "ranks": {
-        "totalPoints": 7,
-        "returnPoints": 8,
-        "bcrsDensity": 5,
-        "bcrsProximity": 10,
+        "totalPoints": 8,
+        "returnPoints": 10,
+        "bcrsDensity": 4,
+        "bcrsProximity": 16,
         "ewasteIctProximity": 9
       }
     },
@@ -4463,8 +4463,8 @@
       "areaKm2": 21.68,
       "counts": {
         "blueBins": 373,
-        "returnPoints": 40,
-        "returnPoints24h": 13,
+        "returnPoints": 44,
+        "returnPoints24h": 14,
         "ewaste": 28,
         "ewasteIct": 13,
         "ewasteBattery": 26,
@@ -4472,24 +4472,24 @@
         "ewasteAllRegulated": 0,
         "textile": 11,
         "donation": 10,
-        "total": 462
+        "total": 466
       },
       "rates": {
-        "returnPoints24hPct": 32.5,
+        "returnPoints24hPct": 31.8,
         "ewasteIctPct": 46.4,
         "blueBinsPerKm2": 17.2,
-        "returnPointsPerKm2": 1.85,
+        "returnPointsPerKm2": 2.03,
         "ewastePerKm2": 1.29,
-        "totalPerKm2": 21.3
+        "totalPerKm2": 21.5
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 373,
         "medianBcrsM": 127,
-        "p90BcrsM": 281,
+        "p90BcrsM": 292,
         "bcrsWithin400mPct": 99.5,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 261,
+        "medianBcrs24hM": 246,
         "bcrs24hWithin800mPct": 99.7,
         "medianEwasteM": 276,
         "medianEwasteIctM": 505,
@@ -4501,31 +4501,31 @@
         "returnPoints": [
           {
             "name": "20 Ghim Moh Road Market & Food Centre",
-            "address": "20 Ghim Moh Rd, 270020",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.311134,
             "lng": 103.788212
           },
           {
+            "name": "Biopolis",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.303262,
+            "lng": 103.792314
+          },
+          {
             "name": "Block 1 Dover Rd",
-            "address": "Block 1 Dover Rd, 130001",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.302527,
             "lng": 103.783194
           },
           {
-            "name": "Block 12 Holland Avenue",
-            "address": "12 Holland Avenue, 272012",
-            "hours": "Check site hours",
-            "is24h": false,
-            "lat": 1.30938,
-            "lng": 103.79488
-          },
-          {
             "name": "Block 13 Dover Close East",
-            "address": "Block 13 Dover Cl E, 130013",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.305429,
@@ -4533,7 +4533,7 @@
           },
           {
             "name": "Block 150 Mei Ling St",
-            "address": "Block 150 Mei Ling St, 141150",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.294974,
@@ -4541,7 +4541,7 @@
           },
           {
             "name": "Block 166 Stirling Road",
-            "address": "Block 166 Stirling Road, 140166",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.29095,
@@ -4549,7 +4549,7 @@
           },
           {
             "name": "Block 181 Stirling Rd",
-            "address": "Block 181 Stirling Rd, 141182",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.294165,
@@ -4557,7 +4557,7 @@
           },
           {
             "name": "Block 22 Dover Crescent",
-            "address": "Block 22 Dover Crescent, 133022",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.307074,
@@ -4633,37 +4633,37 @@
         "textile": [
           {
             "name": "21 Ghim Moh Road (SG0472)",
-            "address": "B21 Near POSB ATM",
+            "address": "",
             "lat": 1.310204,
             "lng": 103.788608
           },
           {
             "name": "Clarence Ville (SG0371)",
-            "address": "Void deck",
+            "address": "",
             "lat": 1.292265,
             "lng": 103.814592
           },
           {
             "name": "Commonwealth 16 (SG0209)",
-            "address": "Next to drop-off porch",
+            "address": "",
             "lat": 1.305446,
             "lng": 103.799365
           },
           {
             "name": "Commonwealth View (SG0510)",
-            "address": "Near Sheng Siong and Commonwealth MRT",
+            "address": "",
             "lat": 1.302227,
             "lng": 103.797704
           },
           {
             "name": "Holland Close (SG0205)",
-            "address": "Void deck near to Lift F",
+            "address": "",
             "lat": 1.307193,
             "lng": 103.795469
           },
           {
             "name": "Mei Ling (SG0211)",
-            "address": "Opposite True Way Presbyterian Church",
+            "address": "",
             "lat": 1.294006,
             "lng": 103.805074
           }
@@ -4715,9 +4715,9 @@
       },
       "ranks": {
         "totalPoints": 16,
-        "returnPoints": 16,
-        "bcrsDensity": 25,
-        "bcrsProximity": 16,
+        "returnPoints": 15,
+        "bcrsDensity": 26,
+        "bcrsProximity": 21,
         "ewasteIctProximity": 24
       }
     },
@@ -4769,16 +4769,16 @@
       "samples": {
         "returnPoints": [
           {
-            "name": "Cold Storage New Bahru",
-            "address": "46 Kim Yam Road #01-09, 239351",
-            "hours": "Mon - Sun: 08:30 AM - 10:00 PM",
+            "name": "CS Fresh New Bahru",
+            "address": "",
+            "hours": "08:30 AM - 10:00 PM",
             "is24h": false,
             "lat": 1.2928,
             "lng": 103.8386
           },
           {
             "name": "FairPrice Orchard Grand Court",
-            "address": "131 Killiney Rd #01-01/02/03 Orchard Grand Court, 239571",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.2973,
@@ -4801,7 +4801,7 @@
       "ranks": {
         "totalPoints": 31,
         "returnPoints": 31,
-        "bcrsDensity": 28,
+        "bcrsDensity": 29,
         "bcrsProximity": 29,
         "ewasteIctProximity": 20
       }
@@ -4817,7 +4817,7 @@
       "areaKm2": 1.59,
       "counts": {
         "blueBins": 48,
-        "returnPoints": 12,
+        "returnPoints": 13,
         "returnPoints24h": 3,
         "ewaste": 4,
         "ewasteIct": 2,
@@ -4826,15 +4826,15 @@
         "ewasteAllRegulated": 0,
         "textile": 2,
         "donation": 1,
-        "total": 67
+        "total": 68
       },
       "rates": {
-        "returnPoints24hPct": 25.0,
+        "returnPoints24hPct": 23.1,
         "ewasteIctPct": 50.0,
         "blueBinsPerKm2": 30.2,
-        "returnPointsPerKm2": 7.55,
+        "returnPointsPerKm2": 8.18,
         "ewastePerKm2": 2.52,
-        "totalPerKm2": 42.1
+        "totalPerKm2": 42.8
       },
       "proximity": {
         "anchorMode": "blue_bins",
@@ -4854,8 +4854,16 @@
       "samples": {
         "returnPoints": [
           {
+            "name": "641 Rowell Road, Little India",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.308205,
+            "lng": 103.855088
+          },
+          {
             "name": "672A Klang Lane - Little India",
-            "address": "672A Klang Lane, 211672",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.308503,
@@ -4863,7 +4871,7 @@
           },
           {
             "name": "All India Supermart Pte Ltd",
-            "address": "41 Norris Road, 208282",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.308048,
@@ -4871,7 +4879,7 @@
           },
           {
             "name": "Block 261 Waterloo Street",
-            "address": "261 Waterloo Street, 180261",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.298916,
@@ -4879,7 +4887,7 @@
           },
           {
             "name": "Block 9 Selegie Road",
-            "address": "9 Selegie Road, 180009",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.303366,
@@ -4887,7 +4895,7 @@
           },
           {
             "name": "Cheng Yan Court - 269 Queen Street",
-            "address": "269 Queen St, 180269",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.300995,
@@ -4895,27 +4903,19 @@
           },
           {
             "name": "Lasalle College of the Arts",
-            "address": "1 Mcnally Street, 187940",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.302876,
             "lng": 103.85141
           },
           {
-            "name": "Little India Rowell Rd",
-            "address": "641 Rowell Road, 200641",
+            "name": "Masjid Sultan Mosque",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
-            "lat": 1.308205,
-            "lng": 103.855088
-          },
-          {
-            "name": "Nanyang Academy of Fine Arts",
-            "address": "80 Bencoolen Street, 189655",
-            "hours": "Check site hours",
-            "is24h": false,
-            "lat": 1.299899,
-            "lng": 103.85121
+            "lat": 1.302145,
+            "lng": 103.85936
           }
         ],
         "ewaste": [
@@ -4955,13 +4955,13 @@
         "textile": [
           {
             "name": "Klang Lane (SG0537)",
-            "address": "Void deck",
+            "address": "",
             "lat": 1.308574,
             "lng": 103.85243
           },
           {
             "name": "LASALLE College of the Arts (SG0033)",
-            "address": "Blk C & Blk F",
+            "address": "",
             "lat": 1.302939,
             "lng": 103.851517
           }
@@ -4978,9 +4978,9 @@
       },
       "ranks": {
         "totalPoints": 27,
-        "returnPoints": 27,
+        "returnPoints": 28,
         "bcrsDensity": 3,
-        "bcrsProximity": 1,
+        "bcrsProximity": 2,
         "ewasteIctProximity": 10
       }
     },
@@ -4995,8 +4995,8 @@
       "areaKm2": 12.64,
       "counts": {
         "blueBins": 344,
-        "returnPoints": 26,
-        "returnPoints24h": 15,
+        "returnPoints": 41,
+        "returnPoints24h": 19,
         "ewaste": 14,
         "ewasteIct": 4,
         "ewasteBattery": 11,
@@ -5004,24 +5004,24 @@
         "ewasteAllRegulated": 0,
         "textile": 8,
         "donation": 0,
-        "total": 392
+        "total": 407
       },
       "rates": {
-        "returnPoints24hPct": 57.7,
+        "returnPoints24hPct": 46.3,
         "ewasteIctPct": 28.6,
         "blueBinsPerKm2": 27.2,
-        "returnPointsPerKm2": 2.06,
+        "returnPointsPerKm2": 3.24,
         "ewastePerKm2": 1.11,
-        "totalPerKm2": 31.0
+        "totalPerKm2": 32.2
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 344,
-        "medianBcrsM": 133,
-        "p90BcrsM": 298,
-        "bcrsWithin400mPct": 95.6,
+        "medianBcrsM": 101,
+        "p90BcrsM": 200,
+        "bcrsWithin400mPct": 99.4,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 164,
+        "medianBcrs24hM": 142,
         "bcrs24hWithin800mPct": 100.0,
         "medianEwasteM": 234,
         "medianEwasteIctM": 350,
@@ -5032,68 +5032,68 @@
       "samples": {
         "returnPoints": [
           {
+            "name": "104C Canberra Street, Singapore 753104",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.449837,
+            "lng": 103.831637
+          },
+          {
             "name": "106A Canberra Street",
-            "address": "106A Canberra Street, 751106",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.448461,
             "lng": 103.833124
           },
           {
+            "name": "109A Canberra Walk, Singapore 751109",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.448142,
+            "lng": 103.830092
+          },
+          {
             "name": "120A Canberra Crescent",
-            "address": "120A Canberra Crescent, 751120",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.446007,
             "lng": 103.832256
           },
           {
+            "name": "129A Canberra Street, Singapore 751129",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.445241,
+            "lng": 103.83257
+          },
+          {
+            "name": "20 Senoko Drive, #01-01, Singapore 758207",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.46038,
+            "lng": 103.800523
+          },
+          {
             "name": "311 Canberra Rd",
-            "address": "311 Canberra Rd, 750311",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.44662,
             "lng": 103.82258
           },
           {
-            "name": "334 Sembawang Close",
-            "address": "334 Sembawang Close, 750334",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.447396,
-            "lng": 103.816047
-          },
-          {
-            "name": "351B Canberra Road",
-            "address": "351B Canberra Road, 752351",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.45083,
-            "lng": 103.820028
-          },
-          {
-            "name": "356A Admiralty Drive",
-            "address": "356A Admiralty Drive, 751356",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.449473,
-            "lng": 103.816965
-          },
-          {
-            "name": "361 Sembawang Crescent",
-            "address": "361 Sembawang Cres, 750361",
+            "name": "313 Sembawang Drive, Singapore 750313",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
-            "lat": 1.446401,
-            "lng": 103.813932
-          },
-          {
-            "name": "417 Canberra Rd",
-            "address": "418 Canberra Rd, 750418",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.452435,
-            "lng": 103.819279
+            "lat": 1.444731,
+            "lng": 103.821702
           }
         ],
         "ewaste": [
@@ -5170,7 +5170,7 @@
             "lng": 103.818678
           },
           {
-            "name": "333 Sembawang Clos (SG0570)",
+            "name": "333 Sembawang Close (SG0570)",
             "address": "",
             "lat": 1.446971,
             "lng": 103.816351
@@ -5195,7 +5195,7 @@
           },
           {
             "name": "501D Wellington Circle (SG0490)",
-            "address": "Void Deck",
+            "address": "",
             "lat": 1.451156,
             "lng": 103.822333
           }
@@ -5204,9 +5204,9 @@
       },
       "ranks": {
         "totalPoints": 18,
-        "returnPoints": 21,
-        "bcrsDensity": 24,
-        "bcrsProximity": 19,
+        "returnPoints": 18,
+        "bcrsDensity": 19,
+        "bcrsProximity": 6,
         "ewasteIctProximity": 13
       }
     },
@@ -5221,45 +5221,45 @@
       "areaKm2": 10.6,
       "counts": {
         "blueBins": 846,
-        "returnPoints": 47,
+        "returnPoints": 63,
         "returnPoints24h": 33,
         "ewaste": 25,
         "ewasteIct": 13,
         "ewasteBattery": 24,
         "ewasteLamp": 22,
         "ewasteAllRegulated": 0,
-        "textile": 82,
+        "textile": 108,
         "donation": 2,
-        "total": 1002
+        "total": 1044
       },
       "rates": {
-        "returnPoints24hPct": 70.2,
+        "returnPoints24hPct": 52.4,
         "ewasteIctPct": 52.0,
         "blueBinsPerKm2": 79.8,
-        "returnPointsPerKm2": 4.43,
+        "returnPointsPerKm2": 5.94,
         "ewastePerKm2": 2.36,
-        "totalPerKm2": 94.5
+        "totalPerKm2": 98.5
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 846,
-        "medianBcrsM": 143,
-        "p90BcrsM": 226,
+        "medianBcrsM": 119,
+        "p90BcrsM": 212,
         "bcrsWithin400mPct": 100.0,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 157,
+        "medianBcrs24hM": 159,
         "bcrs24hWithin800mPct": 100.0,
         "medianEwasteM": 237,
         "medianEwasteIctM": 311,
         "ewasteIctWithin800mPct": 99.5,
-        "medianTextileM": 102,
+        "medianTextileM": 84,
         "textileWithin800mPct": 100.0
       },
       "samples": {
         "returnPoints": [
           {
             "name": "996C Buangkok Crescent",
-            "address": "996C Buangkok Crescent, 536996",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.385365,
@@ -5267,59 +5267,59 @@
           },
           {
             "name": "Block 105 Rivervale Walk",
-            "address": "105 Rivervale Walk, 540105",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.382197,
             "lng": 103.900712
           },
           {
+            "name": "Block 116B Rivervale Drive",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.382293,
+            "lng": 103.902279
+          },
+          {
+            "name": "Block 117B Rivervale Drive",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.383789,
+            "lng": 103.902565
+          },
+          {
+            "name": "Block 120B Rivervale Drive",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.385497,
+            "lng": 103.904502
+          },
+          {
+            "name": "Block 121C Sengkang East Way",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.386113,
+            "lng": 103.90549
+          },
+          {
+            "name": "Block 122 Sengkang East Way",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.386502,
+            "lng": 103.906658
+          },
+          {
             "name": "Block 122E RIVERVALE DRIVE",
-            "address": "122E RIVERVALE DRIVE, 545122",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.387822,
             "lng": 103.9058
-          },
-          {
-            "name": "Block 124C Rivervale Drive",
-            "address": "124C Rivervale Dr, 543124",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.388129,
-            "lng": 103.902805
-          },
-          {
-            "name": "Block 132 Rivervale Street",
-            "address": "132 Rivervale St, 540132",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.389992,
-            "lng": 103.903523
-          },
-          {
-            "name": "Block 156 Rivervale Crescent",
-            "address": "156 Rivervale Cres, 540156",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.391289,
-            "lng": 103.907379
-          },
-          {
-            "name": "Block 188D Rivervale Drive",
-            "address": "188D Rivervale Dr, 544188",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.395011,
-            "lng": 103.903837
-          },
-          {
-            "name": "Block 203A Compassvale Road",
-            "address": "203A Compassvale Rd, 541203",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.386708,
-            "lng": 103.895444
           }
         ],
         "ewaste": [
@@ -5398,8 +5398,8 @@
           {
             "name": "108 Rivervale Walk (SG0260)",
             "address": "",
-            "lat": 1.382914,
-            "lng": 103.899849
+            "lat": 1.382996,
+            "lng": 103.899846
           },
           {
             "name": "111 Rivervale Walk (SG0335)",
@@ -5410,18 +5410,18 @@
           {
             "name": "115 Rivervale Walk (SG0259)",
             "address": "",
-            "lat": 1.384691,
-            "lng": 103.901084
+            "lat": 1.389098,
+            "lng": 103.907272
           },
           {
             "name": "116A Rivervale Drive (SG0155)",
-            "address": "Blk 116A Rivervale Drive",
+            "address": "",
             "lat": 1.382634,
             "lng": 103.902437
           },
           {
             "name": "117A Rivervale Drive (SG0152)",
-            "address": "Blk 117A Rivervale Drive",
+            "address": "",
             "lat": 1.383204,
             "lng": 103.902618
           }
@@ -5445,9 +5445,9 @@
       },
       "ranks": {
         "totalPoints": 3,
-        "returnPoints": 10,
-        "bcrsDensity": 12,
-        "bcrsProximity": 24,
+        "returnPoints": 8,
+        "bcrsDensity": 8,
+        "bcrsProximity": 20,
         "ewasteIctProximity": 6
       }
     },
@@ -5462,8 +5462,8 @@
       "areaKm2": 10.1,
       "counts": {
         "blueBins": 263,
-        "returnPoints": 24,
-        "returnPoints24h": 9,
+        "returnPoints": 26,
+        "returnPoints24h": 14,
         "ewaste": 20,
         "ewasteIct": 10,
         "ewasteBattery": 18,
@@ -5471,22 +5471,22 @@
         "ewasteAllRegulated": 0,
         "textile": 12,
         "donation": 1,
-        "total": 320
+        "total": 322
       },
       "rates": {
-        "returnPoints24hPct": 37.5,
+        "returnPoints24hPct": 53.8,
         "ewasteIctPct": 50.0,
         "blueBinsPerKm2": 26.0,
-        "returnPointsPerKm2": 2.38,
+        "returnPointsPerKm2": 2.57,
         "ewastePerKm2": 1.98,
-        "totalPerKm2": 31.7
+        "totalPerKm2": 31.9
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 263,
-        "medianBcrsM": 196,
-        "p90BcrsM": 342,
-        "bcrsWithin400mPct": 95.8,
+        "medianBcrsM": 170,
+        "p90BcrsM": 309,
+        "bcrsWithin400mPct": 97.0,
         "bcrsWithin800mPct": 100.0,
         "medianBcrs24hM": 234,
         "bcrs24hWithin800mPct": 100.0,
@@ -5500,7 +5500,7 @@
         "returnPoints": [
           {
             "name": "509 Serangoon North Ave 4",
-            "address": "509 Serangoon North Ave 4, 550509",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.372216,
@@ -5508,7 +5508,7 @@
           },
           {
             "name": "526 Serangoon North Ave 4",
-            "address": "526 Serangoon North Ave 4, 550526",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.371714,
@@ -5516,7 +5516,7 @@
           },
           {
             "name": "531 Serangoon North Ave 4",
-            "address": "531 Serangoon North Ave 4, 550531",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.374487,
@@ -5524,41 +5524,41 @@
           },
           {
             "name": "ACE SIGNATURE @ NTP",
-            "address": "151 Lorong Chuan #01-22, New Tech Park, 556741",
-            "hours": "Mon - Sun: 07:00 AM - 11:00 PM",
+            "address": "",
+            "hours": "07:00 AM - 11:00 PM",
             "is24h": false,
             "lat": 1.3521,
             "lng": 103.8608
           },
           {
             "name": "Blk 1 AMK Tech I",
-            "address": "1 Ang Mo Kio Industrial Park 2A, Level 2 Canteen, 568049",
-            "hours": "Check site hours",
-            "is24h": false,
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
             "lat": 1.378322,
             "lng": 103.868337
           },
           {
             "name": "Blk 10 AMK Autopoint",
-            "address": "10 Ang Mo Kio Industrial Park 2A, 568047",
-            "hours": "Check site hours",
-            "is24h": false,
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
             "lat": 1.376406,
             "lng": 103.868963
           },
           {
             "name": "Blk 5023 Ang Mo Kio Ind Park 2 Canteen",
-            "address": "5023 Ang Mo Kio Ind Park 2, 569526",
-            "hours": "Check site hours",
-            "is24h": false,
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
             "lat": 1.371183,
             "lng": 103.863384
           },
           {
             "name": "Blk 5036 Ang Mo Kio Ind Park 2",
-            "address": "5036 Ang Mo Kio Ind Park 2, 569539",
-            "hours": "Check site hours",
-            "is24h": false,
+            "address": "",
+            "hours": "24 Hours",
+            "is24h": true,
             "lat": 1.372337,
             "lng": 103.861782
           }
@@ -5632,37 +5632,37 @@
         "textile": [
           {
             "name": "242 Serangoon Ave 3 (SG0323)",
-            "address": "Near to lift B",
+            "address": "",
             "lat": 1.352611,
             "lng": 103.869683
           },
           {
             "name": "264 Serangoon Central (SG0312)",
-            "address": "Facing the carpark lots",
-            "lat": 1.352008,
-            "lng": 103.872172
+            "address": "",
+            "lat": 1.352029,
+            "lng": 103.87217
           },
           {
-            "name": "266 Serangoon Central Drive (SG0312)",
-            "address": "Open space beside lift lobby",
+            "name": "266 Serangoon Central Drive (SG0305)",
+            "address": "",
             "lat": 1.353311,
             "lng": 103.871513
           },
           {
             "name": "506 Serangoon North Ave 4 (SG0403)",
-            "address": "Near Void Deck Table",
+            "address": "",
             "lat": 1.372781,
             "lng": 103.875556
           },
           {
             "name": "519 Serangoon North Ave 4 (SG0406)",
-            "address": "Near Pump Room",
+            "address": "",
             "lat": 1.371757,
             "lng": 103.874672
           },
           {
             "name": "523 Serangoon North Ave 4 (SG0217)",
-            "address": "More info to come",
+            "address": "",
             "lat": 1.373124,
             "lng": 103.872879
           }
@@ -5680,7 +5680,7 @@
       "ranks": {
         "totalPoints": 21,
         "returnPoints": 22,
-        "bcrsDensity": 22,
+        "bcrsDensity": 24,
         "bcrsProximity": 28,
         "ewasteIctProximity": 4
       }
@@ -5696,8 +5696,8 @@
       "areaKm2": 20.79,
       "counts": {
         "blueBins": 912,
-        "returnPoints": 114,
-        "returnPoints24h": 90,
+        "returnPoints": 113,
+        "returnPoints24h": 94,
         "ewaste": 50,
         "ewasteIct": 31,
         "ewasteBattery": 47,
@@ -5705,24 +5705,24 @@
         "ewasteAllRegulated": 0,
         "textile": 16,
         "donation": 5,
-        "total": 1097
+        "total": 1096
       },
       "rates": {
-        "returnPoints24hPct": 78.9,
+        "returnPoints24hPct": 83.2,
         "ewasteIctPct": 62.0,
         "blueBinsPerKm2": 43.9,
-        "returnPointsPerKm2": 5.48,
+        "returnPointsPerKm2": 5.44,
         "ewastePerKm2": 2.41,
-        "totalPerKm2": 52.8
+        "totalPerKm2": 52.7
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 912,
         "medianBcrsM": 104,
-        "p90BcrsM": 177,
+        "p90BcrsM": 181,
         "bcrsWithin400mPct": 99.8,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 114,
+        "medianBcrs24hM": 111,
         "bcrs24hWithin800mPct": 100.0,
         "medianEwasteM": 248,
         "medianEwasteIctM": 315,
@@ -5734,23 +5734,23 @@
         "returnPoints": [
           {
             "name": "ANG MO SUPERMARKET-622B TAMPINES AVE 12",
-            "address": "BLK 622B TAMPINES AVE 12 #01-10 SINGAPORE 522622",
-            "hours": "Mon - Sun: 08:00 AM - 10:00 PM",
+            "address": "",
+            "hours": "08:00 AM - 10:00 PM",
             "is24h": false,
-            "lat": 1.360888,
-            "lng": 103.9412
+            "lat": 1.361263,
+            "lng": 103.9402
           },
           {
             "name": "BITES BY SCARLETT@TAMPINES ONE",
-            "address": "10 TAMPINES CENTRAL 1, #03-08/09 TAMPINES ONE, 529536",
-            "hours": "Mon - Sun: 09:00 AM - 11:00 PM",
+            "address": "",
+            "hours": "09:00 AM - 11:00 PM",
             "is24h": false,
             "lat": 1.354495,
             "lng": 103.94496
           },
           {
             "name": "Blk 103, Tampines Street 11",
-            "address": "Blk 103, Tampines Street 11, 520103",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.347656,
@@ -5758,7 +5758,7 @@
           },
           {
             "name": "Blk 106, Simei Street 1",
-            "address": "Blk 106, Simei Street 1, 520106",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.341931,
@@ -5766,7 +5766,7 @@
           },
           {
             "name": "Blk 108, Simei Street 1",
-            "address": "Blk 108, Simei Street 1, 520108",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.343036,
@@ -5774,7 +5774,7 @@
           },
           {
             "name": "Blk 108, Tampines Street 11",
-            "address": "Blk 108, Tampines Street 11, 521108",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.347877,
@@ -5782,7 +5782,7 @@
           },
           {
             "name": "Blk 113, Simei Street 1",
-            "address": "Blk 113, Simei Street 1, 520113",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.342808,
@@ -5790,7 +5790,7 @@
           },
           {
             "name": "Blk 124, Simei Street 1",
-            "address": "Blk 124, Simei Street 1, 520124",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.346276,
@@ -5867,8 +5867,8 @@
           {
             "name": "108 Simei Street 1 (SG0573)",
             "address": "",
-            "lat": 1.34305,
-            "lng": 103.951039
+            "lat": 1.343028,
+            "lng": 103.951011
           },
           {
             "name": "123 Simet Street 1 (SG0583)",
@@ -5884,19 +5884,19 @@
           },
           {
             "name": "139 Tampines Street 11 (SG0351)",
-            "address": "Near Carpark entrance",
+            "address": "",
             "lat": 1.346505,
             "lng": 103.944552
           },
           {
             "name": "155 Simei Road (SG0456)",
-            "address": "Open space - Near covered linkway",
+            "address": "",
             "lat": 1.344762,
             "lng": 103.958488
           },
           {
             "name": "201E Tampines Street 23 (SG0293)",
-            "address": "Near 7-11 stall",
+            "address": "",
             "lat": 1.353016,
             "lng": 103.953709
           }
@@ -5942,8 +5942,8 @@
       "ranks": {
         "totalPoints": 1,
         "returnPoints": 2,
-        "bcrsDensity": 7,
-        "bcrsProximity": 7,
+        "bcrsDensity": 10,
+        "bcrsProximity": 8,
         "ewasteIctProximity": 7
       }
     },
@@ -5989,62 +5989,62 @@
         "medianEwasteM": 705,
         "medianEwasteIctM": 911,
         "ewasteIctWithin800mPct": 38.8,
-        "medianTextileM": 1008,
+        "medianTextileM": 1001,
         "textileWithin800mPct": 34.6
       },
       "samples": {
         "returnPoints": [
           {
-            "name": "Cold Storage Alocassia",
-            "address": "383 Bukit Timah Rd #01-09A Alocassia Apartments, 259727",
-            "hours": "Mon - Sun: 08:00 AM - 10:00 PM",
-            "is24h": false,
-            "lat": 1.319538,
-            "lng": 103.827332
-          },
-          {
-            "name": "Cold Storage Cluny Court",
-            "address": "501 Bukit Timah Rd Cluny Court #01-02, 259760",
+            "name": "CS Fresh Cluny Court",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.3227,
             "lng": 103.8144
           },
           {
+            "name": "Cold Storage Alocassia",
+            "address": "",
+            "hours": "08:00 AM - 10:00 PM",
+            "is24h": false,
+            "lat": 1.319538,
+            "lng": 103.827332
+          },
+          {
             "name": "Culina at COMO Dempsey",
-            "address": "15 Dempsey Rd, 249675",
-            "hours": "Mon - Sun: 09:00 AM - 10:00 PM",
+            "address": "",
+            "hours": "09:00 AM - 10:00 PM",
             "is24h": false,
             "lat": 1.30526,
             "lng": 103.810343
           },
           {
             "name": "FairPrice Finest Valley Point",
-            "address": "491 River Valley Road #01-14 Valley Point (248371)",
-            "hours": "Mon - Sun: 07:30 AM - 11:00 PM",
+            "address": "",
+            "hours": "07:30 AM - 11:00 PM",
             "is24h": false,
             "lat": 1.2929,
             "lng": 103.827
           },
           {
             "name": "Huber's Butchery @ Dempsey",
-            "address": "22 Dempsey Road, 249679",
-            "hours": "Mon - Sun: 09:30 AM - 07:00 PM",
+            "address": "",
+            "hours": "09:30 AM - 07:00 PM",
             "is24h": false,
             "lat": 1.306889,
             "lng": 103.810118
           },
           {
             "name": "Supernature",
-            "address": "26 Dempsey Rd, #01-01, 249686",
-            "hours": "Mon - Sun: 08:00 AM - 08:00 PM",
+            "address": "",
+            "hours": "08:00 AM - 08:00 PM",
             "is24h": false,
             "lat": 1.305843,
             "lng": 103.811359
           },
           {
             "name": "Zion Riverside Food Centre",
-            "address": "70 Zion Road, 247792",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.292431,
@@ -6088,17 +6088,17 @@
         "textile": [
           {
             "name": "Farrer Gardens (SG0400)",
-            "address": "Void deck",
-            "lat": 1.31662,
-            "lng": 103.80727
+            "address": "",
+            "lat": 1.316559,
+            "lng": 103.807342
           }
         ],
         "donation": []
       },
       "ranks": {
         "totalPoints": 29,
-        "returnPoints": 29,
-        "bcrsDensity": 29,
+        "returnPoints": 30,
+        "bcrsDensity": 30,
         "bcrsProximity": 31,
         "ewasteIctProximity": 31
       }
@@ -6114,7 +6114,7 @@
       "areaKm2": 7.36,
       "counts": {
         "blueBins": 0,
-        "returnPoints": 4,
+        "returnPoints": 11,
         "returnPoints24h": 1,
         "ewaste": 0,
         "ewasteIct": 0,
@@ -6123,25 +6123,25 @@
         "ewasteAllRegulated": 0,
         "textile": 0,
         "donation": 0,
-        "total": 4
+        "total": 11
       },
       "rates": {
-        "returnPoints24hPct": 25.0,
+        "returnPoints24hPct": 9.1,
         "ewasteIctPct": 0.0,
         "blueBinsPerKm2": 0.0,
-        "returnPointsPerKm2": 0.54,
+        "returnPointsPerKm2": 1.49,
         "ewastePerKm2": 0.0,
-        "totalPerKm2": 0.5
+        "totalPerKm2": 1.5
       },
       "proximity": {
         "anchorMode": "land_grid_200m",
         "anchorCount": 185,
-        "medianBcrsM": 645,
+        "medianBcrsM": 539,
         "p90BcrsM": 1112,
-        "bcrsWithin400mPct": 24.9,
-        "bcrsWithin800mPct": 63.8,
-        "medianBcrs24hM": 725,
-        "bcrs24hWithin800mPct": 59.5,
+        "bcrsWithin400mPct": 34.6,
+        "bcrsWithin800mPct": 68.1,
+        "medianBcrs24hM": 702,
+        "bcrs24hWithin800mPct": 58.4,
         "medianEwasteM": 1033,
         "medianEwasteIctM": 1306,
         "ewasteIctWithin800mPct": 7.6,
@@ -6151,36 +6151,68 @@
       "samples": {
         "returnPoints": [
           {
+            "name": "119C Plantation Cres, Singapore 693119",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.357371,
+            "lng": 103.735051
+          },
+          {
+            "name": "131A Tengah Garden Ave, Singapore 691131",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.356733,
+            "lng": 103.73327
+          },
+          {
+            "name": "1A Tengah Road Dormitory",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.362852,
+            "lng": 103.741236
+          },
+          {
+            "name": "224B Tengah Garden Ave, Singapore 692224",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.358042,
+            "lng": 103.730888
+          },
+          {
+            "name": "319B Tengah Park Avenue, Singapore 692319",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.362348,
+            "lng": 103.738832
+          },
+          {
+            "name": "322B Tengah Drive, Singapore 692322",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.361769,
+            "lng": 103.734568
+          },
+          {
+            "name": "3A Tengah Road Dormitory",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.361672,
+            "lng": 103.740136
+          },
+          {
             "name": "FairPrice Tengah Parc Point",
-            "address": "302 Tengah Park Avenue #B1-01/02 , Tengah Parc Point 690302",
-            "hours": "Mon - Sun: 08:00 AM - 11:00 PM",
+            "address": "",
+            "hours": "08:00 AM - 11:00 PM",
             "is24h": false,
             "lat": 1.361,
             "lng": 103.7385
-          },
-          {
-            "name": "Giant Tengah Plantation Plaza",
-            "address": "Plantation Plaza #B1-06 Block 127 Plantation Crescent, 690127",
-            "hours": "Mon - Sun: 08:00 AM - 10:00 PM",
-            "is24h": false,
-            "lat": 1.35712,
-            "lng": 103.733995
-          },
-          {
-            "name": "SCARLETT@PLANTATION PLAZA",
-            "address": "127 PLANTATION CRESCENT, #03-04 PLANTATION PLAZA, 690127",
-            "hours": "Mon - Sun: 09:00 AM - 11:00 PM",
-            "is24h": false,
-            "lat": 1.35721,
-            "lng": 103.734
-          },
-          {
-            "name": "SHENG SIONG BLK 240 TENGAH GARDEN WALK",
-            "address": "BLK 240 TENGAH GARDEN WALK #01-02, 690240",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.36056,
-            "lng": 103.732
           }
         ],
         "ewaste": [],
@@ -6189,8 +6221,8 @@
       },
       "ranks": {
         "totalPoints": 30,
-        "returnPoints": 30,
-        "bcrsDensity": 31,
+        "returnPoints": 29,
+        "bcrsDensity": 28,
         "bcrsProximity": 32,
         "ewasteIctProximity": 32
       }
@@ -6206,8 +6238,8 @@
       "areaKm2": 8.18,
       "counts": {
         "blueBins": 408,
-        "returnPoints": 42,
-        "returnPoints24h": 25,
+        "returnPoints": 49,
+        "returnPoints24h": 30,
         "ewaste": 23,
         "ewasteIct": 12,
         "ewasteBattery": 22,
@@ -6215,24 +6247,24 @@
         "ewasteAllRegulated": 0,
         "textile": 2,
         "donation": 2,
-        "total": 477
+        "total": 484
       },
       "rates": {
-        "returnPoints24hPct": 59.5,
+        "returnPoints24hPct": 61.2,
         "ewasteIctPct": 52.2,
         "blueBinsPerKm2": 49.9,
-        "returnPointsPerKm2": 5.13,
+        "returnPointsPerKm2": 5.99,
         "ewastePerKm2": 2.81,
-        "totalPerKm2": 58.3
+        "totalPerKm2": 59.2
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 408,
-        "medianBcrsM": 125,
-        "p90BcrsM": 257,
+        "medianBcrsM": 111,
+        "p90BcrsM": 201,
         "bcrsWithin400mPct": 100.0,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 162,
+        "medianBcrs24hM": 154,
         "bcrs24hWithin800mPct": 100.0,
         "medianEwasteM": 208,
         "medianEwasteIctM": 283,
@@ -6244,7 +6276,7 @@
         "returnPoints": [
           {
             "name": "Block 101 Bidadari Park Drive",
-            "address": "Block 101 Bidadari Park Drive, 340101",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.336149,
@@ -6252,7 +6284,7 @@
           },
           {
             "name": "Block 108 Potong Pasir Avenue 1",
-            "address": "108 Potong Pasir Ave 1, 350108",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.334998,
@@ -6260,7 +6292,7 @@
           },
           {
             "name": "Block 108B Bidadari Park Drive",
-            "address": "108B Bidadari Park Drive, 342108",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.33347,
@@ -6268,7 +6300,7 @@
           },
           {
             "name": "Block 112A Bidadari Park Drive",
-            "address": "112A Bidadari Park Drive, 341112",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.335356,
@@ -6276,7 +6308,7 @@
           },
           {
             "name": "Block 113B Alkaff Crescent",
-            "address": "113B Alkaff Cres, 342113",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.33608,
@@ -6284,7 +6316,7 @@
           },
           {
             "name": "Block 114 Lorong 1 Toa Payoh",
-            "address": "114 Lorong 1 Toa Payoh, 310114",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.340847,
@@ -6292,7 +6324,7 @@
           },
           {
             "name": "Block 114 Potong Pasir",
-            "address": "114 Potong Pasir, 350114",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.336758,
@@ -6300,7 +6332,7 @@
           },
           {
             "name": "Block 118A Bidadari Park Drive",
-            "address": "118A Bidadari Park Drive, 341118",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.33662,
@@ -6376,13 +6408,13 @@
         "textile": [
           {
             "name": "122 Toa Payoh Lorong 2 (SG0563)",
-            "address": "Void deck, study corner at Blk 122 Toa Payoh Lorong 2, next to ALBA recycling bin",
+            "address": "",
             "lat": 1.33998,
             "lng": 103.84634
           },
           {
             "name": "143 Potong Pasir Ave 2 (SG0425)",
-            "address": "Potong Pasir Green Corner",
+            "address": "",
             "lat": 1.332839,
             "lng": 103.86616
           }
@@ -6405,10 +6437,10 @@
         ]
       },
       "ranks": {
-        "totalPoints": 15,
-        "returnPoints": 14,
-        "bcrsDensity": 9,
-        "bcrsProximity": 15,
+        "totalPoints": 14,
+        "returnPoints": 12,
+        "bcrsDensity": 7,
+        "bcrsProximity": 11,
         "ewasteIctProximity": 3
       }
     },
@@ -6423,8 +6455,8 @@
       "areaKm2": 13.61,
       "counts": {
         "blueBins": 878,
-        "returnPoints": 77,
-        "returnPoints24h": 52,
+        "returnPoints": 83,
+        "returnPoints24h": 53,
         "ewaste": 38,
         "ewasteIct": 19,
         "ewasteBattery": 36,
@@ -6432,24 +6464,24 @@
         "ewasteAllRegulated": 0,
         "textile": 3,
         "donation": 2,
-        "total": 998
+        "total": 1004
       },
       "rates": {
-        "returnPoints24hPct": 67.5,
+        "returnPoints24hPct": 63.9,
         "ewasteIctPct": 50.0,
         "blueBinsPerKm2": 64.5,
-        "returnPointsPerKm2": 5.66,
+        "returnPointsPerKm2": 6.1,
         "ewastePerKm2": 2.79,
-        "totalPerKm2": 73.3
+        "totalPerKm2": 73.8
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 878,
-        "medianBcrsM": 119,
-        "p90BcrsM": 218,
-        "bcrsWithin400mPct": 99.9,
+        "medianBcrsM": 116,
+        "p90BcrsM": 217,
+        "bcrsWithin400mPct": 100.0,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 152,
+        "medianBcrs24hM": 147,
         "bcrs24hWithin800mPct": 100.0,
         "medianEwasteM": 228,
         "medianEwasteIctM": 310,
@@ -6461,7 +6493,7 @@
         "returnPoints": [
           {
             "name": "102 Woodlands Street 13",
-            "address": "102 Woodlands Street 13, 730102",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.436269,
@@ -6469,7 +6501,7 @@
           },
           {
             "name": "113 Woodlands Street 13",
-            "address": "113 Woodlands Street 13, 730113",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.43799,
@@ -6477,7 +6509,7 @@
           },
           {
             "name": "123 Marsiling Rise",
-            "address": "123 Marsiling Rise, 730123",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.439209,
@@ -6485,7 +6517,7 @@
           },
           {
             "name": "134 Marsiling Rd",
-            "address": "134 Marsiling Rd, 730134",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.4368,
@@ -6493,7 +6525,7 @@
           },
           {
             "name": "149 Woodlands Street 13",
-            "address": "149 Woodlands Street 13, 730149",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.435762,
@@ -6501,7 +6533,7 @@
           },
           {
             "name": "160 Woodlands Street 13",
-            "address": "160 Woodlands Street 13, 730160",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.433329,
@@ -6509,7 +6541,7 @@
           },
           {
             "name": "168 Woodlands Street 11",
-            "address": "168 Woodlands Street 11, 730168",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.432979,
@@ -6517,7 +6549,7 @@
           },
           {
             "name": "17 Marsiling Ln",
-            "address": "17 Marsiling Ln, 730017",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.44264,
@@ -6593,19 +6625,19 @@
         "textile": [
           {
             "name": "852 Woodlands Street 83 (SG0492)",
-            "address": "Void Deck",
+            "address": "",
             "lat": 1.439508,
             "lng": 103.792178
           },
           {
             "name": "Sustainability Corner @ 541 Woodlands Drive 16 (SG0487)",
-            "address": "Void Deck",
+            "address": "",
             "lat": 1.428118,
             "lng": 103.793132
           },
           {
             "name": "Sustainability Corner @ 788 Woodlands Avenue 6 (SG0488)",
-            "address": "Void Deck",
+            "address": "",
             "lat": 1.443267,
             "lng": 103.801749
           }
@@ -6631,7 +6663,7 @@
         "totalPoints": 4,
         "returnPoints": 3,
         "bcrsDensity": 6,
-        "bcrsProximity": 13,
+        "bcrsProximity": 17,
         "ewasteIctProximity": 5
       }
     },
@@ -6646,8 +6678,8 @@
       "areaKm2": 20.87,
       "counts": {
         "blueBins": 715,
-        "returnPoints": 70,
-        "returnPoints24h": 38,
+        "returnPoints": 73,
+        "returnPoints24h": 39,
         "ewaste": 24,
         "ewasteIct": 7,
         "ewasteBattery": 21,
@@ -6655,24 +6687,24 @@
         "ewasteAllRegulated": 0,
         "textile": 22,
         "donation": 4,
-        "total": 835
+        "total": 838
       },
       "rates": {
-        "returnPoints24hPct": 54.3,
+        "returnPoints24hPct": 53.4,
         "ewasteIctPct": 29.2,
         "blueBinsPerKm2": 34.3,
-        "returnPointsPerKm2": 3.35,
+        "returnPointsPerKm2": 3.5,
         "ewastePerKm2": 1.15,
-        "totalPerKm2": 40.0
+        "totalPerKm2": 40.2
       },
       "proximity": {
         "anchorMode": "blue_bins",
         "anchorCount": 715,
-        "medianBcrsM": 116,
-        "p90BcrsM": 231,
+        "medianBcrsM": 112,
+        "p90BcrsM": 219,
         "bcrsWithin400mPct": 100.0,
         "bcrsWithin800mPct": 100.0,
-        "medianBcrs24hM": 178,
+        "medianBcrs24hM": 176,
         "bcrs24hWithin800mPct": 100.0,
         "medianEwasteM": 271,
         "medianEwasteIctM": 518,
@@ -6684,7 +6716,7 @@
         "returnPoints": [
           {
             "name": "101 Yishun Ave 5",
-            "address": "101 Yishun Ave 5, 760101",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.43047,
@@ -6692,7 +6724,7 @@
           },
           {
             "name": "108 Yishun Ring Rd",
-            "address": "108 Yishun Ring Rd , 760108",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.432362,
@@ -6700,7 +6732,7 @@
           },
           {
             "name": "115 Yishun Ring Rd",
-            "address": "115 Yishun Ring Rd, 760115",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.434502,
@@ -6708,7 +6740,7 @@
           },
           {
             "name": "120 Yishun Ring Rd",
-            "address": "120 Yishun Ring Rd, 760120",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.4349,
@@ -6716,15 +6748,23 @@
           },
           {
             "name": "126 Yishun Street 11",
-            "address": "126 Yishun Street 11, 760126",
+            "address": "",
             "hours": "24 Hours",
             "is24h": true,
             "lat": 1.43353,
             "lng": 103.83009
           },
           {
+            "name": "131 Yishun Street 11, Singapore 760131",
+            "address": "",
+            "hours": "Check site hours",
+            "is24h": false,
+            "lat": 1.433137,
+            "lng": 103.831605
+          },
+          {
             "name": "138 Yishun Ring Road, Singapore 760138",
-            "address": "138 Yishun Ring Road, 760138",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.43163,
@@ -6732,19 +6772,11 @@
           },
           {
             "name": "145 Yishun Street 11",
-            "address": "145 Yishun Street 11, 760145",
+            "address": "",
             "hours": "Check site hours",
             "is24h": false,
             "lat": 1.43085,
             "lng": 103.83185
-          },
-          {
-            "name": "150 Yishun Street 11",
-            "address": "150 Yishun Street 11, 760150",
-            "hours": "24 Hours",
-            "is24h": true,
-            "lat": 1.43084,
-            "lng": 103.83362
           }
         ],
         "ewaste": [
@@ -6815,6 +6847,12 @@
         ],
         "textile": [
           {
+            "name": "501B Nee Soon South (SG0361)",
+            "address": "",
+            "lat": 1.416825,
+            "lng": 103.840272
+          },
+          {
             "name": "788 Yishun Ave 2 (SG0507)",
             "address": "",
             "lat": 1.421089,
@@ -6822,33 +6860,27 @@
           },
           {
             "name": "Chong Pang Blk 107 (SG0005)",
-            "address": "Void deck near PAP (Chong Pang) MPS Branch Pffice",
-            "lat": 1.432242,
-            "lng": 103.827009
+            "address": "",
+            "lat": 1.433077,
+            "lng": 103.827436
           },
           {
             "name": "Chong Pang Blk 115B (SG0444)",
-            "address": "Chong Pang Garden Void deck",
+            "address": "",
             "lat": 1.433693,
             "lng": 103.827202
           },
           {
             "name": "Near Nee Soon Link Collection Centre (SG0303)",
-            "address": "Void deck near Nee Soon Link Collection Centre",
+            "address": "",
             "lat": 1.425778,
             "lng": 103.847442
           },
           {
             "name": "Nee Soon Central Blk 701 (SG0372)",
-            "address": "Chong Pang Green",
+            "address": "",
             "lat": 1.429955,
             "lng": 103.828845
-          },
-          {
-            "name": "Nee Soon Central Blk 714 (SG0363)",
-            "address": "Chong Pang Green",
-            "lat": 1.426595,
-            "lng": 103.82706
           }
         ],
         "donation": [
@@ -6885,8 +6917,8 @@
       "ranks": {
         "totalPoints": 5,
         "returnPoints": 5,
-        "bcrsDensity": 16,
-        "bcrsProximity": 11,
+        "bcrsDensity": 17,
+        "bcrsProximity": 12,
         "ewasteIctProximity": 25
       }
     }

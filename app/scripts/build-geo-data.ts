@@ -22,11 +22,11 @@ import {
 import {
   BCRS_LOCATOR_URL,
   BCRS_MAP_API_BASE_URL,
-  BCRS_REGION_GEO_URL,
   fetchAndConvertRvmData,
 } from './convert-rvm-data';
 import {
-  convertTextileData,
+  fetchAndConvertTextileData,
+  TEXTILE_API_URL,
   TEXTILE_SOURCE_URL,
 } from './convert-textile-data';
 import {
@@ -135,17 +135,17 @@ async function buildAllData(): Promise<GeoDataManifest> {
     logOutput(output.features.length, outputPath, startedAt);
   }
 
-  console.log('[build-geo-data] Converting textile bins...');
+  console.log('[build-geo-data] Fetching Cloop / recycle.gov.sg Textile Bins...');
   const textileStartedAt = Date.now();
-  const textile = convertTextileData(STAGING_DIR);
+  const textile = await fetchAndConvertTextileData(STAGING_DIR);
   logOutput(textile.featureCount, textile.outputPath, textileStartedAt);
 
-  console.log('[build-geo-data] Fetching NEA Reuse Channels...');
+  console.log('[build-geo-data] Downloading NEA Reuse Channels (data.gov.sg)...');
   const reuseStartedAt = Date.now();
-  const reuse = await fetchAndConvertReusechannels(STAGING_DIR);
+  const reuse = await fetchAndConvertReusechannels(STAGING_DIR, client);
   logOutput(reuse.featureCount, reuse.outputPath, reuseStartedAt);
 
-  console.log('[build-geo-data] Fetching BCRS Return Points...');
+  console.log('[build-geo-data] Fetching BCRS Return Points (recycle.gov.sg)...');
   const returnPointsStartedAt = Date.now();
   const returnPoints = await fetchAndConvertRvmData(STAGING_DIR);
   logOutput(returnPoints.featureCount, returnPoints.outputPath, returnPointsStartedAt);
@@ -158,14 +158,22 @@ async function buildAllData(): Promise<GeoDataManifest> {
       textile: {
         outputFile: path.basename(textile.outputPath),
         sourceUrl: TEXTILE_SOURCE_URL,
+        sourceApiUrl: TEXTILE_API_URL,
         publisher: 'Cloop / recycle.gov.sg',
-        sourceMode: 'versioned-local-snapshot',
-        retrievedAt: null,
+        sourceMode: 'build-fetch',
+        retrievedAt: textile.retrievedAt,
         upstreamUpdatedAt: null,
         snapshotCapturedAt: textile.snapshotCapturedAt,
         maximumAgeDays: textile.maximumAgeDays,
         featureCount: textile.featureCount,
         minimumFeatureCount: GEO_DATA_POLICIES.textile.minimumFeatureCount,
+        queryCount: textile.queryCount,
+        queryRadiusMeters: textile.queryRadiusMeters,
+        gridSpacingMeters: textile.gridSpacingMeters,
+        observationCount: textile.observationCount,
+        duplicateObservationCount: textile.duplicateObservationCount,
+        responseDate: textile.responseDate,
+        responseEtag: textile.responseEtag,
         sha256: fileSha256(textile.outputPath),
       },
       reuseChannels: {
@@ -176,27 +184,21 @@ async function buildAllData(): Promise<GeoDataManifest> {
         retrievedAt: reuse.retrievedAt,
         upstreamUpdatedAt: reuse.sourceUpdatedAt,
         coverageStart: reuse.sourcePublishedAt,
-        declaredFeatureCount: reuse.declaredFeatureCount,
         featureCount: reuse.featureCount,
         minimumFeatureCount: GEO_DATA_POLICIES.reuseChannels.minimumFeatureCount,
-        responseDate: reuse.responseDate,
-        responseEtag: reuse.responseEtag,
         sha256: fileSha256(reuse.outputPath),
       },
       returnPoints: {
         outputFile: path.basename(returnPoints.outputPath),
         sourceUrl: BCRS_LOCATOR_URL,
         sourceApiUrl: BCRS_MAP_API_BASE_URL,
-        coverageSourceUrl: BCRS_REGION_GEO_URL,
-        coverageSourceSha256: returnPoints.coverageSourceSha256,
-        publisher: 'Beverage Container Return Scheme operator',
+        publisher: 'Beverage Container Return Scheme / recycle.gov.sg',
         sourceMode: 'build-fetch',
         retrievedAt: returnPoints.retrievedAt,
         upstreamUpdatedAt: null,
         featureCount: returnPoints.featureCount,
         minimumFeatureCount: GEO_DATA_POLICIES.returnPoints.minimumFeatureCount,
         sourceRecordCount: returnPoints.sourceRecordCount,
-        excludedInventoryRecordCount: returnPoints.excludedInventoryRecordCount,
         invalidLocationRecordCount: returnPoints.invalidLocationRecordCount,
         queryCount: returnPoints.queryCount,
         queryRadiusMeters: returnPoints.queryRadiusMeters,
