@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useCallback, useEffect, useEffectEvent } from 'react';
+import Link from 'next/link';
 import type { ClassifyResult } from '@/lib/ai/types';
 import type { ScanHistoryItem } from '@/types/app';
 import type { Locale } from '@/lib/i18n/types';
@@ -266,6 +267,28 @@ export default function HomePage({ dataCounts, onClassified, onCategorySelect, o
 
         {/* History */}
         <HistoryChips items={history} onSelect={onHistorySelect} onClear={onHistoryClear} locale={locale} />
+
+        {/* Explore 3D Map & Directories (for mobile / Android Web visitors) */}
+        <div className="pt-1 flex items-center justify-between gap-2 text-xs">
+          <Link
+            href="/map"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 rounded-xl bg-[#0F172A] text-white font-semibold hover:bg-[#1E293B] transition-colors"
+          >
+            <span>Explore 3D Map</span>
+          </Link>
+          <Link
+            href="/items"
+            className="inline-flex items-center justify-center min-h-[40px] px-3 rounded-xl bg-white border border-gray-200 text-gray-700 font-medium hover:border-[#00A651] transition-colors"
+          >
+            Items
+          </Link>
+          <Link
+            href="/areas"
+            className="inline-flex items-center justify-center min-h-[40px] px-3 rounded-xl bg-white border border-gray-200 text-gray-700 font-medium hover:border-[#00A651] transition-colors"
+          >
+            32 Towns
+          </Link>
+        </div>
       </div>
       </div>
     </div>

@@ -36,6 +36,8 @@ app/src/data/generated/
 app/src/data/.generated-staging-*/
 app/src/data/generated.staging-*/
 app/data/geo-snapshot.staging-*/
+app/public/map-assets-files/
+app/public/map-assets-files.staging-*/
 
 # Classification evaluation: paid-run outputs, and fixture photos that must never be committed
 app/scripts/classify-eval/results/*

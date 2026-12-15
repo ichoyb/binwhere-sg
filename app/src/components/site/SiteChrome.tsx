@@ -23,7 +23,31 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
               <span className="text-[#0077B6]">Where</span>
             </span>
           </Link>
-          <nav className="flex items-center gap-2 sm:gap-3 whitespace-nowrap">
+          <nav className="flex items-center gap-1.5 sm:gap-2.5 whitespace-nowrap">
+            <Link
+              href="/map"
+              className="text-sm font-semibold text-[#0077B6] hover:text-[#005f92] px-2 py-2 transition-colors"
+            >
+              3D Map
+            </Link>
+            <Link
+              href="/items"
+              className="hidden sm:inline text-sm font-medium text-gray-600 hover:text-[#065F46] px-2 py-2 transition-colors"
+            >
+              Items
+            </Link>
+            <Link
+              href="/areas"
+              className="hidden sm:inline text-sm font-medium text-gray-600 hover:text-[#065F46] px-2 py-2 transition-colors"
+            >
+              Areas
+            </Link>
+            <Link
+              href="/reports/singapore-recycling-access-2026"
+              className="hidden md:inline text-sm font-medium text-gray-600 hover:text-[#065F46] px-2 py-2 transition-colors"
+            >
+              2026 Report
+            </Link>
             <Link
               href="/blog"
               className="text-sm font-medium text-gray-600 hover:text-[#065F46] px-2 py-2 transition-colors"
@@ -67,6 +91,10 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
               </span>
             </div>
             <nav className="flex flex-wrap items-center justify-center gap-4 text-sm text-gray-600" aria-label="Site">
+              <Link href="/map" className="hover:text-[#065F46] transition-colors">3D Map</Link>
+              <Link href="/items" className="hover:text-[#065F46] transition-colors">Items Guide</Link>
+              <Link href="/areas" className="hover:text-[#065F46] transition-colors">32 Areas</Link>
+              <Link href="/reports/singapore-recycling-access-2026" className="hover:text-[#065F46] transition-colors">2026 Report</Link>
               <TrackedAppStoreLink placement="site_footer" className="hover:text-[#065F46] transition-colors">
                 Download iPhone App
               </TrackedAppStoreLink>

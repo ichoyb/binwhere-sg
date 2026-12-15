@@ -55,6 +55,10 @@ export default function RootLayout({
       <body className="antialiased">
         {children}
         <nav className="absolute overflow-hidden w-px h-px" aria-label="Site">
+          <Link href="/map">3D Map</Link>
+          <Link href="/items">Items Guide</Link>
+          <Link href="/areas">32 Planning Areas</Link>
+          <Link href="/reports/singapore-recycling-access-2026">2026 Report</Link>
           <Link href="/blog">Blog</Link>
         </nav>
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />

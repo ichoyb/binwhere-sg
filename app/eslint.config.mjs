@@ -17,6 +17,7 @@ const eslintConfig = defineConfig([
     '.next/**',
     'out/**',
     'build/**',
+    'public/map-assets-files/**',
     'scripts/classify-eval/results/**',
     'next-env.d.ts',
   ]),

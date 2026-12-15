@@ -1,6 +1,7 @@
 'use client';
 
 import { type ReactNode, useState, useEffect, useRef, useCallback } from 'react';
+import Link from 'next/link';
 import { QRCodeSVG } from 'qrcode.react';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import LogoIcon from '@/components/shared/LogoIcon';
@@ -147,16 +148,14 @@ function StepsSection() {
 
 /* ── BCRS Announcement Bar (below nav, above hero) ── */
 function BcrsAnnouncementBar({
-  onClick,
   returnPointCount,
 }: {
-  onClick: () => void;
   returnPointCount: number;
 }) {
   return (
-    <button
-      onClick={onClick}
-      className="w-full bg-emerald-950/40 border-b border-emerald-400/10 hover:bg-emerald-950/60 transition-colors cursor-pointer"
+    <Link
+      href="/map?layer=return_point"
+      className="block w-full bg-emerald-950/40 border-b border-emerald-400/10 hover:bg-emerald-950/60 transition-colors cursor-pointer"
     >
       <div className="max-w-[1200px] mx-auto px-12 py-3 flex items-center justify-between">
         <div className="flex items-center gap-4">
@@ -164,7 +163,7 @@ function BcrsAnnouncementBar({
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
             <span className="text-xs font-semibold text-emerald-400/80 uppercase tracking-wider">BCRS</span>
           </div>
-          <div className="flex flex-col gap-0.5">
+          <div className="flex flex-col gap-0.5 text-left">
             <span className="text-sm text-gray-200 font-medium">
               Beverage Container Return Scheme — S$0.10 refund per container
             </span>
@@ -173,14 +172,14 @@ function BcrsAnnouncementBar({
             </span>
           </div>
         </div>
-        <div className="flex items-center gap-2 text-emerald-400/70 shrink-0 ml-6">
-          <span className="text-xs font-medium">Find Return Point</span>
+        <div className="flex items-center gap-2 text-emerald-400 shrink-0 ml-6">
+          <span className="text-xs font-semibold">Open 3D BCRS Map</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M9 18l6-6-6-6" />
           </svg>
         </div>
       </div>
-    </button>
+    </Link>
   );
 }
 
@@ -226,12 +225,44 @@ export default function DesktopShell({
                 <span className="text-sky-400">Where</span>
               </span>
             </div>
-            <button
-              onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
-              className="px-4 py-2 text-sm text-gray-400 hover:text-white border border-white/10 rounded-lg hover:border-white/20 transition-colors"
-            >
-              How It Works
-            </button>
+            <div className="flex items-center gap-2">
+              <Link
+                href="/map"
+                className="px-3.5 py-2 text-sm font-semibold text-emerald-300 hover:text-emerald-200 border border-emerald-400/30 bg-emerald-500/10 rounded-lg hover:border-emerald-400/60 transition-colors"
+              >
+                3D Map
+              </Link>
+              <Link
+                href="/items"
+                className="px-3 py-2 text-sm text-gray-300 hover:text-white transition-colors"
+              >
+                Items
+              </Link>
+              <Link
+                href="/areas"
+                className="px-3 py-2 text-sm text-gray-300 hover:text-white transition-colors"
+              >
+                32 Areas
+              </Link>
+              <Link
+                href="/reports/singapore-recycling-access-2026"
+                className="px-3 py-2 text-sm text-gray-300 hover:text-white transition-colors"
+              >
+                2026 Report
+              </Link>
+              <Link
+                href="/blog"
+                className="px-3 py-2 text-sm text-gray-300 hover:text-white transition-colors"
+              >
+                Blog
+              </Link>
+              <button
+                onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
+                className="px-4 py-2 text-sm text-gray-400 hover:text-white border border-white/10 rounded-lg hover:border-white/20 transition-colors"
+              >
+                How It Works
+              </button>
+            </div>
           </div>
         </nav>
       )}
@@ -239,7 +270,6 @@ export default function DesktopShell({
       {/* BCRS Announcement */}
       {isDesktop && (
         <BcrsAnnouncementBar
-          onClick={openQR}
           returnPointCount={dataCounts.returnPoints}
         />
       )}
@@ -263,12 +293,12 @@ export default function DesktopShell({
               ))}
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <button
-                onClick={openQR}
-                className="min-h-[52px] px-6 py-3 bg-[#007A3D] text-white font-semibold rounded-xl hover:bg-[#065F46] transition-colors"
+              <Link
+                href="/map"
+                className="inline-flex items-center justify-center min-h-[52px] px-6 py-3 bg-[#007A3D] text-white font-semibold rounded-xl hover:bg-[#065F46] transition-colors"
               >
-                Try on Phone
-              </button>
+                Explore 3D Map
+              </Link>
               <TrackedAppStoreLink
                 placement="desktop_hero"
                 className="group inline-flex items-center gap-2 min-h-[52px] px-5 py-3 border border-white/25 bg-white/[0.06] text-white font-semibold rounded-xl hover:border-white/45 hover:bg-white/[0.12] transition-colors"
@@ -277,6 +307,12 @@ export default function DesktopShell({
                 <span>App Store</span>
                 <ArrowUpRightIcon size={15} className="text-gray-300 group-hover:text-white transition-colors" />
               </TrackedAppStoreLink>
+              <button
+                onClick={openQR}
+                className="min-h-[52px] px-4 py-3 text-sm text-gray-300 hover:text-white font-medium rounded-xl border border-white/10 hover:border-white/25 transition-colors"
+              >
+                QR for Phone
+              </button>
             </div>
           </div>
         )}

@@ -1,26 +1,68 @@
 import type { MetadataRoute } from 'next';
 import { articles } from '@/data/media';
+import { SEO_ITEMS } from '@/data/seo-items';
+import { PLANNING_AREA_STATS } from '@/lib/planning-area-stats';
 
 const BASE = 'https://binwhere.sg';
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const snapshotDate = new Date(PLANNING_AREA_STATS.snapshotGeneratedAt);
+
   const mediaArticles = articles.map((article) => ({
     url: `${BASE}/blog/${article.slug}`,
     lastModified: new Date(article.date),
     changeFrequency: 'monthly' as const,
-    priority: 0.7,
+    priority: 0.75,
+  }));
+
+  const itemPages = SEO_ITEMS.map((item) => ({
+    url: `${BASE}/items/${item.slug}`,
+    lastModified: snapshotDate,
+    changeFrequency: 'monthly' as const,
+    priority: 0.75,
+  }));
+
+  const areaPages = PLANNING_AREA_STATS.areas.map((area) => ({
+    url: `${BASE}/areas/${area.slug}`,
+    lastModified: snapshotDate,
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
   }));
 
   return [
     {
       url: BASE,
-      lastModified: new Date(),
+      lastModified: snapshotDate,
       changeFrequency: 'weekly' as const,
       priority: 1,
     },
     {
+      url: `${BASE}/map`,
+      lastModified: snapshotDate,
+      changeFrequency: 'weekly' as const,
+      priority: 0.95,
+    },
+    {
+      url: `${BASE}/reports/singapore-recycling-access-2026`,
+      lastModified: new Date('2026-12-14'),
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    },
+    {
+      url: `${BASE}/items`,
+      lastModified: snapshotDate,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    },
+    {
+      url: `${BASE}/areas`,
+      lastModified: snapshotDate,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    },
+    {
       url: `${BASE}/blog`,
-      lastModified: new Date(),
+      lastModified: new Date('2026-09-04'),
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     },
@@ -43,5 +85,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.3,
     },
     ...mediaArticles,
+    ...areaPages,
+    ...itemPages,
   ];
 }
