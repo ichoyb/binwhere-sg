@@ -12,7 +12,7 @@ import { ProtectedEmailLink } from '@/components/site/ProtectedEmailLink';
  * below is the date of the last such change.
  */
 
-const EFFECTIVE_DATE = '13 December 2026';
+const EFFECTIVE_DATE = '17 December 2026';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -68,6 +68,11 @@ const DATA_ROWS: Row[] = [
     how: 'The website uses Google Analytics, which sets cookies. In addition to page views, scrolling and form interactions, our custom events record blog prompt clicks (including the blog article slug), App Store link clicks, how a lookup was started (photo, text, category, BCRS guide or blog quick-lookup) with the selected language, and the recycling channel shown when nearby points load. Outbound-link click tracking is turned off in Google Analytics so navigation links are not sent to it, and our custom events never include photos, item descriptions or your location. The mobile app does not include Google Analytics or any other analytics library.',
   },
   {
+    data: 'Queries sent to our hosted MCP endpoint (/api/mcp)',
+    why: 'To return Singapore recycling rules and nearby drop-off points to AI clients.',
+    how: 'The hosted MCP endpoint is read-only, requires no sign-in, and does not send requests to any external AI provider. Your IP address is used in memory for rate limiting. Our application events record only a per-process hashed client identifier, the MCP method or tool name, the HTTP status and the response time — never coordinates, postal codes or item descriptions. If you run BinWhere’s open-source MCP server locally over stdio, BinWhere receives no requests or location data at all. In both cases, whichever AI client or model provider you use processes your conversation under its own privacy policy.',
+  },
+  {
     data: 'Your recent results',
     why: 'So you can reopen a result without scanning again.',
     how: 'Kept only on your device. Use “Clear” in the app to delete them, or uninstall the app.',
@@ -117,8 +122,8 @@ export default function PrivacyPage() {
       <Section title="What this policy covers">
         <p>
           This policy covers the BinWhere mobile app for iPhone, the web app and website at
-          binwhere.sg, and the server that both use. Where something applies to only one of them, the
-          text says so.
+          binwhere.sg, the server that both use, and the hosted read-only MCP endpoint at
+          binwhere.sg/api/mcp. Where something applies to only one of them, the text says so.
         </p>
       </Section>
 

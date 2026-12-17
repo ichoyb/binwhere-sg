@@ -1,0 +1,18 @@
+{
+  "name": "@binwhere/mcp",
+  "version": "0.1.0",
+  "description": "Singapore recycling guidance and 15,000+ drop-off point lookup for AI agents via Model Context Protocol (MCP).",
+  "license": "Apache-2.0",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "binwhere-mcp": "./src/stdio.ts"
+  },
+  "sideEffects": false,
+  "peerDependencies": {
+    "@binwhere/core": "*"
+  }
+}

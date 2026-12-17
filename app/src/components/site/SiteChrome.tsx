@@ -101,6 +101,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
               <Link href="/areas" className="hover:text-[#065F46] transition-colors">32 Areas</Link>
               <Link href="/reports/singapore-recycling-access-2026" className="hover:text-[#065F46] transition-colors">2026 Report</Link>
               <Link href="/benchmark" className="hover:text-[#065F46] transition-colors">AI Benchmark</Link>
+              <Link href="/mcp" className="hover:text-[#065F46] transition-colors">MCP Server</Link>
               <TrackedAppStoreLink placement="site_footer" className="hover:text-[#065F46] transition-colors">
                 Download iPhone App
               </TrackedAppStoreLink>

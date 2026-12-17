@@ -8,8 +8,8 @@ const nextConfig = {
   // onto production hosts.
   output: 'standalone',
   outputFileTracingRoot: repoRoot,
-  // Compile TypeScript source from local workspace package
-  transpilePackages: ['@binwhere/core'],
+  // Compile TypeScript source from local workspace packages
+  transpilePackages: ['@binwhere/core', '@binwhere/mcp'],
   // The linked core package lives outside app/, so Turbopack must resolve from
   // the common monorepo root.
   turbopack: {
