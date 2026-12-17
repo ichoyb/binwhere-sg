@@ -7,6 +7,13 @@ const BASE = 'https://binwhere.sg';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const snapshotDate = new Date(PLANNING_AREA_STATS.snapshotGeneratedAt);
+  const latestBlogDate = articles.reduce(
+    (latest, article) => {
+      const candidate = new Date(article.dateModified ?? article.date);
+      return candidate > latest ? candidate : latest;
+    },
+    new Date('2026-09-04'),
+  );
 
   const mediaArticles = articles.map((article) => ({
     url: `${BASE}/blog/${article.slug}`,
@@ -74,7 +81,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/blog`,
-      lastModified: new Date('2026-12-15'),
+      lastModified: latestBlogDate,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     },

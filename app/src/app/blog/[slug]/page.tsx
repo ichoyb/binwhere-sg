@@ -37,6 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       siteName: 'BinWhere',
       type: 'article',
       publishedTime: article.date,
+      modifiedTime: article.dateModified ?? article.date,
       images: [{ url: 'https://binwhere.sg/icons/icon-512.png', width: 512, height: 512, alt: 'BinWhere' }],
     },
     twitter: {

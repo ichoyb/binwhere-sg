@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PLANNING_AREAS } from '@binwhere/core';
-import { SEO_ITEMS, getSeoItem } from './seo-items';
+import { SEO_ITEMS, getRelatedSeoItems, getSeoItem } from './seo-items';
 import { articles } from './media';
 import { PLANNING_AREA_STATS, getAreaStatBySlug } from '@/lib/planning-area-stats';
 import {
@@ -44,6 +44,26 @@ function main() {
     );
   }
   console.log(`PASS ${SEO_ITEMS.length} unique English SEO item pages validated (titles <= ${MAX_RENDERED_TITLE_CHARS}, descriptions ${MIN_META_DESC_CHARS}-${MAX_META_DESC_CHARS})`);
+
+  // 1b. Every SEO item must receive >= 3 incoming related links (no single-inlink orphan items)
+  const inlinkCounts = new Map<string, number>(SEO_ITEMS.map((item) => [item.slug, 0]));
+  for (const item of SEO_ITEMS) {
+    const related = getRelatedSeoItems(item, 6);
+    assert.equal(related.length, 6, `${item.slug} should render 6 related items`);
+    const relatedSlugs = new Set<string>();
+    for (const target of related) {
+      assert.notEqual(target.slug, item.slug, `${item.slug} must not link to itself`);
+      assert.equal(relatedSlugs.has(target.slug), false, `${item.slug} has duplicate related link ${target.slug}`);
+      relatedSlugs.add(target.slug);
+      inlinkCounts.set(target.slug, (inlinkCounts.get(target.slug) ?? 0) + 1);
+    }
+  }
+  const minInlinks = Math.min(...inlinkCounts.values());
+  assert.ok(
+    minInlinks >= 3,
+    `Expected every SEO item to receive >= 3 related incoming links, got min ${minInlinks}`,
+  );
+  console.log(`PASS SEO item related-link graph balanced (min ${minInlinks} incoming related links per item)`);
 
   // 2. 32 Planning Areas stats match @binwhere/core and geo-snapshot manifest
   const manifestPath = join(process.cwd(), 'data', 'geo-snapshot', 'data-manifest.json');
@@ -86,8 +106,13 @@ function main() {
     );
   }
 
-  // 3. Blog article SEO metadata bounds
+  // 3. Blog article SEO metadata bounds + freshness dates
   for (const article of articles) {
+    assert.match(article.date, /^\d{4}-\d{2}-\d{2}$/, `Blog ${article.slug} invalid date`);
+    assert.ok(
+      article.dateModified && /^\d{4}-\d{2}-\d{2}$/.test(article.dateModified) && article.dateModified >= article.date,
+      `Blog ${article.slug} must set dateModified >= date`,
+    );
     const renderedTitle = `${article.seoTitle ?? article.title}${SITE_TITLE_SUFFIX}`;
     assert.ok(
       renderedTitle.length <= MAX_RENDERED_TITLE_CHARS,
@@ -99,7 +124,7 @@ function main() {
       `Blog ${article.slug} meta description out of bounds (${desc.length}): ${desc}`,
     );
   }
-  console.log(`PASS ${articles.length} blog articles validated for title/description length bounds`);
+  console.log(`PASS ${articles.length} blog articles validated for freshness dates and title/description length bounds`);
 
   // Verify island totals match manifest exactly
   const s = PLANNING_AREA_STATS.islandSummary;

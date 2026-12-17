@@ -634,9 +634,41 @@ export function getSeoItem(slug: string): SeoItemEntry | undefined {
 }
 
 export function getRelatedSeoItems(target: SeoItemEntry, limit = 6): SeoItemEntry[] {
-  const sameCategory = SEO_ITEMS.filter((i) => i.slug !== target.slug && i.categoryId === target.categoryId);
+  const catItems = SEO_ITEMS.filter((i) => i.categoryId === target.categoryId);
+  const catPos = catItems.findIndex((i) => i.slug === target.slug);
+  // Rotate around target's position so every item in a category receives balanced incoming links.
+  const rotatedCategory =
+    catPos >= 0
+      ? [...catItems.slice(catPos + 1), ...catItems.slice(0, catPos)]
+      : catItems.filter((i) => i.slug !== target.slug);
+
   const sameChannel = SEO_ITEMS.filter(
     (i) => i.slug !== target.slug && i.categoryId !== target.categoryId && i.result.channel === target.result.channel,
   );
-  return [...sameCategory, ...sameChannel].slice(0, limit);
+  const globalIdx = SEO_ITEMS.findIndex((i) => i.slug === target.slug);
+  const chanShift = sameChannel.length > 0 && globalIdx >= 0 ? globalIdx % sameChannel.length : 0;
+  const rotatedChannel = [...sameChannel.slice(chanShift), ...sameChannel.slice(0, chanShift)];
+
+  // Reserve up to 2 cross-category same-channel links when available to reinforce small categories.
+  const catQuota = rotatedChannel.length > 0 ? Math.max(limit - 2, 1) : limit;
+  const picked = [...rotatedCategory.slice(0, catQuota), ...rotatedChannel];
+  if (picked.length < limit) {
+    picked.push(...rotatedCategory.slice(catQuota));
+  }
+  // For tiny channels (e.g. ewaste_battery, lighting), fill remaining slots deterministically from the full ring.
+  if (picked.length < limit) {
+    const pickedSlugs = new Set([target.slug, ...picked.map((i) => i.slug)]);
+    const rotatedAll =
+      globalIdx >= 0
+        ? [...SEO_ITEMS.slice(globalIdx + 1), ...SEO_ITEMS.slice(0, globalIdx)]
+        : [...SEO_ITEMS];
+    for (const candidate of rotatedAll) {
+      if (picked.length >= limit) break;
+      if (!pickedSlugs.has(candidate.slug)) {
+        pickedSlugs.add(candidate.slug);
+        picked.push(candidate);
+      }
+    }
+  }
+  return picked.slice(0, limit);
 }
