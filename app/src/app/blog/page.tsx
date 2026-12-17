@@ -35,6 +35,8 @@ export const metadata: Metadata = {
 };
 
 const TAG_COLORS: Record<string, string> = {
+  AI: 'bg-indigo-100 text-indigo-700',
+  Benchmark: 'bg-teal-100 text-teal-800',
   Recycling: 'bg-emerald-100 text-emerald-700',
   'Blue Bin': 'bg-sky-100 text-sky-700',
   'E-Waste': 'bg-amber-100 text-amber-700',

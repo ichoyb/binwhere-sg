@@ -43,6 +43,8 @@ app/public/map-assets-files.staging-*/
 app/scripts/classify-eval/results/*
 !app/scripts/classify-eval/results/.gitkeep
 app/scripts/classify-eval/fixtures/cache/
+app/scripts/benchmark/results/*
+!app/scripts/benchmark/results/.gitkeep
 
 # typescript
 *.tsbuildinfo

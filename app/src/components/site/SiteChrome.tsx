@@ -48,6 +48,12 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
               2026 Report
             </Link>
             <Link
+              href="/benchmark"
+              className="hidden md:inline text-sm font-medium text-gray-600 hover:text-[#065F46] px-2 py-2 transition-colors"
+            >
+              AI Benchmark
+            </Link>
+            <Link
               href="/blog"
               className="text-sm font-medium text-gray-600 hover:text-[#065F46] px-2 py-2 transition-colors"
             >
@@ -94,6 +100,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
               <Link href="/items" className="hover:text-[#065F46] transition-colors">Items Guide</Link>
               <Link href="/areas" className="hover:text-[#065F46] transition-colors">32 Areas</Link>
               <Link href="/reports/singapore-recycling-access-2026" className="hover:text-[#065F46] transition-colors">2026 Report</Link>
+              <Link href="/benchmark" className="hover:text-[#065F46] transition-colors">AI Benchmark</Link>
               <TrackedAppStoreLink placement="site_footer" className="hover:text-[#065F46] transition-colors">
                 Download iPhone App
               </TrackedAppStoreLink>
