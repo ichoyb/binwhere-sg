@@ -5,6 +5,7 @@ import { STATUS_CONFIG } from '@binwhere/core';
 import {
   SEO_ITEMS,
   getChannelDisplay,
+  getGuideLinkForChannel,
   getRelatedSeoItems,
   getSeoItem,
 } from '@/data/seo-items';
@@ -80,6 +81,7 @@ export default async function ItemDetailPage({ params }: PageProps) {
   const channel = getChannelDisplay(item.result.channel);
   const eligibleCount = getEligibleIslandPointCount(item.mapQuery);
   const mapHref = item.mapQuery ? buildMapHref(item.mapQuery) : null;
+  const guideLink = getGuideLinkForChannel(item.result.channel);
   const related = getRelatedSeoItems(item, 6);
 
   const faqSchema = {
@@ -212,21 +214,12 @@ export default async function ItemDetailPage({ params }: PageProps) {
           </h2>
           <p className="text-base text-gray-700 leading-relaxed">{item.singaporeNote}</p>
           <div className="mt-4 flex flex-wrap gap-3 text-sm">
-            {item.result.channel === 'return_point' ? (
-              <Link
-                href="/blog/bcrs-beverage-container-return-scheme-singapore-2026"
-                className="text-[#007A3D] font-semibold underline underline-offset-2 hover:text-[#065F46]"
-              >
-                Read the full Singapore BCRS S$0.10 Guide →
-              </Link>
-            ) : (
-              <Link
-                href="/blog/recycling-guide-singapore-2026"
-                className="text-[#007A3D] font-semibold underline underline-offset-2 hover:text-[#065F46]"
-              >
-                Read the Complete Singapore Recycling Guide →
-              </Link>
-            )}
+            <Link
+              href={guideLink.href}
+              className="text-[#007A3D] font-semibold underline underline-offset-2 hover:text-[#065F46]"
+            >
+              {guideLink.label}
+            </Link>
             <Link
               href="/reports/singapore-recycling-access-2026"
               className="text-[#0077B6] font-semibold underline underline-offset-2 hover:text-[#005f92]"

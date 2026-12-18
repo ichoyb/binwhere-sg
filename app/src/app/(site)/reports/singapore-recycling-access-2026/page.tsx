@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     siteName: 'BinWhere',
     type: 'article',
     publishedTime: '2026-12-14',
+    modifiedTime: '2026-12-18',
     images: [{ url: 'https://binwhere.sg/icons/icon-512.png', width: 512, height: 512, alt: 'BinWhere' }],
   },
   twitter: {
@@ -64,7 +65,7 @@ export default function RecyclingAccessReport2026Page() {
     description: metadata.description,
     image: 'https://binwhere.sg/icons/icon-512.png',
     datePublished: '2026-12-14',
-    dateModified: '2026-12-15',
+    dateModified: '2026-12-18',
     url: 'https://binwhere.sg/reports/singapore-recycling-access-2026',
     mainEntityOfPage: {
       '@type': 'WebPage',

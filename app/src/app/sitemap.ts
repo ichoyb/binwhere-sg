@@ -51,7 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/reports/singapore-recycling-access-2026`,
-      lastModified: new Date('2026-12-14'),
+      lastModified: new Date('2026-12-18'),
       changeFrequency: 'monthly' as const,
       priority: 0.9,
     },
@@ -63,7 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/mcp`,
-      lastModified: new Date('2026-12-17'),
+      lastModified: new Date('2026-12-18'),
       changeFrequency: 'monthly' as const,
       priority: 0.9,
     },

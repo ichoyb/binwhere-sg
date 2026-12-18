@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PLANNING_AREAS } from '@binwhere/core';
-import { SEO_ITEMS, getRelatedSeoItems, getSeoItem } from './seo-items';
+import { SEO_ITEMS, getGuideLinkForChannel, getRelatedSeoItems, getSeoItem } from './seo-items';
 import { articles } from './media';
 import { PLANNING_AREA_STATS, getAreaStatBySlug } from '@/lib/planning-area-stats';
 import {
@@ -64,6 +64,26 @@ function main() {
     `Expected every SEO item to receive >= 3 related incoming links, got min ${minInlinks}`,
   );
   console.log(`PASS SEO item related-link graph balanced (min ${minInlinks} incoming related links per item)`);
+
+  // 1c. Every channel-specific guide link must point to a real blog article and receive multiple item links
+  const articleSlugs = new Set(articles.map((a) => a.slug));
+  const guideInlinks = new Map<string, number>();
+  for (const item of SEO_ITEMS) {
+    const { href } = getGuideLinkForChannel(item.result.channel);
+    const slug = href.replace(/^\/blog\//, '');
+    assert.ok(articleSlugs.has(slug), `Unknown blog guide linked from ${item.slug}: ${href}`);
+    guideInlinks.set(slug, (guideInlinks.get(slug) ?? 0) + 1);
+  }
+  for (const expectedGuide of [
+    'bcrs-beverage-container-return-scheme-singapore-2026',
+    'where-to-donate-and-recycle-clothes-singapore-2026',
+    'e-waste-battery-power-bank-recycling-singapore-2026',
+    'recycling-guide-singapore-2026',
+  ]) {
+    const count = guideInlinks.get(expectedGuide) ?? 0;
+    assert.ok(count >= 2, `Expected guide ${expectedGuide} to receive >= 2 item page links, got ${count}`);
+  }
+  console.log(`PASS All 4 core blog guides linked from matching item pages (${Array.from(guideInlinks.entries()).map(([k, v]) => `${k.split('-')[0]}:${v}`).join(', ')})`);
 
   // 2. 32 Planning Areas stats match @binwhere/core and geo-snapshot manifest
   const manifestPath = join(process.cwd(), 'data', 'geo-snapshot', 'data-manifest.json');

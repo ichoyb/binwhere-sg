@@ -9,9 +9,9 @@ const MCP_ENDPOINT_URL = 'https://binwhere.sg/api/mcp';
 const PUBLIC_REPO_URL = 'https://github.com/ichoyb/binwhere-sg';
 
 export const metadata: Metadata = {
-  title: 'BinWhere MCP Server — Singapore Recycling Tools for AI Agents',
+  title: 'MCP Server — Singapore Recycling Tools',
   description:
-    'Connect Claude, Cursor, and AI agents to official Singapore NEA recycling rules, S$0.10 BCRS eligibility, and 15,237 drop-off points via free hosted HTTP or offline stdio MCP.',
+    'Connect Claude, Cursor, and AI agents to Singapore NEA rules, S$0.10 BCRS checks, and 15,237 drop-off points via free hosted HTTP or stdio MCP.',
   openGraph: {
     title: 'BinWhere MCP Server — Singapore Recycling Tools for AI Agents',
     description:
@@ -60,6 +60,7 @@ export default function McpPage() {
   const totalPoints = PLANNING_AREA_STATS.islandSummary.totalPoints;
   const snapshotDate = PLANNING_AREA_STATS.snapshotGeneratedAt.slice(0, 10);
 
+  // WebAPI extends Service (not CreativeWork), so keep only Service/WebAPI-valid schema.org fields.
   const apiSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebAPI',
@@ -67,9 +68,16 @@ export default function McpPage() {
     description: metadata.description,
     url: MCP_PAGE_URL,
     documentation: MCP_PAGE_URL,
-    endpointUrl: MCP_ENDPOINT_URL,
-    license: 'https://www.apache.org/licenses/LICENSE-2.0',
-    isAccessibleForFree: true,
+    termsOfService: 'https://www.apache.org/licenses/LICENSE-2.0',
+    areaServed: {
+      '@type': 'Country',
+      name: 'Singapore',
+    },
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'SGD',
+    },
     provider: {
       '@type': 'Organization',
       name: 'BinWhere',

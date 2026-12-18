@@ -633,6 +633,31 @@ export function getSeoItem(slug: string): SeoItemEntry | undefined {
   return SEO_ITEMS.find((item) => item.slug === slug);
 }
 
+export function getGuideLinkForChannel(channel: ChannelType | null): { href: string; label: string } {
+  if (channel === 'return_point') {
+    return {
+      href: '/blog/bcrs-beverage-container-return-scheme-singapore-2026',
+      label: 'Read the full Singapore BCRS S$0.10 Guide →',
+    };
+  }
+  if (channel === 'textile' || channel === 'donation') {
+    return {
+      href: '/blog/where-to-donate-and-recycle-clothes-singapore-2026',
+      label: 'Read the Singapore Clothes Donation & Textile Guide →',
+    };
+  }
+  if (channel === 'ewaste' || channel === 'ewaste_battery' || channel === 'lighting') {
+    return {
+      href: '/blog/e-waste-battery-power-bank-recycling-singapore-2026',
+      label: 'Read the Singapore E-Waste, Battery & Power Bank Guide →',
+    };
+  }
+  return {
+    href: '/blog/recycling-guide-singapore-2026',
+    label: 'Read the Complete Singapore Recycling Guide →',
+  };
+}
+
 export function getRelatedSeoItems(target: SeoItemEntry, limit = 6): SeoItemEntry[] {
   const catItems = SEO_ITEMS.filter((i) => i.categoryId === target.categoryId);
   const catPos = catItems.findIndex((i) => i.slug === target.slug);
