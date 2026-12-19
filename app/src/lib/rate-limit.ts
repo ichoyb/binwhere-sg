@@ -1,5 +1,3 @@
-import { NextRequest, NextResponse } from 'next/server';
-
 import { getClientIp } from './http-utils';
 
 // ═══════════════════════════════════════════════════════════
@@ -128,7 +126,7 @@ const globalStore = new SlidingWindowStore();
  * - If neither present → allow (same-origin or direct call, still rate-limited)
  * - In dev mode → always allow
  */
-function checkOrigin(request: NextRequest): boolean {
+function checkOrigin(request: Request): boolean {
   if (isDev) return true;
 
   const origin = request.headers.get('origin');
@@ -155,7 +153,7 @@ export type RateLimitFailure =
   | { status: 429; code: 'RATE_LIMITED'; error: string; retryAfterS: number };
 
 export function getRateLimitFailure(
-  request: NextRequest,
+  request: Request,
   config: RateLimitConfig,
 ): RateLimitFailure | null {
   // 1. Origin check
@@ -164,7 +162,7 @@ export function getRateLimitFailure(
   }
 
   const ip = getClientIp(request);
-  const scope = request.nextUrl.pathname;
+  const scope = new URL(request.url).pathname;
 
   // 2. Per-IP limits (each rule has its own bucket)
   for (const rule of config.perIp) {
@@ -198,12 +196,12 @@ export function getRateLimitFailure(
 }
 
 export function checkRateLimit(
-  request: NextRequest,
+  request: Request,
   config: RateLimitConfig,
-): NextResponse | null {
+): Response | null {
   const failure = getRateLimitFailure(request, config);
   if (!failure) return null;
-  return NextResponse.json(
+  return Response.json(
     { code: failure.code, error: failure.error },
     {
       status: failure.status,
