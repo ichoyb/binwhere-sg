@@ -10,7 +10,6 @@ export interface Dependency {
 // Each exception applies to one edge. Removing it from the graph also requires removing it here.
 export const exceptions = [
   'A04 app/src/lib/rate-limit.ts value next/server',
-  'A05 mobile/src/lib/destination.ts type ../hooks/useGeolocation',
   'A05 mobile/src/lib/straight-line-distance.ts type ../hooks/useGeolocation',
   'A07 packages/mcp/src/guidance.ts value ../../core/src',
   'A07 packages/mcp/src/points.ts value ../../core/src',

@@ -1,23 +1,15 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import type { NearbyPoint, NearbyChannel } from '@/types/app';
-import type { ApiErrorCode, ItemKind } from '@binwhere/core';
-import { ApiError, fetchNearby } from '@/lib/api-client';
+import {
+  getNearbySearchPolicy, resolveNearbyWithPolicy,
+  type ApiErrorCode, type ItemKind, type NearbyChannel, type NearbyPoint,
+} from '@binwhere/core';
+import { fetchNearby } from '@/lib/api-client';
 
-/** Cache key for deduplication */
-function cacheKey(lat: number, lng: number, channel: string, acceptedItem?: string, itemKind?: ItemKind): string {
-  return `${lat.toFixed(4)},${lng.toFixed(4)},${channel}${acceptedItem ? `,accepted:${acceptedItem}` : ''}${itemKind ? `,kind:${itemKind}` : ''}`;
-}
-
-/** Module-level cache to deduplicate across component instances */
 const nearbyCache = new Map<string, { points: NearbyPoint[]; timestamp: number }>();
-const CACHE_TTL = 60_000; // 1 minute
+const CACHE_TTL = 60_000;
 
-/**
- * Fetch nearby recycling points.
- * Deduplicates requests with same location+channel within 1 minute.
- */
 export function useNearby(
   userLocation: { lat: number; lng: number } | null,
   channel: NearbyChannel | null,
@@ -35,9 +27,9 @@ export function useNearby(
       return;
     }
 
-    const key = cacheKey(userLocation.lat, userLocation.lng, channel, acceptedItem, itemKind);
-
-    // Check cache first
+    const { lat, lng } = userLocation;
+    const policy = getNearbySearchPolicy({ channel, acceptedItem, itemKind }, 'web');
+    const key = JSON.stringify([lat.toFixed(4), lng.toFixed(4), policy]);
     const cached = nearbyCache.get(key);
     if (cached && Date.now() - cached.timestamp < CACHE_TTL) {
       setPoints(cached.points);
@@ -45,7 +37,6 @@ export function useNearby(
       return;
     }
 
-    // Skip if same request already in-flight
     if (lastKeyRef.current === key && loading) return;
     lastKeyRef.current = key;
 
@@ -53,27 +44,21 @@ export function useNearby(
     setLoading(true);
     setError(null);
 
-    fetchNearby({
-      lat: userLocation.lat,
-      lng: userLocation.lng,
-      channel,
-      limit: 20,
-      ...(acceptedItem && { acceptedItem }),
-      ...(itemKind && { itemKind }),
-    })
-      .then((data) => {
-        if (!cancelled) {
-          setPoints(data.results);
-          setLoading(false);
-          nearbyCache.set(key, { points: data.results, timestamp: Date.now() });
-        }
-      })
-      .catch((err) => {
-        if (!cancelled) {
-          setError(err instanceof ApiError ? err.code : 'UNKNOWN');
-          setLoading(false);
-        }
-      });
+    void resolveNearbyWithPolicy(
+      policy,
+      async params => (await fetchNearby({ lat, lng, ...params })).results,
+      { throwIfCancelled() { if (cancelled) throw new Error('Nearby search cancelled'); } },
+    ).then((outcome) => {
+      if (cancelled) return;
+      if (outcome.status === 'error') {
+        setError(outcome.code);
+      } else {
+        const results = outcome.status === 'empty' ? [] : outcome.points;
+        setPoints(results);
+        nearbyCache.set(key, { points: results, timestamp: Date.now() });
+      }
+      setLoading(false);
+    });
 
     return () => {
       cancelled = true;

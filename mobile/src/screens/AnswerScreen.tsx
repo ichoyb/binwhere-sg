@@ -1,19 +1,19 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentRef } from 'react';
 import {
   ActivityIndicator, Animated, Linking, Pressable, ScrollView, Share, StyleSheet, Text, View, useWindowDimensions,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
-  getResultShareText, getResultTitleKey, requiresEwasteCollection, ALBA_COLLECTION_URL,
-  LOW_CONFIDENCE_THRESHOLD, t, type ClassifyResult, type Locale, type NearbyPoint, type TranslationKey,
+  buildResultPlan, getResultShareText, getResultTitleKey, ALBA_COLLECTION_URL,
+  LOW_CONFIDENCE_THRESHOLD, t, type ClassifyResult, type Locale, type TranslationKey,
 } from '@binwhere/core';
 import { GlassPanel } from '../components/Glass';
 import { AreaPicker } from '../components/AreaPicker';
 import { AreaControls, LocationFailureActions } from '../components/LocationControls';
 import { WalkingRouteDetails } from '../components/WalkingRouteDetails';
-import { useWalkingRoute } from '../hooks/useWalkingRoute';
+import { useAnswerDestination, type DestinationState } from '../hooks/useAnswerDestination';
 import { routeMapData } from '../map/route-data';
-import { answerInitiallyExpanded, automaticDestination, destinationLayers, findDestination, optionalDestination, type DestinationQuery } from '../lib/destination';
+import { answerInitiallyExpanded, destinationLayers, optionalDestination, type DestinationQuery } from '../lib/destination';
 import { openLink } from '../lib/open-link';
 import { reportError } from '../lib/reporting';
 import { destinationCamera, islandCamera } from '../map/camera';
@@ -21,17 +21,9 @@ import { emptyMapData } from '../map/MapLayers';
 import { useSharedMap } from '../map/SharedMap';
 import { useAppState } from '../state/AppState';
 import { dark } from '../theme/dark';
-import type { UserLocation } from '../hooks/useGeolocation';
-import { getMobileError } from '../lib/api-error';
-import { locationFailureNotice, sameLocationSelection, type LocationFailure } from '../lib/location-source';
+import { sameLocationSelection } from '../lib/location-source';
 import { announce, focusAccessibility } from '../lib/accessibility';
 import { answerHeaderLabel, destinationAnnouncement } from '../lib/accessibility-text';
-
-type DestinationState =
-  | { kind: 'idle' | 'loading' }
-  | { kind: 'found'; point: NearbyPoint; user: UserLocation }
-  | { kind: 'notice'; message: TranslationKey; reason?: LocationFailure }
-  | { kind: 'failed'; message: string };
 
 export function AnswerScreen({ result, locale, photo, onClose, onScanAgain }: {
   result: ClassifyResult;
@@ -40,23 +32,22 @@ export function AnswerScreen({ result, locale, photo, onClose, onScanAgain }: {
   onClose: () => void;
   onScanAgain: () => void;
 }) {
-  const { resolveLocation, locationSelection, getLocationSelection, locationPermission,
-    selectArea, useDeviceLocation } = useAppState();
+  const { locationSelection, getLocationSelection, selectArea, useDeviceLocation } = useAppState();
   const [choosingArea, setChoosingArea] = useState(false);
-  const finding = useRef(false);
-  const nearbyRequest = useRef<AbortController | null>(null);
   const { ready, reduceMotion, width, height, move, moveAndWait, setDestination, setRoute, setDistance, setAnswerLayers } = useSharedMap();
   const insets = useSafeAreaInsets();
   const { fontScale } = useWindowDimensions();
   const [expanded, setExpanded] = useState(() => answerInitiallyExpanded(result));
-  const [query, setQuery] = useState<DestinationQuery | null>(() => automaticDestination(result));
-  const [retry, setRetry] = useState(0);
-  const [destination, setDestinationState] = useState<DestinationState>({ kind: 'idle' });
   const [landed, setLanded] = useState<DestinationState | null>(null);
-  const routeTarget = useMemo(() => destination.kind === 'found'
-    ? { origin: destination.user, destination: { lat: destination.point.lat, lng: destination.point.lng } }
-    : null, [destination]);
-  const walking = useWalkingRoute(routeTarget);
+  const onSearchStart = useCallback((query: DestinationQuery) => {
+    setAnswerLayers(destinationLayers(query));
+    setDestination(emptyMapData);
+    setRoute(emptyMapData);
+    setDistance(emptyMapData);
+    setLanded(null);
+  }, [setAnswerLayers, setDestination, setRoute, setDistance]);
+  const { query, setQuery, destination, walking, cancelForLocationChange, retryDestination } =
+    useAnswerDestination(result, locale, onSearchStart);
   const [photoHidden, setPhotoHidden] = useState(false);
   const [framing, setFraming] = useState<{ destination: DestinationState; height: number } | null>(null);
   const cardRef = useRef<ComponentRef<typeof View>>(null);
@@ -71,7 +62,7 @@ export function AnswerScreen({ result, locale, photo, onClose, onScanAgain }: {
   const channel = result.channel;
   const titleKey = getResultTitleKey(result);
   const headline = action?.title ?? (titleKey ? t(locale, titleKey) : result.reason);
-  const collection = requiresEwasteCollection(result);
+  const plan = buildResultPlan(result);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => focusAccessibility(headerRef.current));
@@ -90,47 +81,6 @@ export function AnswerScreen({ result, locale, photo, onClose, onScanAgain }: {
     setDistance(emptyMapData);
     setAnswerLayers(null);
   }, [setDestination, setRoute, setDistance, setAnswerLayers]);
-
-  useEffect(() => {
-    if (!query) return;
-    let cancelled = false;
-    const source = getLocationSelection();
-    const controller = new AbortController();
-    nearbyRequest.current = controller;
-    const current = () => !cancelled && sameLocationSelection(source, getLocationSelection());
-    finding.current = true;
-    setAnswerLayers(destinationLayers(query));
-    setDestination(emptyMapData);
-    setRoute(emptyMapData);
-    setDistance(emptyMapData);
-    setLanded(null);
-    setDestinationState({ kind: 'loading' });
-    void (async () => {
-      try {
-        const located = await resolveLocation();
-        if (!current()) return;
-        if (located.kind === 'failed') {
-          setDestinationState({ kind: 'notice', message: locationFailureNotice(located.reason).message, reason: located.reason });
-          return;
-        }
-        const user = located.location;
-        const point = await findDestination(query, user, controller.signal);
-        if (current()) setDestinationState(point ? { kind: 'found', point, user }
-          : { kind: 'notice', message: 'nearby.noPoints' });
-      } catch (error) {
-        if (current()) setDestinationState({ kind: 'failed', message: getMobileError(error, locale) });
-      } finally {
-        if (current()) finding.current = false;
-      }
-    })();
-    return () => { cancelled = true; controller.abort(); };
-  }, [query, retry, locale, resolveLocation, locationSelection, getLocationSelection,
-    setAnswerLayers, setDestination, setRoute, setDistance]);
-
-  useEffect(() => {
-    if (destination.kind === 'notice' && destination.reason === 'denied'
-      && locationPermission?.granted && !finding.current) setRetry((value) => value + 1);
-  }, [destination, locationPermission?.granted]);
 
   useEffect(() => {
     const data = landed === destination && walking.route.kind === 'success'
@@ -226,13 +176,12 @@ export function AnswerScreen({ result, locale, photo, onClose, onScanAgain }: {
                 <Text style={styles.item} maxFontSizeMultiplier={2}>{result.item}</Text>
                 <Text style={styles.headline}>{headline}</Text>
               </Pressable>
-              {channel === 'bulky_waste' && destination.kind !== 'idle' ?
+              {plan.kind === 'drop_off' && plan.role === 'donation_alternative' && destination.kind !== 'idle' ?
                 <Text style={styles.name} accessibilityRole="header">{t(locale, 'result.considerDonating')}</Text> : null}
               {query && locationSelection.locationSource === 'manual' ? <AreaControls
                 area={locationSelection.area} locale={locale} onChangeArea={(trigger) => { areaTrigger.current = trigger; setChoosingArea(true); }}
                 onUseLocation={() => {
-                  nearbyRequest.current?.abort(); walking.cancel();
-                  setDestinationState({ kind: 'loading' }); useDeviceLocation();
+                  cancelForLocationChange(); useDeviceLocation();
                 }}
                 buttonStyle={styles.button} textStyle={styles.accent} labelStyle={styles.body} /> : null}
               {destination.kind === 'found' ? <View style={styles.target}>
@@ -248,13 +197,13 @@ export function AnswerScreen({ result, locale, photo, onClose, onScanAgain }: {
                 : destination.kind === 'notice' ? <View>
                   <Text style={styles.body}>{t(locale, destination.message)}</Text>
                   {destination.reason ? <LocationFailureActions locale={locale} reason={destination.reason}
-                    retryKey="shared.tryAgain" onRetry={() => setRetry((value) => value + 1)}
+                    retryKey="shared.tryAgain" onRetry={retryDestination}
                     onChooseArea={(trigger) => { areaTrigger.current = trigger; setChoosingArea(true); }} buttonStyle={styles.button} textStyle={styles.accent} /> : null}
                 </View>
                 : destination.kind === 'failed' ? <View style={styles.section}>
                   <Text style={styles.body}>{destination.message}</Text>
                   <Pressable accessibilityRole="button" accessibilityLabel={t(locale, 'shared.tryAgain')}
-                    onPress={() => setRetry((value) => value + 1)} style={styles.button}>
+                    onPress={retryDestination} style={styles.button}>
                     <Text style={styles.accent}>{t(locale, 'shared.tryAgain')}</Text>
                   </Pressable>
                 </View> : null}
@@ -278,7 +227,7 @@ export function AnswerScreen({ result, locale, photo, onClose, onScanAgain }: {
                     <Text style={styles.name} accessibilityRole="header">{t(locale, 'result.beforeYouGo')}</Text>
                     {result.preparation.map((step, index) => <Text key={index} style={styles.body}>{index + 1}. {step}</Text>)}
                   </View> : null}
-                  {collection ? <Pressable accessibilityRole="link"
+                  {plan.kind === 'doorstep_collection' ? <Pressable accessibilityRole="link"
                     accessibilityLabel={t(locale, 'ewaste.collection.book')}
                     onPress={() => void openLink(ALBA_COLLECTION_URL).catch(reportError)}
                     style={[styles.button, fontScale > 1 && styles.collectionLink]}>
@@ -327,11 +276,9 @@ export function AnswerScreen({ result, locale, photo, onClose, onScanAgain }: {
         setChoosingArea(false);
       }} onSelect={(area) => {
         areaSelected.current = true;
-        nearbyRequest.current?.abort();
-        walking.cancel();
-        setDestinationState({ kind: 'loading' });
+        cancelForLocationChange();
         setDestination(emptyMapData); setRoute(emptyMapData); setDistance(emptyMapData);
-        selectArea(area); setChoosingArea(false); setRetry((value) => value + 1);
+        selectArea(area); setChoosingArea(false); retryDestination();
       }} />
     </View>
   );

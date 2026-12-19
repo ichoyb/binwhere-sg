@@ -1,15 +1,15 @@
 import {
-  getResultDestinationQuery, type ResultDestinationQuery,
+  buildResultPlan, getNearbySearchPolicy, resolveNearbyWithPolicy, type ResultDestinationQuery,
   type ClassifyResult, type NearbyPoint, type PointsLayer,
 } from '@binwhere/core';
 import { fetchNearby } from '../api/client';
-import type { UserLocation } from '../hooks/useGeolocation';
+import type { Coordinates } from './location-source';
 
 export type DestinationQuery = ResultDestinationQuery;
 
 export function automaticDestination(result: ClassifyResult): DestinationQuery | null {
-  if (result.channel === 'blue_bin' || result.channel === null) return null;
-  return getResultDestinationQuery(result);
+  const plan = buildResultPlan(result);
+  return plan.kind === 'drop_off' && plan.query.channel !== 'blue_bin' ? plan.query : null;
 }
 
 export function answerInitiallyExpanded(result: ClassifyResult): boolean {
@@ -17,8 +17,9 @@ export function answerInitiallyExpanded(result: ClassifyResult): boolean {
 }
 
 export function optionalDestination(result: ClassifyResult): DestinationQuery | null {
-  if (result.channel === 'blue_bin') return { channel: 'blue_bin' };
-  if (result.next_action?.type === 'check_container_type') return { channel: 'return_point' };
+  const plan = buildResultPlan(result);
+  if (plan.kind === 'drop_off' && plan.query.channel === 'blue_bin') return plan.query;
+  if (plan.kind === 'verify_container' && plan.action === 'check_container_type') return plan.query;
   return null;
 }
 
@@ -39,12 +40,19 @@ export function destinationLayers(query: DestinationQuery): PointsLayer[] {
 
 export async function findDestination(
   query: DestinationQuery,
-  location: UserLocation,
+  location: Coordinates,
   signal?: AbortSignal,
 ): Promise<NearbyPoint | null> {
-  const params = { ...query, ...location, limit: 1 };
-  const local = await fetchNearby({ ...params, radius: 1 }, signal);
-  if (local.results.length) return local.results[0];
-  const wider = await fetchNearby({ ...params, radius: 5 }, signal);
-  return wider.results[0] ?? null;
+  const policy = getNearbySearchPolicy(query, 'mobile');
+  const outcome = await resolveNearbyWithPolicy(
+    policy,
+    async params => (await fetchNearby({ ...location, ...params }, signal)).results,
+    {
+      throwIfCancelled() {
+        if (signal?.aborted) throw signal.reason ?? new Error('API request cancelled');
+      },
+    },
+  );
+  if (outcome.status === 'error') throw outcome.error;
+  return outcome.status === 'empty' ? null : outcome.points[0];
 }

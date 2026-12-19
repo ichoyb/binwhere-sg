@@ -136,3 +136,7 @@ export { getItemCategories } from './data/item-categories-i18n';
 
 export type { PlanningArea } from './data/planning-areas';
 export { PLANNING_AREAS, getPlanningArea } from './data/planning-areas';
+
+export { getNearbySearchPolicy, resolveNearbyWithPolicy } from './nearby-policy';
+export type { NearbySearchPolicy, NearbyOutcome } from './nearby-policy';
+export { buildResultPlan, type ResultPlan } from './result-plan';

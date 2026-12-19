@@ -65,6 +65,12 @@ async function main() {
     }
     let requests = 0;
     globalThis.fetch = async () => { requests++; throw new Error('offline'); };
+    const controller = new AbortController();
+    controller.abort();
+    await assert.rejects(findDestination({ channel: 'return_point' }, { lat: 1.3691, lng: 103.8454 }, controller.signal),
+      error => error === controller.signal.reason);
+    assert.equal(requests, 0);
+    console.log('PASS pre-cancelled searches preserve the abort reason and send no requests');
     await assert.rejects(findDestination({ channel: 'return_point' }, { lat: 1.3691, lng: 103.8454 }));
     assert.equal(requests, 1);
     console.log('PASS nearby uses 1 km then 5 km only if empty, returns no point or propagates failure');

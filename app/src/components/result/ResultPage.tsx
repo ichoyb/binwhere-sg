@@ -1,24 +1,16 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { getResultDestinationQuery, getResultTitleKey, requiresEwasteCollection, ALBA_COLLECTION_URL } from '@binwhere/core';
-import dynamic from 'next/dynamic';
+import { buildResultPlan, getResultTitleKey, ALBA_COLLECTION_URL } from '@binwhere/core';
 import type { ClassifyResult } from '@/lib/ai/types';
 import type { Locale } from '@/lib/i18n/types';
 import { t, type TranslationKey } from '@/lib/i18n';
-import { trackNearbyViewOnce } from '@/lib/analytics';
-import { STATUS_CONFIG, isSingaporeCoordinates } from '@/lib/constants';
+import { STATUS_CONFIG, CHANNEL_DISPLAY_CONFIG, isSingaporeCoordinates } from '@/lib/constants';
 import ConfidenceBadge from '@/components/result/ConfidenceBadge';
-import RecyclingPointCard from '@/components/shared/RecyclingPointCard';
+import NearbyDestinationSection from '@/components/nearby/NearbyDestinationSection';
 import StatusIcon from '@/components/shared/StatusIcon';
-import ViewToggle from '@/components/nearby/ViewToggle';
-import { useNearby } from '@/hooks/useNearby';
-import { CHANNEL_DISPLAY_CONFIG } from '@/lib/constants';
 import HazardousInfoCard from '@/components/result/HazardousInfoCard';
 import BcrsInfoCard from '@/components/result/BcrsInfoCard';
 import { generateShareCard } from '@/lib/share-card';
-
-const NearbyMapView = dynamic(() => import('@/components/nearby/NearbyMapView'), { ssr: false });
 
 interface ResultPageProps {
   result: ClassifyResult;
@@ -64,56 +56,21 @@ export default function ResultPage({
   locale,
 }: ResultPageProps) {
   const action = result.next_action;
-  const destinationQuery = getResultDestinationQuery(result);
-  const destination = destinationQuery?.channel ?? null;
-  const nearbyChannel = result.channel === 'bulky_waste' ? null : destination;
+  const plan = buildResultPlan(result);
   const titleKey = getResultTitleKey(result);
-  const collection = requiresEwasteCollection(result);
+  const collection = plan.kind === 'doorstep_collection';
   const isHazardous = result.channel === 'hazardous';
   const isBcrsReturn = result.channel === 'return_point';
   const isInSingapore = userLocation
     ? isSingaporeCoordinates(userLocation.lat, userLocation.lng)
     : false;
 
-  const { points, loading: nearbyLoading } = useNearby(
-    isInSingapore ? userLocation : null,
-    nearbyChannel,
-    undefined,
-    destinationQuery?.itemKind,
-  );
-
-  const { points: donationPoints, loading: donationLoading } = useNearby(
-    isInSingapore ? userLocation : null,
-    result.channel === 'bulky_waste' ? 'donation' : null,
-    undefined,
-    result.channel === 'bulky_waste' ? destinationQuery?.itemKind : undefined,
-  );
-
-  const [nearbyMode, setNearbyMode] = useState<'list' | 'map'>('map');
-  const [donationMode, setDonationMode] = useState<'list' | 'map'>('map');
-
-  useEffect(() => {
-    if (nearbyChannel && points.length > 0) {
-      trackNearbyViewOnce(result, nearbyChannel, 'result_inline');
-    }
-    if (result.channel === 'bulky_waste' && donationPoints.length > 0) {
-      trackNearbyViewOnce(result, 'donation', 'result_inline');
-    }
-  }, [result, nearbyChannel, points.length, donationPoints.length]);
   const statusCfg = STATUS_CONFIG[result.status];
   const channelCfg = result.channel ? CHANNEL_DISPLAY_CONFIG[result.channel] : null;
   // Use channel color when available so header matches map markers
   const config = channelCfg
     ? { ...statusCfg, color: channelCfg.color, bgColor: channelCfg.bgColor, textColor: channelCfg.textColor, borderColor: channelCfg.borderColor }
     : statusCfg;
-
-  const nearbyHeadingKeyMap: Record<string, TranslationKey> = {
-    blue_bin: 'result.nearbyBlueBins',
-    return_point: 'result.nearbyReturnPoints',
-    textile: 'result.nearbyTextileBins',
-    donation: 'result.nearbyDonationPoints',
-  };
-  const nearbyHeading = nearbyChannel ? t(locale, nearbyHeadingKeyMap[nearbyChannel] ?? 'result.nearbyEwastePoints') : '';
 
   return (
     <div className="min-h-full bg-bg">
@@ -265,91 +222,16 @@ export default function ResultPage({
         {/* BCRS info card */}
         {isBcrsReturn && <BcrsInfoCard locale={locale} />}
 
-        {/* Nearby points section */}
-        {nearbyLoading && (
-          <div className="bg-white rounded-card p-4 border border-gray-100 animate-pulse">
-            <div className="h-4 bg-gray-200 rounded w-1/3 mb-2" />
-            <div className="h-3 bg-gray-200 rounded w-2/3" />
-          </div>
-        )}
-        {points.length > 0 && (
-          <div>
-            <div className="flex items-center justify-between gap-2 mb-2">
-              <h3 className="text-caption font-semibold text-gray-700 min-w-0">{t(locale, 'result.nearby')} {nearbyHeading}</h3>
-              <ViewToggle mode={nearbyMode} onChange={setNearbyMode} locale={locale} />
-            </div>
-            {nearbyMode === 'list' ? (
-              <div className="space-y-2">
-                {points.map((point, i) => (
-                  <RecyclingPointCard key={`${point.name}-${i}`} point={point} locale={locale} />
-                ))}
-              </div>
-            ) : (
-              <div className="rounded-card overflow-hidden border border-gray-100" style={{ height: '350px' }}>
-                <NearbyMapView
-                  points={points}
-                  userLocation={userLocation}
-                  channel={destination}
-                  locale={locale}
-                />
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Bulky waste: also show donation points accepting Furniture */}
-        {donationLoading && result.channel === 'bulky_waste' && (
-          <div className="bg-white rounded-card p-4 border border-gray-100 animate-pulse">
-            <div className="h-4 bg-gray-200 rounded w-1/3 mb-2" />
-            <div className="h-3 bg-gray-200 rounded w-2/3" />
-          </div>
-        )}
-        {donationPoints.length > 0 && result.channel === 'bulky_waste' && (
-          <div>
-            <div className="flex items-center justify-between gap-2 mb-2">
-              <h3 className="text-caption font-semibold text-gray-700 min-w-0">{t(locale, 'result.considerDonating')}</h3>
-              <ViewToggle mode={donationMode} onChange={setDonationMode} locale={locale} />
-            </div>
-            {donationMode === 'list' ? (
-              <div className="space-y-2">
-                {donationPoints.slice(0, 5).map((point, i) => (
-                  <RecyclingPointCard key={`donation-${point.name}-${i}`} point={point} locale={locale} />
-                ))}
-              </div>
-            ) : (
-              <div className="rounded-card overflow-hidden border border-gray-100" style={{ height: '350px' }}>
-                <NearbyMapView
-                  points={donationPoints.slice(0, 5)}
-                  userLocation={userLocation}
-                  channel="donation"
-                  locale={locale}
-                />
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Location / region messages */}
-        {(nearbyChannel || isHazardous) && !isHazardous && !userLocation && geoLoading && (
-          <div className="bg-blue-50 rounded-card p-4 border border-blue-100 text-center">
-            <p className="text-caption text-blue-700 font-medium">{t(locale, 'result.gettingLocation')}</p>
-          </div>
-        )}
-        {nearbyChannel && !userLocation && !geoLoading && (
-          <button
-            onClick={onRequestLocation}
-            className="w-full bg-blue-50 rounded-card p-4 border border-blue-100 text-center active:bg-blue-100/70"
-          >
-            <p className="text-caption text-blue-700 font-medium">{t(locale, 'result.tapToFind')}</p>
-            <p className="text-caption text-blue-500 mt-1">{t(locale, 'result.requiresLocation')}</p>
-          </button>
-        )}
-        {nearbyChannel && userLocation && !isInSingapore && (
-          <div className="bg-amber-50 rounded-card p-4 border border-amber-100 text-center">
-            <p className="text-caption text-amber-700 font-medium">{t(locale, 'result.onlyInSG')}</p>
-            <p className="text-caption text-amber-500 mt-1">{t(locale, 'result.sgDataOnly')}</p>
-          </div>
-        )}
+        <NearbyDestinationSection
+          key={plan.kind === 'drop_off' ? plan.role : 'primary'}
+          result={result}
+          plan={plan}
+          userLocation={userLocation}
+          locale={locale}
+          source="result_inline"
+          geoLoading={geoLoading}
+          onRequestLocation={onRequestLocation}
+        />
 
         {/* Scan again */}
         <button
