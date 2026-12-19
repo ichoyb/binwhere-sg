@@ -1,6 +1,6 @@
-import type { UserLocation } from '../hooks/useGeolocation';
+import type { Coordinates } from './location-source';
 
-export function straightLineKm(origin: UserLocation, destination: readonly number[]): number {
+export function straightLineKm(origin: Coordinates, destination: readonly number[]): number {
   const [lng, lat] = destination;
   const radians = Math.PI / 180;
   const a = Math.sin((lat - origin.lat) * radians / 2) ** 2

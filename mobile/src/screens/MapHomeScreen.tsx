@@ -2,9 +2,7 @@ import {
   DATA_LICENSE_URL, ewasteAcceptTranslationKey, isSingaporeCoordinates, t,
   type Locale, type PointsLayer, type RouteRequest, type TranslationKey,
 } from '@binwhere/core';
-import {
-  Camera, Map, type CameraRef, type MapRef, type PressEvent, type ViewStateChangeEvent,
-} from '@maplibre/maplibre-react-native';
+import { Camera, Map, type PressEvent } from '@maplibre/maplibre-react-native';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type ComponentRef } from 'react';
 import {
   ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, Text, View,
@@ -25,15 +23,15 @@ import { reportError } from '../lib/reporting';
 import { openLink } from '../lib/open-link';
 import { straightLineKm } from '../lib/straight-line-distance';
 import { MapLayers, emptyMapData, type MapLabels } from '../map/MapLayers';
-import { cameraCommand, createMapCamera, destinationCamera, islandCamera, neighborhoodCamera, type MapCameraTarget } from '../map/camera';
-import { startupCameraDecision } from '../map/startup-camera';
+import { destinationCamera, neighborhoodCamera } from '../map/camera';
+import { useHomeMapCamera } from '../map/useHomeMapCamera';
 import { pointsToGeoJSON, pointTypes, type MapPoints } from '../map/points';
-import { mapStyle, neighborhoodMinZoom, pointColors } from '../map/style';
+import { mapStyle, pointColors } from '../map/style';
 import { useAppState } from '../state/AppState';
 import { dark } from '../theme/dark';
 import { SharedMapContext } from '../map/SharedMap';
 import { routeMapData } from '../map/route-data';
-import { locationFailureNotice, sameLocationSelection, type Coordinates, type LocationFailure } from '../lib/location-source';
+import { locationFailureNotice, sameLocationSelection, type LocationFailure } from '../lib/location-source';
 import { announce, focusAccessibility } from '../lib/accessibility';
 import { destinationAnnouncement } from '../lib/accessibility-text';
 
@@ -54,9 +52,6 @@ interface Props {
 export function MapHomeScreen({ locale, onSearch, onCamera, onBcrsEntry, homeVisible, attributionAboveChildren, searchOpen, children }: Props) {
   const insets = useSafeAreaInsets();
   const { width, height, fontScale } = useWindowDimensions();
-  const initial = useRef(cameraCommand(islandCamera(width, height), 0)).current;
-  const mapRef = useRef<MapRef>(null);
-  const cameraRef = useRef<CameraRef>(null);
   const searchButton = useRef<ComponentRef<typeof Pressable>>(null);
   const areaTrigger = useRef<ComponentRef<typeof Pressable> | null>(null);
   const areaSelected = useRef(false);
@@ -65,11 +60,6 @@ export function MapHomeScreen({ locale, onSearch, onCamera, onBcrsEntry, homeVis
   const noticeLabel = useRef<ComponentRef<typeof Text>>(null);
   const pointOrigin = useRef<ComponentRef<typeof Text>>(null);
   const wasSearchOpen = useRef(searchOpen);
-  const startupLocation = useRef<Coordinates | null>(null);
-  const startupDecided = useRef(false);
-  const userMoved = useRef(false);
-  const [ready, setReady] = useState(false);
-  const [neighborhood, setNeighborhood] = useState(false);
   const [layersOpen, setLayersOpen] = useState(false);
   const [visibleTypes, setVisibleTypes] = useState<PointsLayer[]>([...pointTypes]);
   const [selected, setSelected] = useState<MapPoints['features'][number] | null>(null);
@@ -86,7 +76,6 @@ export function MapHomeScreen({ locale, onSearch, onCamera, onBcrsEntry, homeVis
   const [controlsHeight, setControlsHeight] = useState(0);
   const [routeLocating, setRouteLocating] = useState(false);
   const locationRequest = useRef(0);
-  const cameraSettled = useRef<(() => void) | null>(null);
   const walking = useWalkingRoute(homeRequest);
   const cancelWalkingRoute = walking.cancel;
   const [answerLayers, setAnswerLayers] = useState<PointsLayer[] | null>(null);
@@ -155,32 +144,14 @@ export function MapHomeScreen({ locale, onSearch, onCamera, onBcrsEntry, homeVis
     if (!homeVisible) { setSelected(null); clearHomeRoute(); }
   }, [homeVisible, clearHomeRoute]);
 
-  const move = useCallback(async (target: MapCameraTarget, durationMs = 1000) => {
-    const camera = createMapCamera(mapRef.current!, cameraRef.current!);
-    if (reduceMotion) await camera.jumpTo(target);
-    else await camera.flyTo(target, durationMs);
-  }, [reduceMotion]);
-
-  useEffect(() => {
-    if (!startupLocation.current && origin
-      && (locationSelection.locationSource === 'manual' || locationPermission?.granted)) {
-      startupLocation.current = origin;
-    }
-    const decision = startupCameraDecision({ ready, hasLocation: startupLocation.current !== null,
-      homeVisible, userMoved: userMoved.current, decided: startupDecided.current });
-    if (decision === 'wait') return;
-    startupDecided.current = true;
-    if (decision === 'skip') return;
-    const { lng, lat } = startupLocation.current!;
-    void move(neighborhoodCamera([lng, lat]), 2000)
-      .catch((error) => reportError(error, { operation: 'startup-map-camera' }));
-  }, [ready, origin, homeVisible, locationSelection, locationPermission?.granted, move]);
-
-  const moveAndWait = useCallback(async (target: MapCameraTarget, durationMs = 1000) => {
-    cameraSettled.current?.();
-    await move(target, durationMs);
-    await new Promise<void>((resolve) => { cameraSettled.current = resolve; });
-  }, [move]);
+  const { ready, neighborhood, move, moveAndWait, selectAt, mapProps, cameraProps } = useHomeMapCamera({
+    width, height, reduceMotion, homeVisible,
+    startupOrigin: locationSelection.locationSource === 'manual' || locationPermission?.granted ? origin : null,
+    onGesture: () => {
+      setAttributionExpanded(false);
+      if (homeVisible && walking.route.kind !== 'success') { setSelected(null); clearHomeRoute(); }
+    },
+  });
 
   useEffect(() => {
     if (!homeRequest || !controlsHeight || !ready) return;
@@ -272,30 +243,12 @@ export function MapHomeScreen({ locale, onSearch, onCamera, onBcrsEntry, homeVis
     setSelected(null);
     setNotice(null);
     setLayersOpen(false);
-    const map = mapRef.current!;
-    const current = await createMapCamera(map, cameraRef.current!).read();
-    if (current.zoom < neighborhoodMinZoom) {
-      userMoved.current = true;
-      await move({ ...current, center: nativeEvent.lngLat,
-        zoom: Math.min(current.zoom + 2, neighborhoodMinZoom) });
-      return;
-    }
-    const [x, y] = nativeEvent.point;
-    const features = await map.queryRenderedFeatures([[x - 14, y - 14], [x + 14, y + 14]], { layers: ['point-core'] });
-    if (features.length > 0) {
-      const point = points.features.find((feature) => String(feature.id) === String(features[0].id));
+    await selectAt(nativeEvent, (id) => {
+      const point = points.features.find((feature) => String(feature.id) === id);
       if (point) { setSelected(point); setNotice(areaNotice); }
-    }
+    });
   };
 
-  const cameraChanged = ({ nativeEvent }: NativeSyntheticEvent<ViewStateChangeEvent>) => {
-    setNeighborhood(nativeEvent.zoom >= neighborhoodMinZoom);
-    if (nativeEvent.userInteraction) {
-      userMoved.current = true;
-      setAttributionExpanded(false);
-      if (homeVisible && walking.route.kind !== 'success') { setSelected(null); clearHomeRoute(); }
-    }
-  };
   const label = (type: PointsLayer) => type === 'return_point' ? 'BCRS'
     : t(locale, `channel.${type}` as TranslationKey);
   const openLicense = () => {
@@ -391,17 +344,10 @@ export function MapHomeScreen({ locale, onSearch, onCamera, onBcrsEntry, homeVis
   return (
     <View style={styles.root}>
       <View style={StyleSheet.absoluteFill} accessible accessibilityLabel={t(locale, 'map.overview')} accessibilityRole="image">
-      <Map ref={mapRef} style={StyleSheet.absoluteFill} mapStyle={mapStyle} attribution={false}
+      <Map {...mapProps} style={StyleSheet.absoluteFill} mapStyle={mapStyle} attribution={false}
         logo={false} compass={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
-        onDidFinishLoadingMap={() => setReady(true)} onRegionIsChanging={cameraChanged}
-        onRegionDidChange={(event) => {
-          cameraChanged(event);
-          const resolve = cameraSettled.current;
-          cameraSettled.current = null;
-          resolve?.();
-        }}
         onPress={(event) => { if (ready && homeVisible) void pressMap(event).catch(reportError); }}>
-        <Camera ref={cameraRef} initialViewState={initial} />
+        <Camera {...cameraProps} />
         <MapLayers points={points} visiblePointTypes={answerLayers ?? visibleTypes} user={user} destination={destination} route={route} distance={distance}
           neighborhood={neighborhood} reduceMotion={reduceMotion} />
       </Map>

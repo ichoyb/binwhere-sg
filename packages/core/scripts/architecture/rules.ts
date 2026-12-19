@@ -8,9 +8,7 @@ export interface Dependency {
 }
 
 // Each exception applies to one edge. Removing it from the graph also requires removing it here.
-export const exceptions = [
-  'A05 mobile/src/lib/straight-line-distance.ts type ../hooks/useGeolocation',
-];
+export const exceptions: readonly string[] = [];
 
 const core = 'packages/core/';
 const mcp = 'packages/mcp/';
