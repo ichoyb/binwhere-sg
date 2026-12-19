@@ -2,17 +2,18 @@ import assert from 'node:assert/strict';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { gzipSync, gunzipSync } from 'node:zlib';
+import { POINT_LAYER_FILES } from '@binwhere/core';
 
 import { assertSnapshotFresh, GEO_DATA_POLICIES, sha256, validateGeoData } from './geo-data-quality';
 import { TEXTILE_MAXIMUM_AGE_DAYS } from './convert-textile-data';
 import { parseEwasteDescription } from '../src/lib/ewaste';
 
 export const GEO_DATA_FILES = {
-  recyclingBins: 'recycling-bins.json',
-  ewaste: 'ewaste-recycling-points.json',
-  textile: 'textile-bins.json',
-  reuseChannels: 'reuse-channels.json',
-  returnPoints: 'return-points.json',
+  recyclingBins: POINT_LAYER_FILES.blue_bin,
+  ewaste: POINT_LAYER_FILES.ewaste,
+  textile: POINT_LAYER_FILES.textile,
+  reuseChannels: POINT_LAYER_FILES.donation,
+  returnPoints: POINT_LAYER_FILES.return_point,
 } as const;
 
 export interface GeoDataManifestEntry {

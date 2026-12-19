@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {
   createMcpHandler,
   MCP_TOOLS,
+  readMcpSnapshot,
   type GuidanceOutput,
   type FindPointsOutput,
   type McpItemGuide,
@@ -465,6 +466,22 @@ function callTool<T>(name: string, args: Record<string, unknown>, id = 1) {
     lng: 103.9467,
   });
   assert.equal(both.isError, true);
+}
+
+{
+  const point = { type: 'Point', coordinates: [103.82, 1.33] };
+  const readLayer = (layer: string) => layer === 'ewaste' ? [
+    { geometry: point, properties: { OBJECTID: 12, DESCRIPTION: 'unknown' } },
+    { geometry: point, properties: { DESCRIPTION: 'E-waste collection drive; E-waste accepted: All regulated consumer products under First Schedule at https://go.gov.sg/prod-def-sl' } },
+    { geometry: point, properties: { Description: '<th>DESCRIPTION</th><td> Bin collection; E-waste accepted: Batteries only </td>' } },
+    { geometry: { type: 'Polygon', coordinates: [] }, properties: {} },
+  ] : [];
+  assert.throws(() => readMcpSnapshot({}, readLayer, 'verified'), /OBJECTID 12: unknown DESCRIPTION/);
+  const external = readMcpSnapshot({}, readLayer, 'external');
+  assert.equal(external.dataDate, 'unknown');
+  const site = { channel: 'ewaste', name: 'E-Waste Point', address: '', postalCode: '', lat: 1.33, lng: 103.82 };
+  assert.deepEqual(external.points, [site, site, { ...site, accepts: 'Batteries', ewasteAccepts: ['battery'] }]);
+  console.log('PASS verified snapshots reject unknown descriptions, external snapshots retain untagged sites');
 }
 
 console.log('All @binwhere/mcp unit tests passed');

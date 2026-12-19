@@ -12,7 +12,19 @@
     "binwhere-mcp": "./src/stdio.ts"
   },
   "sideEffects": false,
+  "scripts": {
+    "start": "node --import tsx src/stdio.ts",
+    "test:unit": "node --import tsx scripts/mcp.test.ts"
+  },
   "peerDependencies": {
     "@binwhere/core": "*"
+  },
+  "devDependencies": {
+    "@binwhere/core": "file:../core",
+    "tsx": "4.21.0"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "fsevents": false
   }
 }

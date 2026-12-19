@@ -11,11 +11,6 @@ export interface Dependency {
 export const exceptions = [
   'A04 app/src/lib/rate-limit.ts value next/server',
   'A05 mobile/src/lib/straight-line-distance.ts type ../hooks/useGeolocation',
-  'A07 packages/mcp/src/guidance.ts value ../../core/src',
-  'A07 packages/mcp/src/points.ts value ../../core/src',
-  'A07 packages/mcp/src/stdio.ts value ../../core/src',
-  'A07 packages/mcp/src/types.ts type ../../core/src',
-  "A06 packages/mcp/src/stdio.ts value import(seoItemsPath) via path.resolve(here, '..', '..', '..', 'app', 'src', 'data', 'seo-items.ts')",
 ];
 
 const core = 'packages/core/';

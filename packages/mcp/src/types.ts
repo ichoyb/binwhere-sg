@@ -5,7 +5,8 @@ import type {
   EwasteAccept,
   ItemKind,
   NearbyChannel,
-} from '../../core/src';
+  PointsLayer,
+} from '@binwhere/core';
 
 export interface McpItemGuide {
   readonly slug: string;
@@ -17,7 +18,7 @@ export interface McpItemGuide {
 }
 
 export interface McpPointRecord {
-  readonly channel: 'blue_bin' | 'return_point' | 'ewaste' | 'textile' | 'donation';
+  readonly channel: PointsLayer;
   readonly name: string;
   readonly address: string;
   readonly postalCode: string;

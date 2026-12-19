@@ -140,3 +140,5 @@ export { PLANNING_AREAS, getPlanningArea } from './data/planning-areas';
 export { getNearbySearchPolicy, resolveNearbyWithPolicy } from './nearby-policy';
 export type { NearbySearchPolicy, NearbyOutcome } from './nearby-policy';
 export { buildResultPlan, type ResultPlan } from './result-plan';
+export { getEwasteAccepts, parseEwasteDescription } from './ewaste-collection';
+export { POINT_LAYER_FILES, parsePointProperties } from './point-details';

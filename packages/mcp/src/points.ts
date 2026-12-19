@@ -13,7 +13,7 @@ import {
   type ItemKind,
   type NearbyChannel,
   type PlanningArea,
-} from '../../core/src';
+} from '@binwhere/core';
 import type {
   FindPointsInput,
   FindPointsOutput,

@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import { checkBoundaries } from './check-boundaries';
-import { exceptions } from './rules';
 
 function check(files: Record<string, string>, allowed?: readonly string[]) {
   return checkBoundaries(new Map(Object.entries(files)), allowed);
@@ -60,11 +59,13 @@ assert.deepEqual(check({
   [mcp]: "import fs from 'node:fs'",
 }), []);
 
-const legacy = "const seoItemsPath = path.resolve(here, '..', '..', '..', 'app', 'src', 'data', 'seo-items.ts'); import(seoItemsPath)";
-const allowed = exceptions.filter(key => key.startsWith('A06 '));
+rejects('A06', mcp, "const seoItemsPath = path.resolve('app', 'src', 'data', 'seo-items.ts'); import(seoItemsPath)");
+rejects('A07', mcp, "import type { ItemKind } from '../../core/src'");
+const legacy = "const target = path.resolve(here, 'legacy.ts'); import(target)";
+const allowed = [`A06 ${mcp} value import(target) via path.resolve(here, 'legacy.ts')`];
 assert.deepEqual(check({ [mcp]: legacy }, allowed), []);
-assert.equal(check({ [mcp]: legacy + '; import(seoItemsPath)' }, allowed).length, 1);
-assert.equal(check({ [mcp]: legacy.replace('seo-items.ts', 'other.ts') }, allowed).length, 2);
+assert.equal(check({ [mcp]: legacy + '; import(target)' }, allowed).length, 1);
+assert.equal(check({ [mcp]: legacy.replace('legacy.ts', 'other.ts') }, allowed).length, 2);
 assert.match(check({ [mcp]: '' }, allowed)[0], /Unused exception/);
 const typed = 'A05 mobile/src/lib/logic.ts type ../hooks/location';
 assert.deepEqual(check({ [mobile]: "import type { T } from '../hooks/location'" }, [typed]), []);

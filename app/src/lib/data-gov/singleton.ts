@@ -1,8 +1,15 @@
+import type { PointsLayer } from '@binwhere/core';
 import { SpatialIndex } from './geo/spatial-index';
 import { DATASET_IDS } from './shared/constants';
-import type { GeoJSONFeatureCollection } from './shared/types';
-import * as fs from 'fs';
-import * as path from 'path';
+import { readPointLayer } from './snapshot';
+
+const datasetLayers = {
+  RECYCLING_BINS: 'blue_bin',
+  EWASTE_RECYCLING_POINTS: 'ewaste',
+  TEXTILE_BINS: 'textile',
+  REUSE_CHANNELS: 'donation',
+  RETURN_POINTS: 'return_point',
+} as const satisfies Record<keyof typeof DATASET_IDS, PointsLayer>;
 
 const indexes = new Map<string, SpatialIndex>();
 let loaded = false;
@@ -10,24 +17,13 @@ let loaded = false;
 function ensureLoaded(): void {
   if (loaded) return;
 
-  const generatedDir = path.join(process.cwd(), 'src', 'data', 'generated');
-
-  for (const [key, datasetId] of Object.entries(DATASET_IDS)) {
-    const fileName = key.toLowerCase().replace(/_/g, '-') + '.json';
-    const filePath = path.join(generatedDir, fileName);
-
-    if (!fs.existsSync(filePath)) {
-      throw new Error(`[data-gov] Generated file not found: ${filePath}. Run "npm run prebuild" first.`);
-    }
-
-    const raw = fs.readFileSync(filePath, 'utf-8');
-    const geojson = JSON.parse(raw) as GeoJSONFeatureCollection;
-
+  for (const key of Object.keys(datasetLayers) as (keyof typeof DATASET_IDS)[]) {
+    const features = readPointLayer(datasetLayers[key]);
     const spatialIndex = new SpatialIndex();
-    spatialIndex.buildFromFeatures(geojson.features);
+    spatialIndex.buildFromFeatures(features);
 
-    indexes.set(datasetId, spatialIndex);
-    console.log(`[data-gov] Loaded ${key}: ${geojson.features.length} features, spatial index built`);
+    indexes.set(DATASET_IDS[key], spatialIndex);
+    console.log(`[data-gov] Loaded ${key}: ${features.length} features, spatial index built`);
   }
 
   loaded = true;

@@ -1,3 +1,9 @@
+import guides from '../data/guides.json';
+import type { McpItemGuide } from './types';
+
+export const MCP_GUIDES = guides as readonly McpItemGuide[];
+export { readMcpSnapshot } from './snapshot';
+
 export type {
   ContainerMaterial,
   DepositMarkState,

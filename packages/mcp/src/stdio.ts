@@ -4,63 +4,10 @@ import * as path from 'node:path';
 import * as readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
-import {
-  formatReturnPointOpeningHours,
-  ITEM_CATEGORIES,
-  SITE_URL,
-  type EwasteAccept,
-} from '../../core/src';
+import { ITEM_CATEGORIES, POINT_LAYER_FILES, SITE_URL } from '@binwhere/core';
 import { createMcpHandler } from './protocol';
-import type { McpItemGuide, McpPointRecord } from './types';
-
-interface GeoFeature {
-  geometry?: { type?: string; coordinates?: [number, number] };
-  properties?: Record<string, unknown>;
-}
-
-interface GeoCollection {
-  features: GeoFeature[];
-}
-
-interface DataManifest {
-  generatedAt?: string;
-}
-
-const LAYER_FILES: ReadonlyArray<{
-  channel: McpPointRecord['channel'];
-  file: string;
-}> = [
-  { channel: 'blue_bin', file: 'recycling-bins.json' },
-  { channel: 'return_point', file: 'return-points.json' },
-  { channel: 'ewaste', file: 'ewaste-recycling-points.json' },
-  { channel: 'textile', file: 'textile-bins.json' },
-  { channel: 'donation', file: 'reuse-channels.json' },
-];
-
-const EWASTE_ACCEPT_BY_DESC: ReadonlyMap<string, { accepts: string; tags: readonly EwasteAccept[] }> = new Map([
-  ['Bin collection; E-waste accepted: ICT equipment, Batteries and Lamps only', { accepts: 'ICT equipment, Batteries, Lamps', tags: ['ict', 'battery', 'lamp'] }],
-  ['Bin collection; E-waste accepted: Batteries and Lamps only', { accepts: 'Batteries, Lamps', tags: ['battery', 'lamp'] }],
-  ['Bin collection; E-waste accepted: Batteries only', { accepts: 'Batteries', tags: ['battery'] }],
-  ['Manned collection (Contact staff for disposal); ; ; E-waste accepted: ICT equipment and Batteries only', { accepts: 'ICT equipment, Batteries', tags: ['ict', 'battery'] }],
-  ['Bin collection; E-waste accepted: Non-regulated products only; E.g. Small household appliances, gaming consoles, audio systems, power supplies', { accepts: 'Small appliances', tags: ['non_regulated'] }],
-  ['Manned collection (Contact staff for disposal); ; ; E-waste accepted: ICT equipment, Batteries and Lamps only', { accepts: 'ICT equipment, Batteries, Lamps', tags: ['ict', 'battery', 'lamp'] }],
-  ['Manned collection (Contact staff for disposal); ; ; E-waste accepted: Batteries and Lamps only', { accepts: 'Batteries, Lamps', tags: ['battery', 'lamp'] }],
-  ['Drop-off and Bin collection; All regulated consumer products under First Schedule at https://go.gov.sg/prod-def-sl, Large Household Appliances, ICT Equipment, Portable Batteries, Lamps, Electric Mobility Devices', { accepts: 'All regulated e-waste', tags: ['all_regulated'] }],
-]);
-
-function toTitleCase(value: string): string {
-  return value.toLowerCase().replace(/\b\w/g, (ch) => ch.toUpperCase());
-}
-
-function parseDescriptionHtml(html: string): Record<string, string> {
-  const attrs: Record<string, string> = {};
-  const pattern = /<th>(\w+)<\/th>\s*<td>(.*?)<\/td>/g;
-  let match: RegExpExecArray | null;
-  while ((match = pattern.exec(html)) !== null) {
-    attrs[match[1]] = match[2].trim();
-  }
-  return attrs;
-}
+import { readMcpSnapshot } from './snapshot';
+import type { McpItemGuide } from './types';
 
 function slugify(name: string): string {
   return name.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -69,7 +16,7 @@ function slugify(name: string): string {
 function resolveDataDir(): { dir: string; compressed: boolean } {
   const envDir = process.env.BINWHERE_DATA_DIR;
   if (envDir && fs.existsSync(path.join(envDir, 'data-manifest.json'))) {
-    const compressed = fs.existsSync(path.join(envDir, 'recycling-bins.json.gz'));
+    const compressed = fs.existsSync(path.join(envDir, POINT_LAYER_FILES.blue_bin + '.gz'));
     return { dir: envDir, compressed };
   }
 
@@ -91,129 +38,23 @@ function resolveDataDir(): { dir: string; compressed: boolean } {
   );
 }
 
-function readJsonFile<T>(filePath: string, compressed: boolean): T {
-  const fullPath = compressed ? `${filePath}.gz` : filePath;
-  const raw = fs.readFileSync(fullPath);
-  const text = compressed ? gunzipSync(raw).toString('utf8') : raw.toString('utf8');
-  return JSON.parse(text) as T;
+function loadPointsFromDir(dir: string, compressed: boolean) {
+  const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'data-manifest.json'), 'utf8'));
+  return readMcpSnapshot(manifest, (layer) => {
+    const file = POINT_LAYER_FILES[layer] + (compressed ? '.gz' : '');
+    const raw = fs.readFileSync(path.join(dir, file));
+    return JSON.parse((compressed ? gunzipSync(raw) : raw).toString('utf8')).features;
+  }, 'external');
 }
 
-function loadPointsFromDir(dir: string, compressed: boolean): { points: McpPointRecord[]; dataDate: string } {
-  const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'data-manifest.json'), 'utf8')) as DataManifest;
-  const dataDate = typeof manifest.generatedAt === 'string'
-    ? manifest.generatedAt.slice(0, 10)
-    : 'unknown';
-
-  const points: McpPointRecord[] = [];
-  for (const { channel, file } of LAYER_FILES) {
-    const collection = readJsonFile<GeoCollection>(path.join(dir, file), compressed);
-    for (const feature of collection.features) {
-      if (feature.geometry?.type !== 'Point' || !Array.isArray(feature.geometry.coordinates)) continue;
-      const [lng, lat] = feature.geometry.coordinates;
-      if (typeof lat !== 'number' || typeof lng !== 'number') continue;
-
-      const props = feature.properties ?? {};
-      const parsedHtml = typeof props.Description === 'string' && props.Description
-        ? parseDescriptionHtml(props.Description)
-        : {};
-      const prop = (name: string) =>
-        (typeof props[name] === 'string' ? (props[name] as string) : '') || parsedHtml[name] || '';
-
-      const block = prop('ADDRESSBLOCKHOUSENUMBER');
-      const street = prop('ADDRESSSTREETNAME');
-      const building = prop('ADDRESSBUILDINGNAME');
-      const postalCode = prop('ADDRESSPOSTALCODE');
-
-      let name = '';
-      let address = '';
-      if (channel === 'blue_bin') {
-        const parts: string[] = [];
-        if (block) parts.push(`Blk ${block}`);
-        if (street) parts.push(toTitleCase(street));
-        name = parts.join(' ') || (building ? toTitleCase(building) : 'Blue Bin');
-        address = building ? toTitleCase(building) : '';
-      } else if (channel === 'textile') {
-        name = prop('NAME') || 'Textile Bin';
-        address = prop('DESCRIPTION');
-      } else if (channel === 'return_point') {
-        name = prop('NAME') || 'Return Point';
-        address = prop('FULLADDRESS');
-      } else if (channel === 'donation') {
-        name = prop('NAME') || 'Donation Point';
-        address = prop('FULLADDRESS') || [block, street, building].filter(Boolean).join(', ');
-      } else {
-        name = prop('NAME') || (typeof props.Name === 'string' ? props.Name : '') || 'E-Waste Point';
-        address = street;
-      }
-
-      let accepts: string | undefined;
-      let ewasteAccepts: readonly EwasteAccept[] | undefined;
-      let donationCategories: readonly string[] | undefined;
-      let openingHours: string | undefined;
-
-      if (channel === 'ewaste') {
-        const desc = prop('DESCRIPTION').trim().replace(/\s+/g, ' ');
-        const parsed = EWASTE_ACCEPT_BY_DESC.get(desc);
-        if (parsed) {
-          accepts = parsed.accepts;
-          ewasteAccepts = parsed.tags;
-        }
-      } else if (channel === 'donation') {
-        const acceptedItems = prop('ACCEPTEDITEMS');
-        if (acceptedItems) {
-          accepts = acceptedItems;
-          donationCategories = acceptedItems.split(',').map((s) => s.trim()).filter(Boolean);
-        }
-      } else if (channel === 'return_point') {
-        openingHours = formatReturnPointOpeningHours(props.OPENING_HOURS);
-      }
-
-      points.push({
-        channel,
-        name,
-        address,
-        postalCode,
-        lat,
-        lng,
-        ...(accepts ? { accepts } : {}),
-        ...(ewasteAccepts ? { ewasteAccepts } : {}),
-        ...(donationCategories ? { donationCategories } : {}),
-        ...(openingHours ? { openingHours } : {}),
-      });
-    }
-  }
-
-  return { points, dataDate };
-}
-
-async function loadGuides(): Promise<McpItemGuide[]> {
-  // Prefer the full 75 curated production guides when running inside the BinWhere repo.
-  const here = path.dirname(fileURLToPath(import.meta.url));
-  const seoItemsPath = path.resolve(here, '..', '..', '..', 'app', 'src', 'data', 'seo-items.ts');
-  if (fs.existsSync(seoItemsPath)) {
-    try {
-      const mod = (await import(seoItemsPath)) as {
-        SEO_ITEMS?: ReadonlyArray<{
-          slug: string;
-          name: string;
-          alsoKnownAs: readonly string[];
-          result: McpItemGuide['result'];
-          singaporeNote: string;
-        }>;
-      };
-      if (Array.isArray(mod.SEO_ITEMS) && mod.SEO_ITEMS.length > 0) {
-        return mod.SEO_ITEMS.map((entry) => ({
-          slug: entry.slug,
-          name: entry.name,
-          aliases: entry.alsoKnownAs,
-          result: entry.result,
-          singaporeNote: entry.singaporeNote,
-          guideUrl: `${SITE_URL}/items/${entry.slug}`,
-        }));
-      }
-    } catch {
-      // Fall through to @binwhere/core baseline categories.
-    }
+function loadGuides(): McpItemGuide[] {
+  // Standalone installations may ship only the Core categories.
+  const file = new URL('../data/guides.json', import.meta.url);
+  try {
+    const guides = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (Array.isArray(guides) && guides.length > 0) return guides;
+  } catch (error) {
+    if (!(error instanceof SyntaxError) && (error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
   }
 
   const guides: McpItemGuide[] = [];
@@ -236,7 +77,7 @@ async function loadGuides(): Promise<McpItemGuide[]> {
 async function main() {
   const { dir, compressed } = resolveDataDir();
   const { points, dataDate } = loadPointsFromDir(dir, compressed);
-  const guides = await loadGuides();
+  const guides = loadGuides();
   const handler = createMcpHandler({ guides, points, dataDate, serverVersion: '0.1.0' });
 
   // Never log to stdout in stdio transport — stdout is reserved strictly for JSON-RPC frames.

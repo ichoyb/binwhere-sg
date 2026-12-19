@@ -31,18 +31,30 @@ Example MCP client config:
 
 ### Option 2: Local Offline `stdio` Mode (From This Repository)
 
-Runs 100% locally against the bundled Singapore open-data snapshot (`app/data/geo-snapshot`) with zero network calls to BinWhere:
+Install the locked dependencies from the repository root with Node 24. The Web app is optional.
+
+```sh
+npm ci --prefix packages/core
+npm ci --prefix packages/mcp
+npm run test:unit --prefix packages/mcp
+```
+
+Run `npm start --silent` in `packages/mcp` or configure the client as shown below. Only JSON-RPC frames go to stdout.
 
 ```json
 {
   "mcpServers": {
     "binwhere": {
-      "command": "npx",
-      "args": ["tsx", "/path/to/binwhere/packages/mcp/src/stdio.ts"]
+      "command": "npm",
+      "args": ["--prefix", "/path/to/binwhere/packages/mcp", "--silent", "start"]
     }
   }
 }
 ```
+
+The server reads local points from `BINWHERE_DATA_DIR`, the prepared Web data, or the bundled compressed snapshot in `app/data/geo-snapshot`. No request goes to BinWhere. The standalone server falls back to Core categories if the curated `data/guides.json` file is missing.
+
+After editing the Web item guides, run `npm run mcp:guides:update` in `app` and include the regenerated JSON with the source change. Web unit tests check the projection and compare both MCP transports.
 
 ## Privacy
 

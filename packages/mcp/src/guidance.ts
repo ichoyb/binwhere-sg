@@ -8,7 +8,7 @@ import {
   type ChannelType,
   type ClassifyResult,
   type ItemKind,
-} from '../../core/src';
+} from '@binwhere/core';
 import type {
   ContainerMaterial,
   DepositMarkState,

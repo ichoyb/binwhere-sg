@@ -22,6 +22,9 @@
       }
     ],
     "paths": {
+      "@binwhere/core": [
+        "./node_modules/@binwhere/core"
+      ],
       "@/*": [
         "./src/*"
       ]
