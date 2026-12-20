@@ -1,0 +1,61 @@
+# dependencies
+node_modules/
+mobile/.expo/
+mobile/dist/
+*.jks
+*.p8
+*.p12
+*.mobileprovision
+
+# testing
+coverage/
+
+# next.js
+.next/
+out/
+
+# production
+build/
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+.env
+.env.bak-*
+
+# build-time generated data
+app/src/data/generated/
+app/src/data/.generated-staging-*/
+app/src/data/generated.staging-*/
+app/data/geo-snapshot.staging-*/
+app/public/map-assets-files/
+app/public/map-assets-files.staging-*/
+
+# Classification evaluation: paid-run outputs, and fixture photos that must never be committed
+app/scripts/classify-eval/results/*
+!app/scripts/classify-eval/results/.gitkeep
+app/scripts/classify-eval/fixtures/cache/
+app/scripts/benchmark/results/*
+!app/scripts/benchmark/results/.gitkeep
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# media assets (screenshots, banners, etc.)
+/media/
+
+# claude
+.claude/
+
+# Store screenshots: shots, composites and the review video stay local; the driver project is generated
+scripts/store-shots/work/
+scripts/store-shots/sim/driver/ShotDriver.xcodeproj/

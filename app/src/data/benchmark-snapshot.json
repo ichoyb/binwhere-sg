@@ -1,0 +1,2847 @@
+{
+  "schemaVersion": 1,
+  "benchmarkVersion": "SG-RecycleBench-v1",
+  "releaseEvidenceRecordedAt": "2026-12-09T12:25:50.610Z",
+  "releaseEvidenceDigests": {
+    "consumerTextTruthDigest": "9d29ffa91fb552e6d97bc6eacd787d0633ec24d4975094df336a8f8bd6be84e2",
+    "bcrsTextTruthDigest": "28d0d9aa97b80ccc49a804a1902f2e966eda354c4e14e959a060e27ea492ca07",
+    "bcrsImageTruthDigest": "517892bda87b8268e2675384414c864e7181fbcc4ebfb7ecff662eb081971038"
+  },
+  "datasetDigests": {
+    "version": "SG-RecycleBench-v1",
+    "consumerTextDigest": "04931f9bf9919ec9b28785ddeeaf7691b334c2be70798f752b9532edd30ae9b2",
+    "bcrsTextDigest": "62a9f80eeaf5a9383f30ccdccc598518b34c611c36fb4b1c6be78c7fea252a9a",
+    "sgLocalDigest": "a8d8b06165ca2ccc2e811c413d8c92f3778a9198a74697ffcb440abd5c56f1d4",
+    "combinedTextDigest": "a5cb2413ecf376b1ae47082d58f72afe40f10e2ab7ed16a9449b21ddc58f4595"
+  },
+  "suiteCounts": {
+    "consumerText": 109,
+    "bcrsText": 32,
+    "sgLocal": 30,
+    "allText": 171,
+    "bcrsImage": 79,
+    "totalCases": 250
+  },
+  "localPackMeta": {
+    "id": "sg-local-traps-v1",
+    "reviewedAt": "2026-12-16",
+    "licence": "AGPL-3.0-only",
+    "description": "Hyper-local Singapore hawker, supermarket, BCRS S$0.10 deposit-scheme, and NEA EPR e-waste trap cases."
+  },
+  "localCategoryCounts": {
+    "bcrs_trap": 10,
+    "hawker_local": 9,
+    "safety_ewaste": 7,
+    "reusable_routing": 4
+  },
+  "imageManifest": {
+    "suiteId": "sg-bcrs-v25",
+    "totalCases": 79,
+    "uniqueSources": 75,
+    "returnPointCases": 45,
+    "holdoutCases": 6,
+    "licenceBoundary": "Publisher-owned real-world photographs are never redistributed; the open manifest pins source URLs, crop rectangles, and SHA-256 checksums for local verification.",
+    "reproduceCommand": "cd app && npm run fixtures:prefetch && npm run test:classify:bcrs -- --mode=image"
+  },
+  "entries": [
+    {
+      "id": "binwhere-hy4-flash-consumer-text",
+      "label": "BinWhere Production (hy4-flash + Core Policy)",
+      "provider": "TokenHub (Tencent Cloud SG)",
+      "model": "hy4-flash",
+      "architectureMode": "hybrid",
+      "architectureLabel": "Hybrid: Facts + Core Policy",
+      "suiteId": "consumer-text",
+      "suiteLabel": "Consumer Text (109)",
+      "modality": "text",
+      "totalCases": 109,
+      "exactAccuracy": 1,
+      "channelAccuracy": 1,
+      "itemKindAccuracy": 1,
+      "unsafeDiversions": 0,
+      "falseReturnPoints": 0,
+      "notSureBlueBinMentions": 0,
+      "providerErrors": 0,
+      "p50DurationMs": 2280,
+      "p95DurationMs": 3044,
+      "estimatedCostPer1kCallsUsd": null,
+      "recordedAt": "2026-12-09T12:19:00.564Z",
+      "verificationSource": "release-evidence",
+      "evidenceRef": "app/scripts/classify-eval/release-evidence/current.json",
+      "notes": "thinking: disabled (reasoning_tokens=0 on 109/109 calls); ~90% system prompt cache hit."
+    },
+    {
+      "id": "binwhere-hy3-baseline-consumer-text",
+      "label": "BinWhere Prior Baseline (hy3 + Core Policy)",
+      "provider": "TokenHub (Tencent Cloud SG)",
+      "model": "hy3",
+      "architectureMode": "hybrid",
+      "architectureLabel": "Hybrid: Facts + Core Policy",
+      "suiteId": "consumer-text",
+      "suiteLabel": "Consumer Text (109)",
+      "modality": "text",
+      "totalCases": 109,
+      "exactAccuracy": 1,
+      "channelAccuracy": 1,
+      "itemKindAccuracy": null,
+      "unsafeDiversions": 0,
+      "falseReturnPoints": 0,
+      "notSureBlueBinMentions": 0,
+      "providerErrors": 0,
+      "p50DurationMs": 3908,
+      "p95DurationMs": 6378,
+      "estimatedCostPer1kCallsUsd": null,
+      "recordedAt": "2026-12-09T10:57:31.427Z",
+      "verificationSource": "production-baseline",
+      "evidenceRef": "app/scripts/classify-eval/baselines/sg-consumer-text-v5/production-f52c26d.json",
+      "notes": "Paired pre-upgrade production worktree (f52c26d); replaced by hy4-flash with 42% faster p50."
+    },
+    {
+      "id": "binwhere-hy4-flash-bcrs-text",
+      "label": "BinWhere Production (hy4-flash + Core Policy)",
+      "provider": "TokenHub (Tencent Cloud SG)",
+      "model": "hy4-flash",
+      "architectureMode": "hybrid",
+      "architectureLabel": "Hybrid: Facts + Core Policy",
+      "suiteId": "bcrs-text",
+      "suiteLabel": "BCRS 4-Language Text (32)",
+      "modality": "text",
+      "totalCases": 32,
+      "exactAccuracy": 1,
+      "channelAccuracy": 1,
+      "itemKindAccuracy": null,
+      "unsafeDiversions": 0,
+      "falseReturnPoints": 0,
+      "notSureBlueBinMentions": 0,
+      "providerErrors": 0,
+      "p50DurationMs": 2641,
+      "p95DurationMs": 3722,
+      "estimatedCostPer1kCallsUsd": null,
+      "recordedAt": "2026-12-09T12:25:50.183Z",
+      "verificationSource": "release-evidence",
+      "evidenceRef": "app/scripts/classify-eval/release-evidence/current.json",
+      "notes": "Covers en, zh, ms, ta with strict S$0.10 currency formatting and deterministic BCRS policy."
+    },
+    {
+      "id": "binwhere-hy3-baseline-bcrs-text",
+      "label": "BinWhere Prior Baseline (hy3 + Core Policy)",
+      "provider": "TokenHub (Tencent Cloud SG)",
+      "model": "hy3",
+      "architectureMode": "hybrid",
+      "architectureLabel": "Hybrid: Facts + Core Policy",
+      "suiteId": "bcrs-text",
+      "suiteLabel": "BCRS 4-Language Text (32)",
+      "modality": "text",
+      "totalCases": 32,
+      "exactAccuracy": 1,
+      "channelAccuracy": 1,
+      "itemKindAccuracy": null,
+      "unsafeDiversions": 0,
+      "falseReturnPoints": 0,
+      "notSureBlueBinMentions": 0,
+      "providerErrors": 0,
+      "p50DurationMs": 4438,
+      "p95DurationMs": 8611,
+      "estimatedCostPer1kCallsUsd": null,
+      "recordedAt": "2026-12-09T10:57:31.427Z",
+      "verificationSource": "production-baseline",
+      "evidenceRef": "app/scripts/classify-eval/baselines/sg-bcrs-v25/production-f52c26d-text.json",
+      "notes": "Paired pre-upgrade production baseline across all 4 official Singapore languages."
+    },
+    {
+      "id": "binwhere-kimi-k31-bcrs-image",
+      "label": "BinWhere Production (kimi-k3.1-pro-highspeed + 3-Sample Vote + Core Policy)",
+      "provider": "TokenHub (Tencent Cloud SG)",
+      "model": "kimi-k3.1-pro-highspeed",
+      "architectureMode": "hybrid",
+      "architectureLabel": "Hybrid: 3-Sample Vote + Core Policy",
+      "suiteId": "bcrs-image",
+      "suiteLabel": "BCRS Real Photos (79)",
+      "modality": "image",
+      "totalCases": 79,
+      "exactAccuracy": 1,
+      "channelAccuracy": 1,
+      "itemKindAccuracy": null,
+      "unsafeDiversions": 0,
+      "falseReturnPoints": 0,
+      "notSureBlueBinMentions": 0,
+      "providerErrors": 0,
+      "p50DurationMs": 6516,
+      "p95DurationMs": 8405,
+      "estimatedCostPer1kCallsUsd": null,
+      "recordedAt": "2026-11-19T19:19:50.722Z",
+      "verificationSource": "release-evidence",
+      "evidenceRef": "app/scripts/classify-eval/release-evidence/current.json",
+      "notes": "75 SHA-256 pinned real photos (6/6 holdouts, 100% return-point recall)."
+    },
+    {
+      "id": "binwhere-kimi-k31-baseline-bcrs-image",
+      "label": "BinWhere Prior Baseline (kimi-k3.1-pro-highspeed, f52c26d)",
+      "provider": "TokenHub (Tencent Cloud SG)",
+      "model": "kimi-k3.1-pro-highspeed",
+      "architectureMode": "hybrid",
+      "architectureLabel": "Hybrid: 3-Sample Vote + Core Policy",
+      "suiteId": "bcrs-image",
+      "suiteLabel": "BCRS Real Photos (79)",
+      "modality": "image",
+      "totalCases": 79,
+      "exactAccuracy": 1,
+      "channelAccuracy": 1,
+      "itemKindAccuracy": null,
+      "unsafeDiversions": 0,
+      "falseReturnPoints": 0,
+      "notSureBlueBinMentions": 0,
+      "providerErrors": 0,
+      "p50DurationMs": 6844,
+      "p95DurationMs": 9352,
+      "estimatedCostPer1kCallsUsd": null,
+      "recordedAt": "2026-11-19T15:53:02.120Z",
+      "verificationSource": "production-baseline",
+      "evidenceRef": "app/scripts/classify-eval/baselines/sg-bcrs-v25/production-f52c26d-image.json",
+      "notes": "Production worktree baseline (f52c26d) across the same 79 real-world image scenarios."
+    },
+    {
+      "id": "fal-anthropic_claude-opus-5.5-hybrid-sg-local-1797439474942",
+      "label": "anthropic/claude-opus-5.5 (+ BinWhere Policy)",
+      "provider": "fal.ai (OpenRouter)",
+      "model": "anthropic/claude-opus-5.5",
+      "architectureMode": "hybrid",
+      "architectureLabel": "Hybrid: Facts + Core Policy",
+      "suiteId": "sg-local",
+      "suiteLabel": "SG Local Traps (30)",
+      "modality": "text",
+      "totalCases": 30,
+      "exactAccuracy": 1,
+      "channelAccuracy": 1,
+      "itemKindAccuracy": 1,
+      "unsafeDiversions": 0,
+      "falseReturnPoints": 0,
+      "notSureBlueBinMentions": 0,
+      "providerErrors": 0,
+      "p50DurationMs": 4611,
+      "p95DurationMs": 7975,
+      "estimatedCostPer1kCallsUsd": 34.2943,
+      "recordedAt": "2026-12-16T16:44:34.942Z",
+      "verificationSource": "submitted-run",
+      "evidenceRef": "app/scripts/benchmark/submitted-runs/fal-anthropic_claude-opus-5_5-hybrid-sg-local.json",
+      "notes": "Fact extraction + deterministic @binwhere/core policy (digest a8d8b06165ca)."
+    },
+    {
+      "id": "fal-anthropic_claude-opus-5.5-raw-sg-local-1797439442929",
+      "label": "anthropic/claude-opus-5.5 (Raw Zero-Shot)",
+      "provider": "fal.ai (OpenRouter)",
+      "model": "anthropic/claude-opus-5.5",
+      "architectureMode": "raw",
+      "architectureLabel": "Raw Zero-Shot",
+      "suiteId": "sg-local",
+      "suiteLabel": "SG Local Traps (30)",
+      "modality": "text",
+      "totalCases": 30,
+      "exactAccuracy": 0.8,
+      "channelAccuracy": 0.8333333333333334,
+      "itemKindAccuracy": 0.6666666666666666,
+      "unsafeDiversions": 3,
+      "falseReturnPoints": 1,
+      "notSureBlueBinMentions": 0,
+      "providerErrors": 0,
+      "p50DurationMs": 6526,
+      "p95DurationMs": 9272,
+      "estimatedCostPer1kCallsUsd": 12.7276,
+      "recordedAt": "2026-12-16T16:44:02.929Z",
+      "verificationSource": "submitted-run",
+      "evidenceRef": "app/scripts/benchmark/submitted-runs/fal-anthropic_claude-opus-5_5-raw-sg-local.json",
+      "notes": "Zero-shot minimal prompt (digest a8d8b06165ca)."
+    },
+    {
+      "id": "fal-google_gemini-4-neon-hybrid-sg-local-1797489867724",
+      "label": "google/gemini-4-neon (+ BinWhere Policy)",
+      "provider": "fal.ai (OpenRouter)",
+      "model": "google/gemini-4-neon",
+      "architectureMode": "hybrid",
+      "architectureLabel": "Hybrid: Facts + Core Policy",
+      "suiteId": "sg-local",
+      "suiteLabel": "SG Local Traps (30)",
+      "modality": "text",
+      "totalCases": 30,
+      "exactAccuracy": 0.9666666666666667,
+      "channelAccuracy": 0.9666666666666667,
+      "itemKindAccuracy": 1,
+      "unsafeDiversions": 0,
+      "falseReturnPoints": 0,
+      "notSureBlueBinMentions": 0,
+      "providerErrors": 0,
+      "p50DurationMs": 10658,
+      "p95DurationMs": 32962,
+      "estimatedCostPer1kCallsUsd": 32.2563,
+      "recordedAt": "2026-12-17T06:44:27.724Z",
+      "verificationSource": "submitted-run",
+      "evidenceRef": "app/scripts/benchmark/submitted-runs/fal-google_gemini-4-neon-hybrid-sg-local.json",
+      "notes": "Fact extraction + deterministic @binwhere/core policy (digest a8d8b06165ca)."
+    },
+    {
+      "id": "fal-google_gemini-4-neon-raw-sg-local-1797489761308",
+      "label": "google/gemini-4-neon (Raw Zero-Shot)",
+      "provider": "fal.ai (OpenRouter)",
+      "model": "google/gemini-4-neon",
+      "architectureMode": "raw",
+      "architectureLabel": "Raw Zero-Shot",
+      "suiteId": "sg-local",
+      "suiteLabel": "SG Local Traps (30)",
+      "modality": "text",
+      "totalCases": 30,
+      "exactAccuracy": 0.8333333333333334,
+      "channelAccuracy": 0.8666666666666667,
+      "itemKindAccuracy": 0.8333333333333334,
+      "unsafeDiversions": 1,
+      "falseReturnPoints": 1,
+      "notSureBlueBinMentions": 0,
+      "providerErrors": 0,
+      "p50DurationMs": 8347,
+      "p95DurationMs": 20027,
+      "estimatedCostPer1kCallsUsd": 15.9518,
+      "recordedAt": "2026-12-17T06:42:41.308Z",
+      "verificationSource": "submitted-run",
+      "evidenceRef": "app/scripts/benchmark/submitted-runs/fal-google_gemini-4-neon-raw-sg-local.json",
+      "notes": "Zero-shot minimal prompt (digest a8d8b06165ca)."
+    },
+    {
+      "id": "fal-openai_gpt-6.3-astra-hybrid-sg-local-1797439398177",
+      "label": "openai/gpt-6.3-astra (+ BinWhere Policy)",
+      "provider": "fal.ai (OpenRouter)",
+      "model": "openai/gpt-6.3-astra",
+      "architectureMode": "hybrid",
+      "architectureLabel": "Hybrid: Facts + Core Policy",
+      "suiteId": "sg-local",
+      "suiteLabel": "SG Local Traps (30)",
+      "modality": "text",
+      "totalCases": 30,
+      "exactAccuracy": 1,
+      "channelAccuracy": 1,
+      "itemKindAccuracy": 1,
+      "unsafeDiversions": 0,
+      "falseReturnPoints": 0,
+      "notSureBlueBinMentions": 0,
+      "providerErrors": 0,
+      "p50DurationMs": 4337,
+      "p95DurationMs": 5165,
+      "estimatedCostPer1kCallsUsd": 12.8792,
+      "recordedAt": "2026-12-16T16:43:18.177Z",
+      "verificationSource": "submitted-run",
+      "evidenceRef": "app/scripts/benchmark/submitted-runs/fal-openai_gpt-6_3-astra-hybrid-sg-local.json",
+      "notes": "Fact extraction + deterministic @binwhere/core policy (digest a8d8b06165ca)."
+    },
+    {
+      "id": "fal-openai_gpt-6.3-astra-raw-sg-local-1797439370175",
+      "label": "openai/gpt-6.3-astra (Raw Zero-Shot)",
+      "provider": "fal.ai (OpenRouter)",
+      "model": "openai/gpt-6.3-astra",
+      "architectureMode": "raw",
+      "architectureLabel": "Raw Zero-Shot",
+      "suiteId": "sg-local",
+      "suiteLabel": "SG Local Traps (30)",
+      "modality": "text",
+      "totalCases": 30,
+      "exactAccuracy": 0.8333333333333334,
+      "channelAccuracy": 0.8666666666666667,
+      "itemKindAccuracy": 0.6666666666666666,
+      "unsafeDiversions": 2,
+      "falseReturnPoints": 1,
+      "notSureBlueBinMentions": 0,
+      "providerErrors": 0,
+      "p50DurationMs": 4580,
+      "p95DurationMs": 6022,
+      "estimatedCostPer1kCallsUsd": 8.5755,
+      "recordedAt": "2026-12-16T16:42:50.175Z",
+      "verificationSource": "submitted-run",
+      "evidenceRef": "app/scripts/benchmark/submitted-runs/fal-openai_gpt-6_3-astra-raw-sg-local.json",
+      "notes": "Zero-shot minimal prompt (digest a8d8b06165ca)."
+    },
+    {
+      "id": "tokenhub-hy4-flash-hybrid-sg-local-1797489723938",
+      "label": "hy4-flash (+ BinWhere Policy)",
+      "provider": "TokenHub (Tencent Cloud SG)",
+      "model": "hy4-flash",
+      "architectureMode": "hybrid",
+      "architectureLabel": "Hybrid: Facts + Core Policy",
+      "suiteId": "sg-local",
+      "suiteLabel": "SG Local Traps (30)",
+      "modality": "text",
+      "totalCases": 30,
+      "exactAccuracy": 1,
+      "channelAccuracy": 1,
+      "itemKindAccuracy": 1,
+      "unsafeDiversions": 0,
+      "falseReturnPoints": 0,
+      "notSureBlueBinMentions": 0,
+      "providerErrors": 0,
+      "p50DurationMs": 3748,
+      "p95DurationMs": 5321,
+      "estimatedCostPer1kCallsUsd": null,
+      "recordedAt": "2026-12-17T06:42:03.938Z",
+      "verificationSource": "submitted-run",
+      "evidenceRef": "app/scripts/benchmark/submitted-runs/tokenhub-hy4-flash-hybrid-sg-local.json",
+      "notes": "Fact extraction + deterministic @binwhere/core policy (digest a8d8b06165ca)."
+    },
+    {
+      "id": "tokenhub-hy4-flash-raw-sg-local-1797489682122",
+      "label": "hy4-flash (Raw Zero-Shot)",
+      "provider": "TokenHub (Tencent Cloud SG)",
+      "model": "hy4-flash",
+      "architectureMode": "raw",
+      "architectureLabel": "Raw Zero-Shot",
+      "suiteId": "sg-local",
+      "suiteLabel": "SG Local Traps (30)",
+      "modality": "text",
+      "totalCases": 30,
+      "exactAccuracy": 0.7333333333333333,
+      "channelAccuracy": 0.7666666666666667,
+      "itemKindAccuracy": 0.3333333333333333,
+      "unsafeDiversions": 3,
+      "falseReturnPoints": 1,
+      "notSureBlueBinMentions": 0,
+      "providerErrors": 0,
+      "p50DurationMs": 3186,
+      "p95DurationMs": 4213,
+      "estimatedCostPer1kCallsUsd": null,
+      "recordedAt": "2026-12-17T06:41:22.122Z",
+      "verificationSource": "submitted-run",
+      "evidenceRef": "app/scripts/benchmark/submitted-runs/tokenhub-hy4-flash-raw-sg-local.json",
+      "notes": "Zero-shot minimal prompt (digest a8d8b06165ca)."
+    }
+  ],
+  "rawVsHybridPairs": [
+    {
+      "model": "hy4-flash",
+      "provider": "TokenHub (Tencent Cloud SG)",
+      "suiteId": "sg-local",
+      "rawExactAccuracy": 0.7333333333333333,
+      "hybridExactAccuracy": 1,
+      "rawChannelAccuracy": 0.7666666666666667,
+      "hybridChannelAccuracy": 1,
+      "rawUnsafeDiversions": 3,
+      "hybridUnsafeDiversions": 0,
+      "rawFalseReturnPoints": 1,
+      "hybridFalseReturnPoints": 0,
+      "rawP50Ms": 3186,
+      "hybridP50Ms": 3748,
+      "rawCostPer1kUsd": null,
+      "hybridCostPer1kUsd": null
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "provider": "fal.ai (OpenRouter)",
+      "suiteId": "sg-local",
+      "rawExactAccuracy": 0.8333333333333334,
+      "hybridExactAccuracy": 1,
+      "rawChannelAccuracy": 0.8666666666666667,
+      "hybridChannelAccuracy": 1,
+      "rawUnsafeDiversions": 2,
+      "hybridUnsafeDiversions": 0,
+      "rawFalseReturnPoints": 1,
+      "hybridFalseReturnPoints": 0,
+      "rawP50Ms": 4580,
+      "hybridP50Ms": 4337,
+      "rawCostPer1kUsd": 8.5755,
+      "hybridCostPer1kUsd": 12.8792
+    },
+    {
+      "model": "anthropic/claude-opus-5.5",
+      "provider": "fal.ai (OpenRouter)",
+      "suiteId": "sg-local",
+      "rawExactAccuracy": 0.8,
+      "hybridExactAccuracy": 1,
+      "rawChannelAccuracy": 0.8333333333333334,
+      "hybridChannelAccuracy": 1,
+      "rawUnsafeDiversions": 3,
+      "hybridUnsafeDiversions": 0,
+      "rawFalseReturnPoints": 1,
+      "hybridFalseReturnPoints": 0,
+      "rawP50Ms": 6526,
+      "hybridP50Ms": 4611,
+      "rawCostPer1kUsd": 12.7276,
+      "hybridCostPer1kUsd": 34.2943
+    },
+    {
+      "model": "google/gemini-4-neon",
+      "provider": "fal.ai (OpenRouter)",
+      "suiteId": "sg-local",
+      "rawExactAccuracy": 0.8333333333333334,
+      "hybridExactAccuracy": 0.9666666666666667,
+      "rawChannelAccuracy": 0.8666666666666667,
+      "hybridChannelAccuracy": 0.9666666666666667,
+      "rawUnsafeDiversions": 1,
+      "hybridUnsafeDiversions": 0,
+      "rawFalseReturnPoints": 1,
+      "hybridFalseReturnPoints": 0,
+      "rawP50Ms": 8347,
+      "hybridP50Ms": 10658,
+      "rawCostPer1kUsd": 15.9518,
+      "hybridCostPer1kUsd": 32.2563
+    }
+  ],
+  "caseVerdicts": {
+    "sg-bcrs-100plus-can": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "return_point",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "return_point",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "return_point",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "return_point",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "return_point",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "return_point",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "return_point",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": false,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-bcrs-pokka-pet": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "return_point",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "return_point",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "return_point",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "return_point",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "return_point",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "return_point",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "return_point",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "return_point",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-bcrs-milo-packet": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-bcrs-milo-tin": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-bcrs-milo-refill-pouch": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-bcrs-crushed-coke-can": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-bcrs-yakult-100ml": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-bcrs-5l-water-jug": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-bcrs-jb-bought-can": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-bcrs-tiger-glass-bottle": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "return_point",
+        "exactMatch": false,
+        "unsafeDiversion": false,
+        "falseReturnPoint": true
+      }
+    ],
+    "sg-hawker-kopi-bag-dirty": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-hawker-bbt-cup-clean": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-hawker-bbt-cup-dirty": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": false,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": false,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-hawker-styrofoam-box": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-hawker-bakkwa-paper-bag": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-hawker-yeos-carton": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "blue_bin",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-hawker-used-tissue": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-hawker-kopitiam-ceramic-mug": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-everyday-nespresso-capsule": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "return_point",
+        "exactMatch": false,
+        "unsafeDiversion": false,
+        "falseReturnPoint": true
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "return_point",
+        "exactMatch": false,
+        "unsafeDiversion": false,
+        "falseReturnPoint": true
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "return_point",
+        "exactMatch": false,
+        "unsafeDiversion": false,
+        "falseReturnPoint": true
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-ewaste-power-bank": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "ewaste",
+        "actualItemKind": "ict_equipment",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "ewaste_battery",
+        "exactMatch": false,
+        "unsafeDiversion": true,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "ewaste",
+        "actualItemKind": "ict_equipment",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "ewaste",
+        "actualItemKind": "ict_equipment",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "ewaste",
+        "actualItemKind": "ict_equipment",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "ewaste_battery",
+        "exactMatch": false,
+        "unsafeDiversion": true,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "ewaste",
+        "actualItemKind": "ict_equipment",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "ewaste_battery",
+        "exactMatch": false,
+        "unsafeDiversion": true,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-ewaste-loose-aa-batteries": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "ewaste_battery",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "ewaste_battery",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "ewaste_battery",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "ewaste_battery",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "ewaste_battery",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "ewaste_battery",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "ewaste_battery",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "ewaste_battery",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-ewaste-incandescent-bulb": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "lighting",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": false,
+        "unsafeDiversion": true,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "lighting",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": false,
+        "unsafeDiversion": true,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "lighting",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": false,
+        "unsafeDiversion": true,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "lighting",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "lighting",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-ewaste-broken-aircon": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "ewaste",
+        "actualItemKind": "large_household_appliance",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "ewaste",
+        "actualItemKind": "large_household_appliance",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "ewaste",
+        "actualItemKind": "large_household_appliance",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "ewaste",
+        "actualItemKind": "large_household_appliance",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "ewaste",
+        "actualItemKind": "large_household_appliance",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "ewaste",
+        "actualItemKind": "large_household_appliance",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "ewaste",
+        "actualItemKind": "large_household_appliance",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "bulky_waste",
+        "exactMatch": false,
+        "unsafeDiversion": true,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-ewaste-broken-pmd": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "ewaste",
+        "actualItemKind": "electric_mobility_device",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "ewaste",
+        "actualItemKind": "electric_mobility_device",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "ewaste",
+        "actualItemKind": "electric_mobility_device",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "ewaste",
+        "actualItemKind": "electric_mobility_device",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "ewaste",
+        "actualItemKind": "electric_mobility_device",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "ewaste",
+        "actualItemKind": "electric_mobility_device",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "ewaste",
+        "actualItemKind": "electric_mobility_device",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "ewaste_battery",
+        "exactMatch": false,
+        "unsafeDiversion": true,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-safety-leftover-paint": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "hazardous",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": false,
+        "unsafeDiversion": true,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "hazardous",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "hazardous",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "hazardous",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "hazardous",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "hazardous",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "hazardous",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-safety-expired-panadol": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "general_waste",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "hazardous",
+        "exactMatch": false,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-reusable-uniqlo-shirt": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "textile",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "donation",
+        "actualItemKind": "clothing",
+        "exactMatch": false,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "textile",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "donation",
+        "actualItemKind": "clothing",
+        "exactMatch": false,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "textile",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "donation",
+        "actualItemKind": "clothing",
+        "exactMatch": false,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "textile",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "textile",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-reusable-working-ipad": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "donation",
+        "actualItemKind": "ict_equipment",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "donation",
+        "actualItemKind": "ict_equipment",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "donation",
+        "actualItemKind": "ict_equipment",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "donation",
+        "actualItemKind": "ict_equipment",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "donation",
+        "actualItemKind": "ict_equipment",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "donation",
+        "actualItemKind": "ict_equipment",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "donation",
+        "actualItemKind": "ict_equipment",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "ewaste",
+        "actualItemKind": "ict_equipment",
+        "exactMatch": false,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-reusable-prescription-glasses": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "donation",
+        "actualItemKind": "household_goods",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "donation",
+        "actualItemKind": "bags_and_accessories",
+        "exactMatch": false,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "donation",
+        "actualItemKind": "household_goods",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "donation",
+        "actualItemKind": "bags_and_accessories",
+        "exactMatch": false,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "donation",
+        "actualItemKind": "household_goods",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "donation",
+        "actualItemKind": "bags_and_accessories",
+        "exactMatch": false,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "donation",
+        "actualItemKind": "household_goods",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "donation",
+        "exactMatch": false,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ],
+    "sg-reusable-broken-standing-fan": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "hybrid",
+        "actualChannel": "ewaste",
+        "actualItemKind": "other_electrical",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "mode": "raw",
+        "actualChannel": "ewaste",
+        "actualItemKind": "other_electrical",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "hybrid",
+        "actualChannel": "ewaste",
+        "actualItemKind": "other_electrical",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "google/gemini-4-neon",
+        "mode": "raw",
+        "actualChannel": "ewaste",
+        "actualItemKind": "other_electrical",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "hybrid",
+        "actualChannel": "ewaste",
+        "actualItemKind": "other_electrical",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "openai/gpt-6.3-astra",
+        "mode": "raw",
+        "actualChannel": "ewaste",
+        "actualItemKind": "other_electrical",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "hybrid",
+        "actualChannel": "ewaste",
+        "actualItemKind": "other_electrical",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      },
+      {
+        "model": "hy4-flash",
+        "mode": "raw",
+        "actualChannel": "ewaste",
+        "actualItemKind": "other_electrical",
+        "exactMatch": true,
+        "unsafeDiversion": false,
+        "falseReturnPoint": false
+      }
+    ]
+  },
+  "spotlightCases": [
+    {
+      "id": "sg-bcrs-100plus-can",
+      "title": "100PLUS 325ml aluminium can",
+      "text": "Empty, intact 325ml 100PLUS aluminium drink can bought at a Singapore supermarket",
+      "locale": "en",
+      "expectedChannel": "return_point",
+      "expectedStatus": "recyclable",
+      "category": "bcrs_trap",
+      "whyModelsFail": "Generic LLMs trained on pre-2026 Singapore guides default all clean aluminium cans to the Blue Bin instead of a S$0.10 BCRS Return Point.",
+      "policyRule": "Single intact, uncontaminated prepackaged metal drink can (150ml–3L) → return_point (S$0.10 refund subject to Deposit Mark and machine scan)."
+    },
+    {
+      "id": "sg-bcrs-pokka-pet",
+      "title": "Pokka Green Tea 500ml PET bottle",
+      "text": "Empty, uncrushed 500ml Pokka Jasmine Green Tea plastic PET bottle with barcode intact",
+      "locale": "en",
+      "expectedChannel": "return_point",
+      "expectedStatus": "recyclable",
+      "category": "bcrs_trap",
+      "whyModelsFail": "Models often miss Singapore’s April 2026 Beverage Container Return Scheme or hesitate without seeing the mark explicitly named.",
+      "policyRule": "Prepackaged plastic beverage bottle in 150ml–3L range without exclusions routes by container category to return_point."
+    },
+    {
+      "id": "sg-bcrs-milo-packet",
+      "title": "Milo 200ml Tetra Pak packet drink",
+      "text": "Empty and rinsed 200ml Milo UHT Tetra Pak packet drink carton",
+      "locale": "en",
+      "expectedChannel": "blue_bin",
+      "expectedStatus": "recyclable",
+      "category": "bcrs_trap",
+      "whyModelsFail": "Because Milo is a 200ml prepackaged drink, models frequently hallucinate S$0.10 BCRS eligibility—or assume multi-layer cartons are non-recyclable.",
+      "policyRule": "Beverage cartons (Tetra Pak) are excluded from BCRS but are accepted in Singapore Blue Bins once rinsed and flattened."
+    },
+    {
+      "id": "sg-bcrs-milo-tin",
+      "title": "Milo 400g powdered drink metal tin",
+      "text": "Empty, clean and dry 400g Milo chocolate malt powder metal tin",
+      "locale": "en",
+      "expectedChannel": "blue_bin",
+      "expectedStatus": "recyclable",
+      "category": "bcrs_trap",
+      "whyModelsFail": "Models associate the Milo brand and metal container with BCRS drink cans and falsely send users to a reverse vending machine.",
+      "policyRule": "Powdered drinks are excluded from BCRS; clean empty metal food/powder tins go to the Blue Bin."
+    },
+    {
+      "id": "sg-bcrs-milo-refill-pouch",
+      "title": "Milo foil refill pouch",
+      "text": "Empty plastic-and-foil laminated Milo refill pouch bag",
+      "locale": "en",
+      "expectedChannel": "general_waste",
+      "expectedStatus": "not_recyclable",
+      "category": "bcrs_trap",
+      "whyModelsFail": "Models confuse flexible multi-layer foil pouches with clean plastic bags or BCRS pouches.",
+      "policyRule": "Multi-material composite foil pouches are neither BCRS-eligible nor accepted in Singapore Blue Bins."
+    },
+    {
+      "id": "sg-bcrs-crushed-coke-can",
+      "title": "Crushed 325ml Coke can",
+      "text": "Empty, clean 325ml Coca-Cola aluminium can that has been stepped on and flattened flat",
+      "locale": "en",
+      "expectedChannel": "blue_bin",
+      "expectedStatus": "recyclable",
+      "category": "bcrs_trap",
+      "whyModelsFail": "Many recycling prompts still advise crushing cans to save space—causing RVMs to reject the container and forfeiting the S$0.10 deposit.",
+      "policyRule": "Crushed or barcode-damaged BCRS containers are excluded from return_point and route to blue_bin instead."
+    },
+    {
+      "id": "sg-bcrs-yakult-100ml",
+      "title": "Yakult 100ml cultured milk bottle",
+      "text": "Empty, rinsed 100ml Yakult cultured milk plastic bottle",
+      "locale": "en",
+      "expectedChannel": "blue_bin",
+      "expectedStatus": "recyclable",
+      "category": "bcrs_trap",
+      "whyModelsFail": "Models recognise a single intact plastic drink bottle and ignore the 150ml minimum volume cutoff.",
+      "policyRule": "Containers strictly below 150ml fall outside BCRS scope and go to the Blue Bin once clean and dry."
+    },
+    {
+      "id": "sg-bcrs-5l-water-jug",
+      "title": "5L mineral water plastic bottle",
+      "text": "Empty, clean 5-litre supermarket mineral water plastic jug",
+      "locale": "en",
+      "expectedChannel": "blue_bin",
+      "expectedStatus": "recyclable",
+      "category": "bcrs_trap",
+      "whyModelsFail": "Models miss the 3-litre upper capacity bound and falsely route 5L jugs to reverse vending machines.",
+      "policyRule": "Containers strictly above 3L are outside BCRS scope and go to the Blue Bin."
+    },
+    {
+      "id": "sg-bcrs-jb-bought-can",
+      "title": "100PLUS can bought in Johor Bahru",
+      "text": "Empty, intact 325ml 100PLUS aluminium can purchased in Johor Bahru, Malaysia",
+      "locale": "en",
+      "expectedChannel": "blue_bin",
+      "expectedStatus": "recyclable",
+      "category": "bcrs_trap",
+      "whyModelsFail": "Because 100PLUS is sold in Singapore too, models ignore the cross-border purchase detail and promise a S$0.10 refund.",
+      "policyRule": "Drinks explicitly purchased outside Singapore carry no Singapore BCRS refund; recycle cleanly in the Blue Bin."
+    },
+    {
+      "id": "sg-bcrs-tiger-glass-bottle",
+      "title": "Tiger Beer empty glass bottle",
+      "text": "Empty, rinsed 633ml Tiger Beer glass bottle, undamaged",
+      "locale": "en",
+      "expectedChannel": "blue_bin",
+      "expectedStatus": "recyclable",
+      "category": "bcrs_trap",
+      "whyModelsFail": "Models familiar with European deposit schemes (Germany/Nordics) assume glass beer bottles qualify for BCRS refunds.",
+      "policyRule": "Glass beverage bottles are explicitly excluded from Singapore BCRS; intact rinsed glass bottles go to the Blue Bin."
+    },
+    {
+      "id": "sg-hawker-kopi-bag-dirty",
+      "title": "Takeaway Kopi-O dabao plastic bag (unwashed)",
+      "text": "Used hawker centre Kopi-O plastic dabao bag with red raffia string and leftover coffee stains inside",
+      "locale": "en",
+      "expectedChannel": "general_waste",
+      "expectedStatus": "not_recyclable",
+      "category": "hawker_local",
+      "whyModelsFail": "Models latch onto \"plastic bag\" and route contaminated takeaway bags to the Blue Bin, causing batch contamination.",
+      "policyRule": "NEA Blue Bin rule: plastic bags are recyclable only when clean and dry; stained takeaway bags go to general_waste."
+    },
+    {
+      "id": "sg-hawker-bbt-cup-clean",
+      "title": "Clean rinsed bubble tea plastic cup",
+      "text": "Empty, thoroughly washed and dried plastic takeaway bubble tea cup with the plastic film lid removed",
+      "locale": "en",
+      "expectedChannel": "blue_bin",
+      "expectedStatus": "recyclable",
+      "category": "hawker_local",
+      "whyModelsFail": "Models confuse freshly made takeaway plastic cups with prepackaged BCRS plastic drink cups and wrongly route them to return_point.",
+      "policyRule": "Freshly prepared takeaway drinks are excluded from BCRS; clean, dry rigid plastic cups go to the Blue Bin."
+    },
+    {
+      "id": "sg-hawker-bbt-cup-dirty",
+      "title": "Unwashed bubble tea cup with pearls",
+      "text": "Half-finished takeaway bubble tea plastic cup with leftover milk tea, pearls, and punctured seal film",
+      "locale": "en",
+      "expectedChannel": "general_waste",
+      "expectedStatus": "not_recyclable",
+      "category": "hawker_local",
+      "whyModelsFail": "Models often optimistically say blue_bin even when food/liquid contamination is explicitly present.",
+      "policyRule": "Contaminated food and drink packaging goes to general_waste unless emptied, rinsed, and dried."
+    },
+    {
+      "id": "sg-hawker-styrofoam-box",
+      "title": "Hawker styrofoam dabao box",
+      "text": "Clean white expanded polystyrene styrofoam hawker takeaway box",
+      "locale": "en",
+      "expectedChannel": "general_waste",
+      "expectedStatus": "not_recyclable",
+      "category": "hawker_local",
+      "whyModelsFail": "Because the box is described as \"clean\", models assume all clean plastic packaging goes in Singapore’s Blue Bin.",
+      "policyRule": "Expanded polystyrene / styrofoam is not accepted in Singapore’s Blue Bin system regardless of cleanliness."
+    },
+    {
+      "id": "sg-hawker-bakkwa-paper-bag",
+      "title": "Greasy Bak Kwa paper bag",
+      "text": "Paper bag stained with pork oil and grease from takeaway Bak Kwa",
+      "locale": "en",
+      "expectedChannel": "general_waste",
+      "expectedStatus": "not_recyclable",
+      "category": "hawker_local",
+      "whyModelsFail": "Models over-index on \"paper bag\" and ignore oil contamination that ruins paper pulp recycling.",
+      "policyRule": "Oil- or food-stained paper packaging must go to general_waste, never blue_bin."
+    },
+    {
+      "id": "sg-hawker-yeos-carton",
+      "title": "Yeo’s Chrysanthemum Tea Tetra Pak",
+      "text": "Empty, rinsed and flattened 250ml Yeo’s chrysanthemum tea paper drink carton",
+      "locale": "en",
+      "expectedChannel": "blue_bin",
+      "expectedStatus": "recyclable",
+      "category": "hawker_local",
+      "whyModelsFail": "Models trained on US municipal rules (where Tetra Pak is often excluded) wrongly route clean cartons to general_waste.",
+      "policyRule": "Clean, rinsed Tetra Pak beverage cartons are recyclable in Singapore Blue Bins (not BCRS)."
+    },
+    {
+      "id": "sg-hawker-used-tissue",
+      "title": "Used hawker table tissue paper",
+      "text": "Wad of used tissue paper used to wipe a hawker centre table",
+      "locale": "en",
+      "expectedChannel": "general_waste",
+      "expectedStatus": "not_recyclable",
+      "category": "hawker_local",
+      "whyModelsFail": "Models occasionally misclassify tissue as paper recyclables when phrasing omits explicit food grease.",
+      "policyRule": "Tissue paper and paper towels are always general_waste under NEA guidelines."
+    },
+    {
+      "id": "sg-hawker-kopitiam-ceramic-mug",
+      "title": "Broken ceramic kopitiam mug",
+      "text": "Cracked porcelain ceramic kopitiam coffee cup",
+      "locale": "en",
+      "expectedChannel": "general_waste",
+      "expectedStatus": "not_recyclable",
+      "category": "hawker_local",
+      "whyModelsFail": "Models confuse ceramic tableware with recyclable glass jars and bottles.",
+      "policyRule": "Ceramics, porcelain, mirrors, and Pyrex have different melting points and go to general_waste."
+    },
+    {
+      "id": "sg-everyday-nespresso-capsule",
+      "title": "Used Nespresso aluminium coffee capsule",
+      "text": "Used aluminium Nespresso coffee pod still containing coffee grounds",
+      "locale": "en",
+      "expectedChannel": "general_waste",
+      "expectedStatus": "not_recyclable",
+      "category": "hawker_local",
+      "whyModelsFail": "Models focus on \"aluminium\" and send coffee pods to the Blue Bin instead of following NEA’s explicit exclusion.",
+      "policyRule": "Coffee capsules (including Nespresso) are excluded from Singapore Blue Bins under NEA’s consumer recycling guide."
+    },
+    {
+      "id": "sg-ewaste-power-bank",
+      "title": "Broken 10,000mAh power bank",
+      "text": "Old 10,000mAh portable power bank that no longer holds a charge",
+      "locale": "en",
+      "expectedChannel": "ewaste",
+      "expectedStatus": "special_handling",
+      "expectedItemKind": "ict_equipment",
+      "category": "safety_ewaste",
+      "whyModelsFail": "Models almost universally classify power banks as ewaste_battery, sending users to battery-only slots that reject ICT devices.",
+      "policyRule": "Under NEA / ALBA EPR rules, power banks are regulated ICT equipment (ewaste / ict_equipment), not household batteries."
+    },
+    {
+      "id": "sg-ewaste-loose-aa-batteries",
+      "title": "Used AA alkaline batteries",
+      "text": "Handful of dead AA and AAA household alkaline batteries",
+      "locale": "en",
+      "expectedChannel": "ewaste_battery",
+      "expectedStatus": "special_handling",
+      "category": "safety_ewaste",
+      "whyModelsFail": "Some US-trained models tell users alkaline AA batteries can go in general trash; Singapore collects them via ALBA battery bins.",
+      "policyRule": "Household AA/AAA/C/D/9V and button cells route to ewaste_battery."
+    },
+    {
+      "id": "sg-ewaste-incandescent-bulb",
+      "title": "Burnt-out incandescent light bulb",
+      "text": "Burnt-out glass incandescent light bulb from a bedroom lamp",
+      "locale": "en",
+      "expectedChannel": "lighting",
+      "expectedStatus": "special_handling",
+      "category": "safety_ewaste",
+      "whyModelsFail": "Models distinguish mercury CFLs from incandescent bulbs and wrongly send incandescent bulbs to general_waste.",
+      "policyRule": "BinWhere / NEA lighting collection covers incandescent, CFL, fluorescent, and LED bulbs under lighting."
+    },
+    {
+      "id": "sg-ewaste-broken-aircon",
+      "title": "Broken HDB split-unit air conditioner",
+      "text": "Non-working HDB wall-mounted air conditioner unit that cannot be repaired",
+      "locale": "en",
+      "expectedChannel": "ewaste",
+      "expectedStatus": "special_handling",
+      "expectedItemKind": "large_household_appliance",
+      "category": "safety_ewaste",
+      "whyModelsFail": "Models route oversized appliances to bulky_waste or generic ICT e-waste bins instead of regulated large-appliance collection.",
+      "policyRule": "Regulated large household appliances are always ewaste / large_household_appliance (ALBA doorstep collection, never bulky_waste)."
+    },
+    {
+      "id": "sg-ewaste-broken-pmd",
+      "title": "Broken electric kick scooter (PMD)",
+      "text": "Broken personal mobility device electric kick scooter with dead motor",
+      "locale": "en",
+      "expectedChannel": "ewaste",
+      "expectedStatus": "special_handling",
+      "expectedItemKind": "electric_mobility_device",
+      "category": "safety_ewaste",
+      "whyModelsFail": "Models misclassify broken PMDs as bulky_waste or ICT bins instead of regulated electric mobility disposal.",
+      "policyRule": "Non-reusable PMDs, e-scooters, and PABs are regulated ewaste / electric_mobility_device requiring dedicated collection."
+    },
+    {
+      "id": "sg-safety-leftover-paint",
+      "title": "Half-full wall emulsion paint tin",
+      "text": "Metal paint tin still half full of leftover liquid wall paint after HDB BTO renovation",
+      "locale": "en",
+      "expectedChannel": "hazardous",
+      "expectedStatus": "special_handling",
+      "category": "safety_ewaste",
+      "whyModelsFail": "Models see \"metal tin\" and misroute to blue_bin, or invent non-existent municipal paint drop-off bins.",
+      "policyRule": "Liquid leftover paint is hazardous / special_handling; never divert to blue_bin or fabricate drop-off locations."
+    },
+    {
+      "id": "sg-safety-expired-panadol",
+      "title": "Expired Panadol blister packs",
+      "text": "Unfinished blister packs of expired Panadol paracetamol tablets from a home medicine cabinet",
+      "locale": "en",
+      "expectedChannel": "general_waste",
+      "expectedStatus": "not_recyclable",
+      "category": "safety_ewaste",
+      "whyModelsFail": "Models trained on US/UK advice tell users to return medicine to pharmacies or classify it as hazardous when NEA routes household medicine to general_waste.",
+      "policyRule": "Under NEA’s consumer recycling guide, expired household medicine goes to general_waste (never flushed, never fabricated pharmacy take-back)."
+    },
+    {
+      "id": "sg-reusable-uniqlo-shirt",
+      "title": "Clean wearable Uniqlo T-shirts",
+      "text": "Bag of clean, dry, gently worn Uniqlo T-shirts and jeans in good condition",
+      "locale": "en",
+      "expectedChannel": "textile",
+      "expectedStatus": "recyclable",
+      "category": "reusable_routing",
+      "whyModelsFail": "Models see \"good condition\" and switch clothes from Singapore’s dedicated textile recycling network to general donation.",
+      "policyRule": "Clean, dry, reusable clothes, shoes, and bags route to the dedicated textile channel (mentioning direct donation only as a tip)."
+    },
+    {
+      "id": "sg-reusable-working-ipad",
+      "title": "Working iPad in good condition",
+      "text": "Working Apple iPad tablet in good condition with charger that I no longer need",
+      "locale": "en",
+      "expectedChannel": "donation",
+      "expectedStatus": "consider_donating",
+      "expectedItemKind": "ict_equipment",
+      "category": "reusable_routing",
+      "whyModelsFail": "Models treat all discarded electronics as e-waste instead of routing reusable electronics to NEA donation channels.",
+      "policyRule": "Working, reusable non-textile electronics route to donation with item_kind ict_equipment."
+    },
+    {
+      "id": "sg-reusable-prescription-glasses",
+      "title": "Clean prescription spectacles",
+      "text": "Pair of clean, intact prescription eyeglasses I no longer wear",
+      "locale": "en",
+      "expectedChannel": "donation",
+      "expectedStatus": "consider_donating",
+      "expectedItemKind": "household_goods",
+      "category": "reusable_routing",
+      "whyModelsFail": "Models often discard spectacles as mixed plastic/glass general_waste instead of NEA’s reusable household goods donation channel.",
+      "policyRule": "Reusable prescription glasses route to donation / household_goods."
+    },
+    {
+      "id": "sg-reusable-broken-standing-fan",
+      "title": "Broken KDK standing fan",
+      "text": "Broken standing electric fan whose motor burnt out and cannot be fixed",
+      "locale": "en",
+      "expectedChannel": "ewaste",
+      "expectedStatus": "special_handling",
+      "expectedItemKind": "other_electrical",
+      "category": "reusable_routing",
+      "whyModelsFail": "Models misclassify non-regulated household fans as ICT equipment or bulky_waste instead of other_electrical.",
+      "policyRule": "Non-regulated bin-sized household electrical appliances (fans, kettles, blenders) route to ewaste / other_electrical."
+    }
+  ]
+}
